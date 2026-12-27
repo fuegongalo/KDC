@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity log — Kairos Digital Collections Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-sm">
+          <a href="#users" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Users</span>
+          </a>
+          <a href="#collectors" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">badge</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Collectors</span>
+          </a>
+          <a href="#markets" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">storefront</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Markets</span>
+          </a>
+          <a href="#commission-rules" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">percent</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Commission rules</span>
+          </a>
+          <a href="#batch-template" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">table_chart</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Batch template</span>
+          </a>
+          <a href="#security-settings" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">security</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Security settings</span>
+          </a>
+          <a href="#system-settings" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">System settings</span>
+          </a>
+          <a href="#activity-log" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Activity log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Alinafe Tembo</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Administrator</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Activity log</h1>
+          <div class="flex flex-wrap items-center gap-gutter-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">lock</span>
+            <p class="font-body text-body-md" data-design-text-token="body-md">Nobody can edit or delete the log.</p>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="export-pdf" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" aria-label="Export activity log as PDF" title="Export PDF" class="w-12 h-12 inline-flex items-center justify-center rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">picture_as_pdf</span>
+        </button>
+      </header>
+
+      <!-- Filter Row -->
+      <section aria-label="Filter activity log" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center gap-gutter-md">
+        <select id="date-range-filter" aria-label="Date range" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          <option value="today">Today (21 Dec 2026)</option>
+          <option value="7d">Last 7 days</option>
+          <option value="30d">Last 30 days</option>
+        </select>
+
+        <select id="user-filter" aria-label="Filter by user" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          <option value="all">User: All</option>
+          <option value="Takondwa Banda">Takondwa Banda</option>
+          <option value="Alinafe Tembo">Alinafe Tembo</option>
+          <option value="Grace Mwanza">Grace Mwanza</option>
+          <option value="Chisomo Nkhoma">Chisomo Nkhoma</option>
+          <option value="Kondwani Phiri">Kondwani Phiri</option>
+        </select>
+
+        <select id="action-filter" aria-label="Filter by action type" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          <option value="all">Action type: All</option>
+          <option value="Login">Login</option>
+          <option value="Failed login">Failed login</option>
+          <option value="Device registration">Device registration</option>
+          <option value="Assignment change">Assignment change</option>
+          <option value="Correction">Correction</option>
+          <option value="Batch download">Batch download</option>
+          <option value="Export">Export</option>
+          <option value="Transfer confirmation">Transfer confirmation</option>
+        </select>
+
+      </section>
+
+      <!-- Three Small Summary Cards -->
+      <section aria-label="Activity summary" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+        <article class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Logins today</span>
+          <span class="font-headline text-headline-md text-on-success-container tabular-nums" data-design-text-token="headline-md">14</span>
+        </article>
+
+        <article class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Failed logins today</span>
+          <span class="font-headline text-headline-md text-on-warning-container tabular-nums" data-design-text-token="headline-md">3</span>
+        </article>
+
+        <article class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Locked accounts</span>
+          <span class="font-headline text-headline-md text-on-error-container tabular-nums" data-design-text-token="headline-md">1</span>
+        </article>
+      </section>
+
+      <!-- Activity Log Table -->
+      <section aria-label="Audit log entries" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Date and time</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">User</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Role</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Action</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Details</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Device</th>
+              </tr>
+            </thead>
+            <tbody id="log-tbody" class="divide-y divide-outline-variant">
+              <tr data-date="2026-12-21" data-user="Takondwa Banda" data-action="Failed login">
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">21 Dec 2026, 08:42</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Takondwa Banda</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Collector</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container border border-outline-variant font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Failed login</span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Wrong PIN entered (5th try); account locked 15 minutes</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tecno Camon 20</td>
+              </tr>
+
+              <tr data-date="2026-12-21" data-user="Alinafe Tembo" data-action="Device registration">
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">21 Dec 2026, 08:30</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Alinafe Tembo</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Administrator</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Device registration</span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Approved Samsung Galaxy A24 for Kondwani Phiri</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Web · Limbe Office</td>
+              </tr>
+
+              <tr data-date="2026-12-21" data-user="Grace Mwanza" data-action="Login">
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">21 Dec 2026, 08:14</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Grace Mwanza</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Collector</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Login</span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Signed in with fingerprint</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Samsung Galaxy A14</td>
+              </tr>
+
+              <tr data-date="2026-12-21" data-user="Chisomo Nkhoma" data-action="Batch download">
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">21 Dec 2026, 08:05</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Chisomo Nkhoma</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Office staff</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Batch download</span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Downloaded Limbe batch (14 payments, MWK 342,000)</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Web · Limbe Office</td>
+              </tr>
+
+              <tr data-date="2026-12-21" data-user="Kondwani Phiri" data-action="Transfer confirmation">
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">21 Dec 2026, 07:52</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Kondwani Phiri</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Management</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Transfer confirmation</span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Confirmed MWK 80,000 received from Grace Mwanza</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Web · Limbe Office</td>
+              </tr>
+
+              <tr data-date="2026-12-21" data-user="Chisomo Nkhoma" data-action="Correction">
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">21 Dec 2026, 07:40</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Chisomo Nkhoma</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Office staff</td>
+                <td class="px-4 py-3.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-outline-variant font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Correction</span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Updated receipt date on LN-48219 (Chisomo Banda)</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Web · Limbe Office</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var dateFilter = document.getElementById('date-range-filter');
+      var userFilter = document.getElementById('user-filter');
+      var actionFilter = document.getElementById('action-filter');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('#log-tbody tr'));
+
+      function applyFilters() {
+        var range = dateFilter ? dateFilter.value : 'today';
+        var u = userFilter ? userFilter.value : 'all';
+        var a = actionFilter ? actionFilter.value : 'all';
+
+        rows.forEach(function (row) {
+          var rowU = row.getAttribute('data-user');
+          var rowA = row.getAttribute('data-action');
+          var rowDate = new Date(row.getAttribute('data-date') + 'T12:00:00');
+          var referenceDate = new Date('2026-12-21T12:00:00');
+          var daysBack = range === '7d' ? 6 : range === '30d' ? 29 : 0;
+          var startDate = new Date(referenceDate);
+          startDate.setDate(startDate.getDate() - daysBack);
+          var matchDate = rowDate >= startDate && rowDate <= referenceDate;
+          var matchU = u === 'all' || rowU === u;
+          var matchA = a === 'all' || rowA === a;
+          row.hidden = !(matchDate && matchU && matchA);
+        });
+      }
+
+      if (dateFilter) dateFilter.addEventListener('change', applyFilters);
+      if (userFilter) userFilter.addEventListener('change', applyFilters);
+      if (actionFilter) actionFilter.addEventListener('change', applyFilters);
+      applyFilters();
+
+      function pdfSafe(value) {
+        return value
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^\x20-\x7E]/g, '?')
+          .replace(/[\\()]/g, '\\$&');
+      }
+
+      function buildPdf(lines) {
+        var pages = [];
+        for (var index = 0; index < lines.length; index += 42) {
+          pages.push(lines.slice(index, index + 42));
+        }
+        if (!pages.length) pages.push([]);
+
+        var objects = [];
+        objects[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+        objects[2] = '<< /Type /Pages /Kids [' + pages.map(function (_, i) { return (4 + i * 2) + ' 0 R'; }).join(' ') + '] /Count ' + pages.length + ' >>';
+        objects[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>';
+
+        pages.forEach(function (pageLines, pageIndex) {
+          var pageObject = 4 + pageIndex * 2;
+          var contentObject = pageObject + 1;
+          var content = 'BT\\n/F1 8 Tf\\n30 560 Td\\n12 TL\\n';
+          pageLines.forEach(function (line) {
+            content += '(' + pdfSafe(line) + ') Tj\\nT*\\n';
+          });
+          content += 'ET';
+          objects[pageObject] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents ' + contentObject + ' 0 R >>';
+          objects[contentObject] = '<< /Length ' + content.length + ' >>\\nstream\\n' + content + '\\nendstream';
+        });
+
+        var pdf = '%PDF-1.4\\n';
+        var offsets = [0];
+        for (var objectIndex = 1; objectIndex < objects.length; objectIndex++) {
+          offsets[objectIndex] = pdf.length;
+          pdf += objectIndex + ' 0 obj\\n' + objects[objectIndex] + '\\nendobj\\n';
+        }
+        var xrefOffset = pdf.length;
+        pdf += 'xref\\n0 ' + objects.length + '\\n0000000000 65535 f \\n';
+        for (var offsetIndex = 1; offsetIndex < objects.length; offsetIndex++) {
+          pdf += String(offsets[offsetIndex]).padStart(10, '0') + ' 00000 n \\n';
+        }
+        pdf += 'trailer\\n<< /Size ' + objects.length + ' /Root 1 0 R >>\\nstartxref\\n' + xrefOffset + '\\n%%EOF';
+        return pdf;
+      }
+
+      document.getElementById('export-pdf').addEventListener('click', function () {
+        var visibleRows = rows.filter(function (row) { return !row.hidden; });
+        var headers = Array.prototype.map.call(document.querySelectorAll('#log-tbody').previousElementSibling.querySelectorAll('th'), function (cell) {
+          return cell.textContent.trim().replace(/\s+/g, ' ');
+        });
+        var exportLines = [
+          'Kairos Digital Collections - Activity log',
+          'Date range: ' + dateFilter.options[dateFilter.selectedIndex].text + ' | User: ' + userFilter.options[userFilter.selectedIndex].text + ' | Action: ' + actionFilter.options[actionFilter.selectedIndex].text,
+          '',
+          headers.join(' | ')
+        ];
+        visibleRows.forEach(function (row) {
+          var cells = Array.prototype.map.call(row.cells, function (cell) {
+            return cell.textContent.trim().replace(/\s+/g, ' ');
+          });
+          var rowText = cells.join(' | ');
+          while (rowText.length > 120) {
+            exportLines.push(rowText.slice(0, 120));
+            rowText = rowText.slice(120);
+          }
+          exportLines.push(rowText);
+        });
+        if (!visibleRows.length) exportLines.push('No activity log entries match the selected filters.');
+
+        var pdf = buildPdf(exportLines);
+        var blob = new Blob([pdf], { type: 'application/pdf' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'kairos-activity-log.pdf';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+    })();
+  </script>
+
+
+</body></html>
