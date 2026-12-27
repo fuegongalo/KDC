@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignments — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Office Staff Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md px-2 pt-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="#sessions" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">event_note</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Sessions</span>
+          </a>
+          <a href="#clients" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">groups</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Clients</span>
+          </a>
+          <a href="#matching" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Matching</span>
+          </a>
+          <a href="#assignments" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment_ind</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Assignments</span>
+          </a>
+          <a href="#receipts" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">receipt_long</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Receipts</span>
+          </a>
+          <a href="#transactions" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">payments</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Transactions</span>
+          </a>
+          <a href="#corrections" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">edit_note</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Corrections</span>
+          </a>
+          <a href="#batch" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Batch</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Reports</span>
+          </a>
+          <a href="#verification" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Verification</span>
+          </a>
+          <a href="#notifications" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">notifications</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Notifications</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">M. Vance</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe Collection Office</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Assignments</h1>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Limbe, 21 Dec 2026</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container border border-outline-variant font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+              <span>Field collection in progress</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Assign unassigned clients and manage collector reassignments during the active session</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <label for="filter-market" class="font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Market</label>
+            <select id="filter-market" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              <option value="all" selected>All markets</option>
+              <option value="Limbe">Limbe</option>
+              <option value="Zingwangwa">Zingwangwa</option>
+              <option value="Queens">Queens</option>
+              <option value="Kamba">Kamba</option>
+              <option value="Limbe Central">Limbe Central</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <label for="filter-collector" class="font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Collector</label>
+            <select id="filter-collector" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              <option value="all" selected>All collectors</option>
+              <option value="Chisomo Banda">Chisomo Banda</option>
+              <option value="Kondwani Phiri">Kondwani Phiri</option>
+              <option value="Thandiwe Mwale">Thandiwe Mwale</option>
+              <option value="Yamikani Gondwe">Yamikani Gondwe</option>
+              <option value="Madalitso Chirwa">Madalitso Chirwa</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- Two Side-by-Side Panels -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Panel: Unassigned clients (4) -->
+        <section aria-label="Unassigned clients" class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-on-warning-container" aria-hidden="true">person_add</span>
+              <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Unassigned clients</h2>
+            </div>
+            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums">4</span>
+          </div>
+
+          <div id="unassigned-list" class="flex flex-col gap-gutter-sm">
+            <div data-market="Zingwangwa" class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Grace Banda</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Zingwangwa A · Zingwangwa</span>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap">Scheduled</span>
+              </div>
+              <select aria-label="Assign Grace Banda to collector" class="h-10 pl-3 pr-8 rounded-md bg-surface-container border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+                <option value selected>Assign to collector...</option>
+                <option value="Chisomo Banda">Chisomo Banda</option>
+                <option value="Kondwani Phiri">Kondwani Phiri</option>
+                <option value="Thandiwe Mwale">Thandiwe Mwale</option>
+                <option value="Yamikani Gondwe">Yamikani Gondwe</option>
+                <option value="Madalitso Chirwa">Madalitso Chirwa</option>
+              </select>
+            </div>
+
+            <div data-market="Queens" class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">John Mwale</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Queens 1 · Queens</span>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-body-sm whitespace-nowrap">Arrears</span>
+              </div>
+              <select aria-label="Assign John Mwale to collector" class="h-10 pl-3 pr-8 rounded-md bg-surface-container border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+                <option value selected>Assign to collector...</option>
+                <option value="Chisomo Banda">Chisomo Banda</option>
+                <option value="Kondwani Phiri">Kondwani Phiri</option>
+                <option value="Thandiwe Mwale">Thandiwe Mwale</option>
+                <option value="Yamikani Gondwe">Yamikani Gondwe</option>
+                <option value="Madalitso Chirwa">Madalitso Chirwa</option>
+              </select>
+            </div>
+
+            <div data-market="Kamba" class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Mercy Kachale</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kamba B · Kamba</span>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap">Scheduled</span>
+              </div>
+              <select aria-label="Assign Mercy Kachale to collector" class="h-10 pl-3 pr-8 rounded-md bg-surface-container border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+                <option value selected>Assign to collector...</option>
+                <option value="Chisomo Banda">Chisomo Banda</option>
+                <option value="Kondwani Phiri">Kondwani Phiri</option>
+                <option value="Thandiwe Mwale">Thandiwe Mwale</option>
+                <option value="Yamikani Gondwe">Yamikani Gondwe</option>
+                <option value="Madalitso Chirwa">Madalitso Chirwa</option>
+              </select>
+            </div>
+
+            <div data-market="Limbe" class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Peter Ngoma</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe A · Limbe</span>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-body-sm whitespace-nowrap">Arrears</span>
+              </div>
+              <select aria-label="Assign Peter Ngoma to collector" class="h-10 pl-3 pr-8 rounded-md bg-surface-container border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+                <option value selected>Assign to collector...</option>
+                <option value="Chisomo Banda">Chisomo Banda</option>
+                <option value="Kondwani Phiri">Kondwani Phiri</option>
+                <option value="Thandiwe Mwale">Thandiwe Mwale</option>
+                <option value="Yamikani Gondwe">Yamikani Gondwe</option>
+                <option value="Madalitso Chirwa">Madalitso Chirwa</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Panel: Assigned clients -->
+        <section aria-label="Assigned clients" class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">task_alt</span>
+              <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Assigned clients</h2>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">44 assigned</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Client</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Type</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Collector</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Assigned by</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Date and time</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap text-right" data-design-text-token="label-md">Action</th>
+                </tr>
+              </thead>
+              <tbody id="assigned-tbody" class="divide-y divide-outline-variant">
+                <tr data-market="Limbe Central" data-collector="Chisomo Banda" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-container whitespace-nowrap">Memory Phiri</td>
+                  <td class="px-gutter-md py-3.5 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap">Scheduled</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-container whitespace-nowrap">Chisomo Banda</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant whitespace-nowrap">M. Vance</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">21 Dec, 07:45</td>
+                  <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+                    <button type="button" data-client="Memory Phiri" class="reassign-btn inline-flex items-center px-3 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer">Reassign</button>
+                  </td>
+                </tr>
+
+                <tr data-market="Zingwangwa" data-collector="Kondwani Phiri" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-container whitespace-nowrap">Esther Zimba</td>
+                  <td class="px-gutter-md py-3.5 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap">Scheduled</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-container whitespace-nowrap">Kondwani Phiri</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant whitespace-nowrap">M. Vance</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">21 Dec, 07:48</td>
+                  <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+                    <button type="button" data-client="Esther Zimba" class="reassign-btn inline-flex items-center px-3 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer">Reassign</button>
+                  </td>
+                </tr>
+
+                <tr data-market="Queens" data-collector="Thandiwe Mwale" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-container whitespace-nowrap">Daniel Nkhoma</td>
+                  <td class="px-gutter-md py-3.5 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-body-sm whitespace-nowrap">Arrears</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-container whitespace-nowrap">Thandiwe Mwale</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Alinafe Tembo</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">21 Dec, 08:02</td>
+                  <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+                    <button type="button" data-client="Daniel Nkhoma" class="reassign-btn inline-flex items-center px-3 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer">Reassign</button>
+                  </td>
+                </tr>
+
+                <tr data-market="Kamba" data-collector="Yamikani Gondwe" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-container whitespace-nowrap">Rose Chibwe</td>
+                  <td class="px-gutter-md py-3.5 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap">Scheduled</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-container whitespace-nowrap">Yamikani Gondwe</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant whitespace-nowrap">M. Vance</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">21 Dec, 08:10</td>
+                  <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+                    <button type="button" data-client="Rose Chibwe" class="reassign-btn inline-flex items-center px-3 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer">Reassign</button>
+                  </td>
+                </tr>
+
+                <tr data-market="Limbe" data-collector="Madalitso Chirwa" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-container whitespace-nowrap">Patrick Tembo</td>
+                  <td class="px-gutter-md py-3.5 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-body-sm whitespace-nowrap">Arrears</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-container whitespace-nowrap">Madalitso Chirwa</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant whitespace-nowrap">M. Vance</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">21 Dec, 08:15</td>
+                  <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+                    <button type="button" data-client="Patrick Tembo" class="reassign-btn inline-flex items-center px-3 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer">Reassign</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- Popup: Reassign client -->
+    <div id="reassign-modal" role="dialog" aria-modal="true" aria-labelledby="reassign-title" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-gutter-lg">
+      <div class="w-full max-w-md bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg shadow-2xl">
+        <div class="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="reassign-title" class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Reassign client</h2>
+            <p id="reassign-client-name" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Memory Phiri · Currently assigned to Chisomo Banda</p>
+          </div>
+          <button id="close-modal-btn" type="button" aria-label="Close popup" class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reassign-collector" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Collector</label>
+            <select id="reassign-collector" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              <option value="Kondwani Phiri" selected>Kondwani Phiri</option>
+              <option value="Chisomo Banda">Chisomo Banda</option>
+              <option value="Thandiwe Mwale">Thandiwe Mwale</option>
+              <option value="Yamikani Gondwe">Yamikani Gondwe</option>
+              <option value="Madalitso Chirwa">Madalitso Chirwa</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reassign-reason" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Reason</label>
+            <input id="reassign-reason" type="text" value="Collector covering adjacent market stall" placeholder="Enter reason for reassignment" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container placeholder:text-on-surface-variant font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          </div>
+
+          <div role="alert" class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-warning-container border border-outline-variant text-on-warning-container">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">warning</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">This change is logged because collection has started.</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button id="cancel-modal-btn" type="button" class="px-4 py-2.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-label-md cursor-pointer">Cancel</button>
+          <button id="confirm-modal-btn" type="button" class="px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Confirm reassign</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('reassign-modal');
+      var closeBtn = document.getElementById('close-modal-btn');
+      var cancelBtn = document.getElementById('cancel-modal-btn');
+      var confirmBtn = document.getElementById('confirm-modal-btn');
+      var clientLabel = document.getElementById('reassign-client-name');
+
+      document.querySelectorAll('.reassign-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var name = btn.getAttribute('data-client') || 'Client';
+          if (clientLabel) clientLabel.textContent = name + ' · Limbe, 21 Dec 2026';
+          if (modal) modal.hidden = false;
+        });
+      });
+
+      [closeBtn, cancelBtn, confirmBtn].forEach(function (el) {
+        if (el) {
+          el.addEventListener('click', function () {
+            if (modal) modal.hidden = true;
+          });
+        }
+      });
+
+      var marketFilter = document.getElementById('filter-market');
+      var collectorFilter = document.getElementById('filter-collector');
+      function applyFilters() {
+        var m = marketFilter.value;
+        var c = collectorFilter.value;
+        document.querySelectorAll('#unassigned-list > div').forEach(function (card) {
+          var cm = card.getAttribute('data-market');
+          card.hidden = !(m === 'all' || cm === m);
+        });
+        document.querySelectorAll('#assigned-tbody tr').forEach(function (row) {
+          var rm = row.getAttribute('data-market');
+          var rc = row.getAttribute('data-collector');
+          row.hidden = !((m === 'all' || rm === m) && (c === 'all' || rc === c));
+        });
+      }
+      if (marketFilter && collectorFilter) {
+        marketFilter.addEventListener('change', applyFilters);
+        collectorFilter.addEventListener('change', applyFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>

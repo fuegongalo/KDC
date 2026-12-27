@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] w-full bg-surface flex flex-col items-center justify-center p-page-margin gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- COMPONENT: card-outlined -->
+    <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full max-w-xl bg-surface-container border border-outline-variant rounded-md p-card-padding flex flex-col gap-gutter-xl">
+      <header class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+          </span>
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface-container text-balance">Kairos Digital Collections</h1>
+        </div>
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">Office staff sign in</p>
+      </header>
+
+      <!-- COMPONENT: alert-error -->
+      <div id="login-error-banner" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="flex items-start gap-gutter-md px-4 py-3.5 rounded-md bg-error-container text-on-error-container border border-outline-variant">
+        <span id="login-error-icon" class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">error</span>
+        <span id="login-error-text" class="font-body text-body-lg" data-design-text-token="body-lg">Wrong password. 2 tries left.</span>
+      </div>
+
+      <form class="flex flex-col gap-gutter-xl" onsubmit="return false;" novalidate>
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-lg text-on-surface-container" data-design-text-token="label-lg">Username</span>
+          <input id="username-input" type="text" name="username" autocomplete="username" value="m.vance" placeholder="Enter your staff username" class="w-full px-4 py-3.5 rounded-md bg-surface-container-low text-on-surface-container-low placeholder:text-on-surface-variant border border-outline focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent font-body text-body-lg transition-colors duration-state-change ease-state-change">
+        </label>
+
+        <!-- COMPONENT: input-field-password -->
+        <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-sm">
+          <label for="password-input" class="font-label text-label-lg text-on-surface-container" data-design-text-token="label-lg">Password</label>
+          <div class="relative flex items-center">
+            <input id="password-input" type="password" name="password" autocomplete="current-password" value="Collections2026!" placeholder="Enter your password" class="w-full pl-4 pr-14 py-3.5 rounded-md bg-surface-container-low text-on-surface-container-low placeholder:text-on-surface-variant border border-outline focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent font-body text-body-lg transition-colors duration-state-change ease-state-change">
+            <!-- COMPONENT: button-icon -->
+            <button id="toggle-password-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Show password" class="absolute right-2.5 inline-flex items-center justify-center p-2 rounded-sm text-accent hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span id="toggle-password-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- COMPONENT: input-field-text (One-time code) -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-lg text-on-surface-container" data-design-text-token="label-lg">One-time code</span>
+          <input id="otp-input" type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" aria-describedby="otp-hint" class="w-full px-4 py-3.5 rounded-md bg-surface-container-low text-on-surface-container-low placeholder:text-on-surface-variant border border-outline focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent font-body text-body-lg tabular-nums tracking-widest transition-colors duration-state-change ease-state-change">
+          <span id="otp-hint" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Enter the code from your authenticator app</span>
+        </label>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="sign-in-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-4 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign in</span>
+        </button>
+      </form>
+    </article>
+
+    <!-- State preview bar for error states -->
+    <section aria-label="Error state preview" class="flex flex-wrap items-center justify-center gap-gutter-sm">
+      <span class="font-label text-label-md text-on-surface-variant mr-1" data-design-text-token="label-md">Error state:</span>
+      <button id="state-wrong-password" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" aria-pressed="true" class="inline-flex items-center justify-center px-3.5 py-2 rounded-md bg-primary text-on-primary border border-outline-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+        <span class="font-label text-label-md" data-design-text-token="label-md">Wrong password (2 tries left)</span>
+      </button>
+      <button id="state-account-locked" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" aria-pressed="false" class="inline-flex items-center justify-center px-3.5 py-2 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+        <span class="font-label text-label-md" data-design-text-token="label-md">Account locked</span>
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var passwordInput = document.getElementById('password-input');
+      var toggleBtn = document.getElementById('toggle-password-btn');
+      var toggleIcon = document.getElementById('toggle-password-icon');
+
+      if (passwordInput && toggleBtn && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      }
+
+      var errorText = document.getElementById('login-error-text');
+      var errorIcon = document.getElementById('login-error-icon');
+      var signInBtn = document.getElementById('sign-in-btn');
+      var btnWrong = document.getElementById('state-wrong-password');
+      var btnLocked = document.getElementById('state-account-locked');
+
+      var activeClasses = ['bg-primary', 'text-on-primary'];
+      var inactiveClasses = ['bg-surface-container-high', 'text-on-surface-container-high'];
+
+      function setState(mode) {
+        if (!errorText || !errorIcon || !signInBtn || !btnWrong || !btnLocked) return;
+
+        if (mode === 'locked') {
+          errorText.textContent = 'Account locked. Contact an administrator.';
+          errorIcon.textContent = 'lock';
+          signInBtn.disabled = true;
+          signInBtn.classList.remove('bg-primary', 'text-on-primary', 'hover:bg-primary-hover', 'cursor-pointer');
+          signInBtn.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'border', 'border-outline-variant', 'opacity-60', 'cursor-not-allowed');
+
+          btnLocked.setAttribute('aria-pressed', 'true');
+          btnWrong.setAttribute('aria-pressed', 'false');
+          activeClasses.forEach(function (c) { btnLocked.classList.add(c); btnWrong.classList.remove(c); });
+          inactiveClasses.forEach(function (c) { btnLocked.classList.remove(c); btnWrong.classList.add(c); });
+        } else {
+          errorText.textContent = 'Wrong password. 2 tries left.';
+          errorIcon.textContent = 'error';
+          signInBtn.disabled = false;
+          signInBtn.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-hover', 'cursor-pointer');
+          signInBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'border', 'border-outline-variant', 'opacity-60', 'cursor-not-allowed');
+
+          btnWrong.setAttribute('aria-pressed', 'true');
+          btnLocked.setAttribute('aria-pressed', 'false');
+          activeClasses.forEach(function (c) { btnWrong.classList.add(c); btnLocked.classList.remove(c); });
+          inactiveClasses.forEach(function (c) { btnWrong.classList.remove(c); btnLocked.classList.add(c); });
+        }
+      }
+
+      if (btnWrong && btnLocked) {
+        btnWrong.addEventListener('click', function () { setState('wrong'); });
+        btnLocked.addEventListener('click', function () { setState('locked'); });
+      }
+    })();
+  </script>
+
+
+</body></html>

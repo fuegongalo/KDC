@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commission rules — Kairos Digital Collections Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-sm">
+          <a href="#users" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Users</span>
+          </a>
+          <a href="#collectors" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">badge</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Collectors</span>
+          </a>
+          <a href="#markets" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">storefront</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Markets</span>
+          </a>
+          <a href="#commission-rules" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">percent</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Commission rules</span>
+          </a>
+          <a href="#batch-template" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">table_chart</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Batch template</span>
+          </a>
+          <a href="#security-settings" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">security</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Security settings</span>
+          </a>
+          <a href="#system-settings" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">System settings</span>
+          </a>
+          <a href="#activity-log" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Activity log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Alinafe Tembo</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Administrator</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Commission rules</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Configure disbursement commission tiers and test loan payouts</p>
+        </div>
+      </header>
+
+      <!-- Card 1: Current rules -->
+      <section aria-label="Current rules" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Current rules</h2>
+          <button type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Edit rules</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Loan principal range</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Commission</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container tabular-nums" data-design-text-token="body-sm">Below MWK 500,000</td>
+                <td class="px-4 py-3.5 font-label text-label-md text-on-surface-container tabular-nums" data-design-text-token="label-md">MWK 2,000</td>
+              </tr>
+
+              <tr>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container tabular-nums" data-design-text-token="body-sm">Exactly MWK 500,000</td>
+                <td class="px-4 py-3.5">
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-surface-container tabular-nums" data-design-text-token="label-md">MWK 2,000 (default, waiting for management decision)</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">To confirm</span>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container tabular-nums" data-design-text-token="body-sm">Above MWK 500,000</td>
+                <td class="px-4 py-3.5 font-label text-label-md text-on-surface-container tabular-nums" data-design-text-token="label-md">MWK 5,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Card 2: Test a loan -->
+      <section aria-label="Test a loan" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Test a loan</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-end">
+          <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+            <label for="test-loan-principal" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Loan principal</label>
+            <input id="test-loan-principal" type="text" value="MWK 600,000" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-md tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          </div>
+
+          <div class="md:col-span-8 p-gutter-md rounded-md bg-success-container border border-outline-variant flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-on-success-container shrink-0" aria-hidden="true">calculate</span>
+            <p id="test-loan-result" class="font-label text-label-md text-on-success-container tabular-nums" data-design-text-token="label-md">
+              Commission MWK 5,000. Net amount handed to client MWK 595,000.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3: Change history -->
+      <section aria-label="Change history" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <div class="px-gutter-lg py-gutter-md border-b border-outline-variant">
+          <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Change history</h2>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Date</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Changed by</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Old rule</th>
+                <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">New rule</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">18 Dec 2026, 14:20</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Alinafe Tembo</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Above MWK 500,000: MWK 4,000</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-accent tabular-nums" data-design-text-token="body-sm">Above MWK 500,000: MWK 5,000</td>
+              </tr>
+
+              <tr>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">04 Nov 2026, 09:15</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Kondwani Phiri</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Below MWK 500,000: MWK 1,500</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-accent tabular-nums" data-design-text-token="body-sm">Below MWK 500,000: MWK 2,000</td>
+              </tr>
+
+              <tr>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">12 Sep 2026, 16:05</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Alinafe Tembo</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Exactly MWK 500,000: MWK 1,500</td>
+                <td class="px-4 py-3.5 font-body text-body-sm text-accent tabular-nums" data-design-text-token="body-sm">Exactly MWK 500,000: MWK 2,000 (default)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var input = document.getElementById('test-loan-principal');
+      var result = document.getElementById('test-loan-result');
+      if (input && result) {
+        input.addEventListener('input', function () {
+          var digits = input.value.replace(/[^0-9]/g, '');
+          var principal = parseInt(digits, 10);
+          if (isNaN(principal) || principal <= 0) {
+            result.textContent = 'Enter a valid loan principal in MWK.';
+            return;
+          }
+          var commission = principal > 500000 ? 5000 : 2000;
+          var net = Math.max(0, principal - commission);
+          result.textContent =
+            'Commission MWK ' +
+            commission.toLocaleString('en-US') +
+            '. Net amount handed to client MWK ' +
+            net.toLocaleString('en-US') +
+            '.';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

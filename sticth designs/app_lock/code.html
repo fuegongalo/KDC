@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App lock — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col px-gutter-lg py-gutter-lg gap-5" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- State 1: App Lock with Wrong PIN Message -->
+    <section aria-label="App lock" class="flex flex-col gap-4">
+
+      <!-- App & Collector Identity -->
+      <header class="flex flex-col items-center text-center gap-2 pt-1">
+        <div class="min-w-12 min-h-12 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-accent">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock</span>
+        </div>
+        <p class="font-label text-label-md text-accent">Kairos Digital Collections</p>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Grace M.</h1>
+        <p class="font-body text-body-sm text-on-surface-variant text-balance">The app locked after 3 minutes of no use.</p>
+      </header>
+
+      <!-- Six PIN Dots -->
+      <div aria-label="PIN entry progress" id="lock-pin-dots" class="flex items-center justify-center gap-3.5 py-1">
+        <span class="pin-dot w-4 h-4 rounded-full bg-on-error-container border-2 border-on-error-container"></span>
+        <span class="pin-dot w-4 h-4 rounded-full bg-on-error-container border-2 border-on-error-container"></span>
+        <span class="pin-dot w-4 h-4 rounded-full bg-on-error-container border-2 border-on-error-container"></span>
+        <span class="pin-dot w-4 h-4 rounded-full bg-on-error-container border-2 border-on-error-container"></span>
+        <span class="pin-dot w-4 h-4 rounded-full bg-on-error-container border-2 border-on-error-container"></span>
+        <span class="pin-dot w-4 h-4 rounded-full bg-on-error-container border-2 border-on-error-container"></span>
+      </div>
+
+      <!-- Wrong PIN Error State -->
+      <div id="wrong-pin-alert" role="alert" class="bg-error-container border border-on-error-container/30 rounded-md px-3.5 py-2.5 flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-title-lg text-on-error-container shrink-0" aria-hidden="true">error</span>
+        <p class="font-body text-body-sm text-on-error-container">Wrong PIN. 2 tries left.</p>
+      </div>
+
+      <!-- Large Number Keypad -->
+      <div aria-label="Number keypad" class="grid grid-cols-3 gap-2.5">
+        <button type="button" data-key="1" class="keypad-btn min-h-14 rounded-md bg-surface-container border border-outline-variant hover:border-accent text-on-surface-container font-headline text-headline-md cursor-pointer transition-colors">1</button>
+        <button type="button" data-key="2" class="keypad-btn min-h-14 rounded-md bg-surface-container border border-outline-variant hover:border-accent text-on-surface-container font-headline text-headline-md cursor-pointer transition-colors">2</button>
+        <button type="button" data-key="3" class="keypad-btn min-h-14 rounded-md bg-surface-container border border-outline-variant hover:border-accent text-on-surface-container font-headline text-headline-md cursor-pointer transition-colors">3</button>
+        <button type="button" data-key="4" class="keypad-btn min-h-14 rounded-md bg-surface-container border border-outline-variant hover:border-accent text-on-surface-container font-headline text-headline-md cursor-pointer transition-colors">4</button>
+        <button type="button" data-key="5" class="keypad-btn min-h-14 rounded-md bg-surface-container border border-outline-variant hover:border-accent text-on-surface-container font-headline text-headline-md cursor-pointer transition-colors">5</button>
+        <button type="button" data-key="6" class="keypad-btn min-h-14 rounded-md bg-surface-container border border-outline-variant hover:border-accent text-on-surface-container font-headline text-headline-md cursor-pointer transition-colors">6</button>
+        <button type="button" data-key="7" class="keypad-btn min-h-14 rounded-md bg-surface-container border border-outline-variant hover:border-accent text-on-surface-container font-headline text-headline-md cursor-pointer transition-colors">7</button>
+        <button type="button" data-key="8" class="keypad-btn min-h-14 rounded-md bg-surface-container border border-outline-variant hover:border-accent text-on-surface-container font-headline text-headline-md cursor-pointer transition-colors">8</button>
+        <button type="button" data-key="9" class="keypad-btn min-h-14 rounded-md bg-surface-container border border-outline-variant hover:border-accent text-on-surface-container font-headline text-headline-md cursor-pointer transition-colors">9</button>
+        <div aria-hidden="true"></div>
+        <button type="button" data-key="0" class="keypad-btn min-h-14 rounded-md bg-surface-container border border-outline-variant hover:border-accent text-on-surface-container font-headline text-headline-md cursor-pointer transition-colors">0</button>
+        <button type="button" id="keypad-back" aria-label="Delete digit" class="min-h-14 rounded-md bg-surface-container-high border border-outline-variant hover:border-accent text-on-surface-container flex items-center justify-center cursor-pointer transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">backspace</span>
+        </button>
+      </div>
+
+      <!-- Fingerprint Button & Sign In Again Link -->
+      <div class="flex flex-col items-center gap-2 pt-1">
+        <button type="button" class="min-h-12 w-full rounded-md bg-surface-container border border-outline-variant hover:border-accent text-on-surface-container font-label text-label-lg flex items-center justify-center gap-2.5 cursor-pointer transition-colors">
+          <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">fingerprint</span>
+          <span>Use fingerprint</span>
+        </button>
+        <a href="../mobile-login/MobileLogin.html" class="min-h-12 px-4 inline-flex items-center justify-center font-label text-label-md text-accent hover:underline">
+          Sign in again
+        </a>
+      </div>
+    </section>
+
+    <!-- State 2: Session Ended -->
+    <section aria-label="Session ended state" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-3.5">
+      <div class="flex items-start gap-3">
+        <div class="min-w-12 min-h-12 rounded-md bg-warning-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg text-on-warning-container" aria-hidden="true">schedule</span>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Your session ended. Sign in again.</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Enter your email and password to continue collecting.</p>
+        </div>
+      </div>
+      <a href="../mobile-login/MobileLogin.html" class="min-h-12 w-full rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg flex items-center justify-center transition-colors">
+        Sign in again
+      </a>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      let pin = '';
+      const dots = document.querySelectorAll('#lock-pin-dots .pin-dot');
+      const alertBox = document.getElementById('wrong-pin-alert');
+
+      function updateDots() {
+        dots.forEach((dot, idx) => {
+          dot.className = 'pin-dot w-4 h-4 rounded-full border-2 ' + (idx < pin.length
+            ? 'bg-accent border-accent'
+            : 'bg-surface-container border-outline');
+        });
+      }
+
+      document.querySelectorAll('.keypad-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (pin.length < 6) {
+            pin += btn.getAttribute('data-key');
+            updateDots();
+            if (pin.length === 6 && alertBox) {
+              alertBox.hidden = false;
+            }
+          }
+        });
+      });
+
+      const backBtn = document.getElementById('keypad-back');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          pin = pin.slice(0, -1);
+          updateDots();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

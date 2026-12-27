@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>End-of-day reports — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Office Staff Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md px-2 pt-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="#sessions" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">event_note</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Sessions</span>
+          </a>
+          <a href="#clients" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">groups</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Clients</span>
+          </a>
+          <a href="#matching" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Matching</span>
+          </a>
+          <a href="#assignments" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">assignment_ind</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Assignments</span>
+          </a>
+          <a href="#receipts" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">receipt_long</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Receipts</span>
+          </a>
+          <a href="#transactions" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">payments</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Transactions</span>
+          </a>
+          <a href="#corrections" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">edit_note</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Corrections</span>
+          </a>
+          <a href="#batch" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Batch</span>
+          </a>
+          <a href="#reports" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Reports</span>
+          </a>
+          <a href="#verification" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Verification</span>
+          </a>
+          <a href="#notifications" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">notifications</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Notifications</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">M. Vance</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe Collection Office</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">End-of-day reports</h1>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface-container-high border border-outline-variant font-label text-body-sm text-on-surface-container">
+              <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">location_on</span>
+              <span>Limbe, 21 Dec 2026</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Review each collector&#39;s end-of-day reconciliation, cash count differences, and digital transfer status</p>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-warning-container border border-on-warning-container/30 text-on-warning-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment_turned_in</span>
+          <span class="font-label text-label-md tabular-nums">3 of 4 collectors submitted</span>
+        </div>
+      </header>
+
+      <!-- Collectors End-of-Day Table -->
+      <section aria-label="Collector end-of-day reports" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-2.5 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap">Collector</th>
+                <th scope="col" class="px-2.5 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap text-right">Scheduled</th>
+                <th scope="col" class="px-2.5 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap text-right">Unscheduled</th>
+                <th scope="col" class="px-2.5 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap text-right">Arrears</th>
+                <th scope="col" class="px-2.5 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap text-right">Commissions</th>
+                <th scope="col" class="px-2.5 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap text-right">Recorded cash</th>
+                <th scope="col" class="px-2.5 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap text-right">Digital total</th>
+                <th scope="col" class="px-2.5 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap text-right">Cash counted</th>
+                <th scope="col" class="px-2.5 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap">Difference</th>
+                <th scope="col" class="px-2.5 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap">Digital transfer status</th>
+                <th scope="col" class="px-2.5 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap">Report status</th>
+              </tr>
+            </thead>
+            <tbody id="reports-tbody" class="divide-y divide-outline-variant">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Selected Collector Report Detail Panel -->
+      <section aria-label="Collector report detail" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Panel Header -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            </span>
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h2 id="detail-collector-name" class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Chisomo Banda</h2>
+                <span id="detail-report-chip" class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm">Submitted</span>
+              </div>
+              <p id="detail-submitted-meta" class="font-body text-body-sm text-on-surface-variant mt-0.5">Limbe Market · Submitted at 17:12 on 21 Dec 2026</p>
+            </div>
+          </div>
+
+          <button type="button" id="btn-mark-reviewed" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+            <span id="btn-mark-reviewed-label">Mark reviewed</span>
+          </button>
+        </div>
+
+        <!-- Report Body: 3 Columns -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md">
+
+          <!-- Column 1: Collector's Summary & Cash Reconciliation -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-container">Collection &amp; cash summary</span>
+              <span id="detail-diff-chip" class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm tabular-nums whitespace-nowrap shrink-0">-MWK 5,000</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 font-body text-body-sm">
+              <div class="p-2 rounded-md bg-surface-container border border-outline-variant">
+                <span class="text-on-surface-variant block">Scheduled</span>
+                <span id="detail-scheduled" class="text-on-surface-container font-medium tabular-nums">MWK 240,000</span>
+              </div>
+              <div class="p-2 rounded-md bg-surface-container border border-outline-variant">
+                <span class="text-on-surface-variant block">Unscheduled</span>
+                <span id="detail-unscheduled" class="text-on-surface-container font-medium tabular-nums">MWK 15,000</span>
+              </div>
+              <div class="p-2 rounded-md bg-surface-container border border-outline-variant">
+                <span class="text-on-surface-variant block">Arrears</span>
+                <span id="detail-arrears" class="text-on-surface-container font-medium tabular-nums">MWK 35,000</span>
+              </div>
+              <div class="p-2 rounded-md bg-surface-container border border-outline-variant">
+                <span class="text-on-surface-variant block">Commissions</span>
+                <span id="detail-commissions" class="text-on-surface-container font-medium tabular-nums">MWK 3,000</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-outline-variant flex flex-col gap-1.5 font-body text-body-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface-variant">Recorded cash</span>
+                <span id="detail-recorded-cash" class="text-on-surface-container font-medium tabular-nums">MWK 195,000</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface-variant">Cash counted</span>
+                <span id="detail-cash-counted" class="text-on-surface-container font-semibold tabular-nums">MWK 190,000</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface-variant">Digital total</span>
+                <span id="detail-digital-total" class="text-on-surface-container font-medium tabular-nums">MWK 98,000</span>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-on-surface-variant">Digital transfer status</span>
+                <span id="detail-transfer-status" class="inline-flex items-center px-2 py-0.5 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm">Pending</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Transfers Between Collectors -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-container">Transfers between collectors</span>
+              <span id="detail-transfers-count" class="inline-flex items-center px-2 py-0.5 rounded-md bg-surface-container-high text-on-surface-container font-label text-body-sm tabular-nums">2</span>
+            </div>
+
+            <div id="detail-transfers-list" class="flex flex-col gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Column 3: Outstanding Issues -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-container">Outstanding issues</span>
+              <span id="detail-issues-count" class="inline-flex items-center px-2 py-0.5 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm tabular-nums">2</span>
+            </div>
+
+            <div id="detail-issues-list" class="flex flex-col gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const collectors = [
+        {
+          id: 'COL-01',
+          name: 'Chisomo Banda',
+          meta: 'Limbe Market · Submitted at 17:12 on 21 Dec 2026',
+          scheduled: 'MWK 240,000',
+          unscheduled: 'MWK 15,000',
+          arrears: 'MWK 35,000',
+          commissions: 'MWK 3,000',
+          recordedCash: 'MWK 195,000',
+          digitalTotal: 'MWK 98,000',
+          cashCounted: 'MWK 190,000',
+          difference: '-MWK 5,000',
+          diffOk: false,
+          transferStatus: 'Pending',
+          reportStatus: 'Submitted',
+          transfers: [
+            { direction: 'Handed to Tadala Phiri', amount: 'MWK 15,000', note: 'Change float returned at 14:30' },
+            { direction: 'Received from Kondwani Nkhoma', amount: 'MWK 10,000', note: 'Shared group collection for Limbe North' }
+          ],
+          issues: [
+            { severity: 'amber', title: 'Cash shortage of MWK 5,000', detail: 'Collector noted possible unrecorded change given at stall #14.' },
+            { severity: 'amber', title: '1 pending Airtel Money transfer', detail: 'TX-2026-8841 awaiting statement confirmation.' }
+          ]
+        },
+        {
+          id: 'COL-02',
+          name: 'Tadala Phiri',
+          meta: 'Limbe Market · Submitted at 16:58 on 21 Dec 2026',
+          scheduled: 'MWK 185,000',
+          unscheduled: 'MWK 10,000',
+          arrears: 'MWK 25,000',
+          commissions: 'MWK 2,000',
+          recordedCash: 'MWK 142,000',
+          digitalTotal: 'MWK 80,000',
+          cashCounted: 'MWK 142,000',
+          difference: 'MWK 0',
+          diffOk: true,
+          transferStatus: 'Received by company',
+          reportStatus: 'Reviewed',
+          transfers: [
+            { direction: 'Received from Chisomo Banda', amount: 'MWK 15,000', note: 'Change float returned at 14:30' }
+          ],
+          issues: []
+        },
+        {
+          id: 'COL-03',
+          name: 'Kondwani Nkhoma',
+          meta: 'Limbe Market · Submitted at 17:04 on 21 Dec 2026',
+          scheduled: 'MWK 150,000',
+          unscheduled: 'MWK 5,000',
+          arrears: 'MWK 25,000',
+          commissions: 'MWK 2,000',
+          recordedCash: 'MWK 112,000',
+          digitalTotal: 'MWK 70,000',
+          cashCounted: 'MWK 112,000',
+          difference: 'MWK 0',
+          diffOk: true,
+          transferStatus: 'Recorded',
+          reportStatus: 'Submitted',
+          transfers: [
+            { direction: 'Handed to Chisomo Banda', amount: 'MWK 10,000', note: 'Shared group collection for Limbe North' }
+          ],
+          issues: [
+            { severity: 'amber', title: '1 missing receipt number (#0188)', detail: 'Marked for verification in Receipt register.' }
+          ]
+        },
+        {
+          id: 'COL-04',
+          name: 'Thandiwe Moyo',
+          meta: 'Limbe Market · Not yet submitted',
+          scheduled: 'MWK 65,000',
+          unscheduled: 'MWK 0',
+          arrears: 'MWK 0',
+          commissions: 'MWK 0',
+          recordedCash: 'MWK 45,000',
+          digitalTotal: 'MWK 20,000',
+          cashCounted: '—',
+          difference: '—',
+          diffOk: null,
+          transferStatus: 'Pending',
+          reportStatus: 'Not submitted',
+          transfers: [],
+          issues: [
+            { severity: 'error', title: 'End-of-day report not submitted', detail: 'Collector still syncing field device.' }
+          ]
+        }
+      ];
+
+      let selectedId = 'COL-01';
+      const tbody = document.getElementById('reports-tbody');
+
+      function transferChip(status) {
+        if (status === 'Received by company') {
+          return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap">Received by company</span>';
+        }
+        if (status === 'Recorded') {
+          return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-surface-container-high text-on-surface-container font-label text-body-sm whitespace-nowrap">Recorded</span>';
+        }
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm whitespace-nowrap">Pending</span>';
+      }
+
+      function reportChip(status) {
+        if (status === 'Reviewed') {
+          return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap">Reviewed</span>';
+        }
+        if (status === 'Submitted') {
+          return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-surface-container-high text-accent font-label text-body-sm whitespace-nowrap">Submitted</span>';
+        }
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-error-container text-on-error-container font-label text-body-sm whitespace-nowrap">Not submitted</span>';
+      }
+
+      function diffChip(item) {
+        if (item.diffOk === true) {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm tabular-nums whitespace-nowrap">${item.difference}</span>`;
+        }
+        if (item.diffOk === false) {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm tabular-nums whitespace-nowrap">${item.difference}</span>`;
+        }
+        return '<span class="font-body text-body-sm text-on-surface-variant">—</span>';
+      }
+
+      function renderTable() {
+        tbody.innerHTML = collectors.map(item => {
+          const isSelected = item.id === selectedId;
+          const rowClass = isSelected
+            ? 'bg-primary/15 border-l-2 border-l-accent cursor-pointer transition-colors'
+            : 'hover:bg-surface-container-high/50 cursor-pointer transition-colors';
+
+          return `
+            <tr data-id="${item.id}" class="${rowClass}">
+              <td class="px-2.5 py-3 font-label text-body-sm text-on-surface-container whitespace-nowrap">${item.name}</td>
+              <td class="px-2.5 py-3 font-body text-body-sm text-on-surface-container whitespace-nowrap text-right tabular-nums">${item.scheduled}</td>
+              <td class="px-2.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap text-right tabular-nums">${item.unscheduled}</td>
+              <td class="px-2.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap text-right tabular-nums">${item.arrears}</td>
+              <td class="px-2.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap text-right tabular-nums">${item.commissions}</td>
+              <td class="px-2.5 py-3 font-body text-body-sm text-on-surface-container whitespace-nowrap text-right tabular-nums">${item.recordedCash}</td>
+              <td class="px-2.5 py-3 font-body text-body-sm text-on-surface-container whitespace-nowrap text-right tabular-nums">${item.digitalTotal}</td>
+              <td class="px-2.5 py-3 font-body text-body-sm text-on-surface-container font-medium whitespace-nowrap text-right tabular-nums">${item.cashCounted}</td>
+              <td class="px-2.5 py-3 whitespace-nowrap">${diffChip(item)}</td>
+              <td class="px-2.5 py-3 whitespace-nowrap">${transferChip(item.transferStatus)}</td>
+              <td class="px-2.5 py-3 whitespace-nowrap">${reportChip(item.reportStatus)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('tr').forEach(tr => {
+          tr.addEventListener('click', () => {
+            selectedId = tr.getAttribute('data-id');
+            renderTable();
+            renderDetail();
+          });
+        });
+      }
+
+      function renderDetail() {
+        const item = collectors.find(c => c.id === selectedId);
+        if (!item) return;
+
+        document.getElementById('detail-collector-name').textContent = item.name;
+        document.getElementById('detail-submitted-meta').textContent = item.meta;
+
+        const reportChipEl = document.getElementById('detail-report-chip');
+        reportChipEl.textContent = item.reportStatus;
+        if (item.reportStatus === 'Reviewed') {
+          reportChipEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm';
+        } else if (item.reportStatus === 'Submitted') {
+          reportChipEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-md bg-surface-container-high text-accent font-label text-body-sm';
+        } else {
+          reportChipEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-md bg-error-container text-on-error-container font-label text-body-sm';
+        }
+
+        const diffChipEl = document.getElementById('detail-diff-chip');
+        if (item.diffOk === true) {
+          diffChipEl.textContent = item.difference;
+          diffChipEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm tabular-nums';
+        } else if (item.diffOk === false) {
+          diffChipEl.textContent = item.difference;
+          diffChipEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm tabular-nums';
+        } else {
+          diffChipEl.textContent = 'Pending count';
+          diffChipEl.className = 'inline-flex items-center px-2.5 py-0.5 rounded-md bg-surface-container-high text-on-surface-variant font-label text-body-sm';
+        }
+
+        document.getElementById('detail-scheduled').textContent = item.scheduled;
+        document.getElementById('detail-unscheduled').textContent = item.unscheduled;
+        document.getElementById('detail-arrears').textContent = item.arrears;
+        document.getElementById('detail-commissions').textContent = item.commissions;
+        document.getElementById('detail-recorded-cash').textContent = item.recordedCash;
+        document.getElementById('detail-cash-counted').textContent = item.cashCounted;
+        document.getElementById('detail-digital-total').textContent = item.digitalTotal;
+
+        const transferEl = document.getElementById('detail-transfer-status');
+        transferEl.textContent = item.transferStatus;
+        if (item.transferStatus === 'Received by company') {
+          transferEl.className = 'inline-flex items-center px-2 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm';
+        } else if (item.transferStatus === 'Recorded') {
+          transferEl.className = 'inline-flex items-center px-2 py-0.5 rounded-md bg-surface-container-high text-on-surface-container font-label text-body-sm';
+        } else {
+          transferEl.className = 'inline-flex items-center px-2 py-0.5 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm';
+        }
+
+        // Transfers list
+        document.getElementById('detail-transfers-count').textContent = item.transfers.length;
+        const transfersList = document.getElementById('detail-transfers-list');
+        if (item.transfers.length === 0) {
+          transfersList.innerHTML = '<div class="p-3 rounded-md bg-surface-container border border-outline-variant font-body text-body-sm text-on-surface-variant">No transfers between collectors recorded.</div>';
+        } else {
+          transfersList.innerHTML = item.transfers.map(t => `
+            <div class="p-2.5 rounded-md bg-surface-container border border-outline-variant flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-body-sm text-on-surface-container">${t.direction}</span>
+                <span class="font-label text-body-sm text-accent tabular-nums whitespace-nowrap shrink-0">${t.amount}</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant">${t.note}</span>
+            </div>
+          `).join('');
+        }
+
+        // Issues list
+        const issuesCountEl = document.getElementById('detail-issues-count');
+        issuesCountEl.textContent = item.issues.length;
+        issuesCountEl.className = item.issues.length > 0
+          ? 'inline-flex items-center px-2 py-0.5 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm tabular-nums'
+          : 'inline-flex items-center px-2 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm tabular-nums';
+
+        const issuesList = document.getElementById('detail-issues-list');
+        if (item.issues.length === 0) {
+          issuesList.innerHTML = '<div class="p-3 rounded-md bg-success-container/60 border border-accent/30 font-body text-body-sm text-on-success-container">No outstanding issues for this report.</div>';
+        } else {
+          issuesList.innerHTML = item.issues.map(iss => {
+            const boxClass = iss.severity === 'error'
+              ? 'bg-error-container border-on-error-container/30 text-on-error-container'
+              : 'bg-warning-container border-on-warning-container/30 text-on-warning-container';
+            return `
+              <div class="p-2.5 rounded-md border ${boxClass} flex flex-col gap-0.5">
+                <span class="font-label text-body-sm">${iss.title}</span>
+                <span class="font-body text-body-sm opacity-90">${iss.detail}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Mark reviewed button state
+        const btnMark = document.getElementById('btn-mark-reviewed');
+        const btnLabel = document.getElementById('btn-mark-reviewed-label');
+        if (item.reportStatus === 'Reviewed') {
+          btnMark.disabled = true;
+          btnMark.className = 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md cursor-default';
+          btnLabel.textContent = 'Reviewed';
+        } else if (item.reportStatus === 'Not submitted') {
+          btnMark.disabled = true;
+          btnMark.className = 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md opacity-60 cursor-not-allowed';
+          btnLabel.textContent = 'Mark reviewed';
+        } else {
+          btnMark.disabled = false;
+          btnMark.className = 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer';
+          btnLabel.textContent = 'Mark reviewed';
+        }
+      }
+
+      document.getElementById('btn-mark-reviewed').addEventListener('click', () => {
+        const item = collectors.find(c => c.id === selectedId);
+        if (!item || item.reportStatus !== 'Submitted') return;
+        item.reportStatus = 'Reviewed';
+        renderTable();
+        renderDetail();
+      });
+
+      renderTable();
+      renderDetail();
+    })();
+  </script>
+
+
+</body></html>

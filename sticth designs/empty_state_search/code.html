@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empty search — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Search Input -->
+    <header class="px-gutter-lg pt-gutter-xl pb-gutter-md flex flex-col gap-3">
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Find client</h1>
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined text-title-lg text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+        <input id="search-query" type="search" value="Kachale" aria-label="Search client or group" placeholder="Search name or group..." class="w-full min-h-12 pl-11 pr-11 rounded-md bg-surface-container-low border border-outline text-on-surface placeholder-on-surface-variant font-body text-body-md focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
+        <button type="button" id="clear-icon-btn" aria-label="Clear search text" class="absolute right-1.5 w-10 h-10 rounded-md flex items-center justify-center text-on-surface-variant hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered Empty State -->
+    <main class="flex-1 px-gutter-lg flex flex-col items-center justify-center text-center pb-24">
+      <div class="w-full bg-surface-container border border-outline-variant rounded-md p-6 flex flex-col items-center gap-4">
+        <span class="inline-flex items-center justify-center w-16 h-16 rounded-md bg-surface-container-low border border-outline-variant text-accent">
+          <span class="material-symbols-outlined text-4xl" aria-hidden="true">search_off</span>
+        </span>
+        <div class="flex flex-col gap-1.5">
+          <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">No client found</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Check the spelling or search by group.</p>
+        </div>
+        <button type="button" id="clear-search-btn" class="w-full min-h-12 px-5 py-3 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-lg inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
+          <span>Clear search</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant grid grid-cols-4 px-2 py-1.5">
+      <a href="../my-collection-list/MyCollectionList.html" aria-current="page" class="min-h-12 flex flex-col items-center justify-center gap-0.5 rounded-md bg-success-container text-accent font-label text-body-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">checklist</span>
+        <span>List</span>
+      </a>
+      <a href="../my-history/MyHistory.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant hover:text-on-surface-container font-label text-body-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+        <span>History</span>
+      </a>
+      <a href="../end-of-day/EndOfDay.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant hover:text-on-surface-container font-label text-body-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+        <span>End of day</span>
+      </a>
+      <a href="../mobile-notifications/MobileNotifications.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant hover:text-on-surface-container font-label text-body-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        <span>Alerts</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const input = document.getElementById('search-query');
+      const clearIconBtn = document.getElementById('clear-icon-btn');
+      const clearBtn = document.getElementById('clear-search-btn');
+      function clearSearch() {
+        input.value = '';
+        input.focus();
+      }
+      clearIconBtn.addEventListener('click', clearSearch);
+      clearBtn.addEventListener('click', clearSearch);
+    })();
+  </script>
+
+
+</body></html>

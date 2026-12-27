@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch template profile — Kairos Digital Collections Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-sm">
+          <a href="#users" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Users</span>
+          </a>
+          <a href="#collectors" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">badge</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Collectors</span>
+          </a>
+          <a href="#markets" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">storefront</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Markets</span>
+          </a>
+          <a href="#commission-rules" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">percent</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Commission rules</span>
+          </a>
+          <a href="#batch-template" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">table_chart</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Batch template</span>
+          </a>
+          <a href="#security-settings" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">security</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Security settings</span>
+          </a>
+          <a href="#system-settings" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">System settings</span>
+          </a>
+          <a href="#activity-log" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Activity log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Alinafe Tembo</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Administrator</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Batch template profile</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Manage column order and formatting for core system batch uploads</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">play_arrow</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Run test file</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Create new profile</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Warning Box -->
+      <div role="alert" class="p-gutter-md rounded-md bg-warning-container border border-outline-variant flex items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-title-lg text-on-warning-container shrink-0" aria-hidden="true">warning</span>
+        <p class="font-label text-label-md text-on-warning-container" data-design-text-token="label-md">
+          Test a new profile in the existing system before you use it.
+        </p>
+      </div>
+
+      <!-- Top Card: Active profile -->
+      <section aria-label="Active profile" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Active profile</h2>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+            <span>In use</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+          <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Profile name</span>
+            <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Limbe Core Batch</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Version</span>
+            <span class="font-label text-label-md text-accent tabular-nums" data-design-text-token="label-md">Version 3</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">File type</span>
+            <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">CSV (.csv)</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Encoding</span>
+            <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">UTF-8</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Date format</span>
+            <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">M/D/Y</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Number format</span>
+            <span class="font-label text-label-md text-on-surface-container tabular-nums" data-design-text-token="label-md">1234.56</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Grid: Required columns in order + Profile versions -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Table: Required columns in order -->
+        <section aria-label="Required columns in order" class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Required columns in order</h2>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">12 columns</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Order</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Column name</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-on-surface-variant text-right" data-design-text-token="label-md">Locked</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                      <span>1</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2.5 font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Loan ID</td>
+                  <td class="px-4 py-2.5 text-right"><span class="material-symbols-outlined text-body-lg text-accent" aria-label="Locked">lock</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                      <span>2</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2.5 font-label text-label-md text-on-surface-container" data-design-text-token="label-md">National ID</td>
+                  <td class="px-4 py-2.5 text-right"><span class="material-symbols-outlined text-body-lg text-accent" aria-label="Locked">lock</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                      <span>3</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2.5 font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Name</td>
+                  <td class="px-4 py-2.5 text-right"><span class="material-symbols-outlined text-body-lg text-accent" aria-label="Locked">lock</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                      <span>4</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2.5 font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Surname</td>
+                  <td class="px-4 py-2.5 text-right"><span class="material-symbols-outlined text-body-lg text-accent" aria-label="Locked">lock</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                      <span>5</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2.5 font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Group</td>
+                  <td class="px-4 py-2.5 text-right"><span class="material-symbols-outlined text-body-lg text-accent" aria-label="Locked">lock</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                      <span>6</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2.5 font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Market</td>
+                  <td class="px-4 py-2.5 text-right"><span class="material-symbols-outlined text-body-lg text-accent" aria-label="Locked">lock</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                      <span>7</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2.5 font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Balance</td>
+                  <td class="px-4 py-2.5 text-right"><span class="material-symbols-outlined text-body-lg text-accent" aria-label="Locked">lock</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                      <span>8</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2.5 font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Arrears</td>
+                  <td class="px-4 py-2.5 text-right"><span class="material-symbols-outlined text-body-lg text-accent" aria-label="Locked">lock</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                      <span>9</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2.5 font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Date(M/D/Y)</td>
+                  <td class="px-4 py-2.5 text-right"><span class="material-symbols-outlined text-body-lg text-accent" aria-label="Locked">lock</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                      <span>10</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2.5 font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Installment</td>
+                  <td class="px-4 py-2.5 text-right"><span class="material-symbols-outlined text-body-lg text-accent" aria-label="Locked">lock</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                      <span>11</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2.5 font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Period</td>
+                  <td class="px-4 py-2.5 text-right"><span class="material-symbols-outlined text-body-lg text-accent" aria-label="Locked">lock</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">drag_indicator</span>
+                      <span>12</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-2.5 font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Amount</td>
+                  <td class="px-4 py-2.5 text-right"><span class="material-symbols-outlined text-body-lg text-accent" aria-label="Locked">lock</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Table: Profile versions -->
+        <section aria-label="Profile versions" class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant">
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Profile versions</h2>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Version</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Created date</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Created by</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Test upload result</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant text-right" data-design-text-token="label-md">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-4 py-3.5 font-label text-label-md text-on-surface-container tabular-nums" data-design-text-token="label-md">Version 3</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">15 Dec 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Alinafe Tembo</td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Passed</span>
+                  </td>
+                  <td class="px-4 py-3.5 text-right">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">In use</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="px-4 py-3.5 font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Version 2</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">02 Oct 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kondwani Phiri</td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Passed</span>
+                  </td>
+                  <td class="px-4 py-3.5 text-right">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Old</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="px-4 py-3.5 font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Version 1</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">14 Jul 2026</td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Alinafe Tembo</td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Not tested</span>
+                  </td>
+                  <td class="px-4 py-3.5 text-right">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Old</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+
+</body></html>

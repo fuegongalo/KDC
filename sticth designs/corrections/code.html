@@ -1,0 +1,607 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corrections — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Office Staff Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md px-2 pt-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="#sessions" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">event_note</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Sessions</span>
+          </a>
+          <a href="#clients" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">groups</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Clients</span>
+          </a>
+          <a href="#matching" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Matching</span>
+          </a>
+          <a href="#assignments" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">assignment_ind</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Assignments</span>
+          </a>
+          <a href="#receipts" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">receipt_long</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Receipts</span>
+          </a>
+          <a href="#transactions" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">payments</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Transactions</span>
+          </a>
+          <a href="#corrections" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_note</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Corrections</span>
+          </a>
+          <a href="#batch" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Batch</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Reports</span>
+          </a>
+          <a href="#verification" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Verification</span>
+          </a>
+          <a href="#notifications" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">notifications</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Notifications</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">M. Vance</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe Collection Office</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Corrections</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Review field correction requests, compare original and proposed records, and approve or reject changes</p>
+        </div>
+      </header>
+
+      <!-- Status Tabs -->
+      <div role="tablist" aria-label="Correction request status" class="flex flex-wrap items-center gap-2 border-b border-outline-variant pb-3">
+        <button type="button" role="tab" aria-selected="true" data-tab="waiting" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span>Waiting for approval</span>
+          <span id="badge-waiting" class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-surface/30 text-on-primary font-label text-body-sm tabular-nums">3</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-tab="approved" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-container-high text-on-surface-variant hover:text-on-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span>Approved</span>
+          <span id="badge-approved" class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-surface-container text-on-surface-variant font-label text-body-sm tabular-nums">2</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-tab="rejected" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-container-high text-on-surface-variant hover:text-on-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span>Rejected</span>
+          <span id="badge-rejected" class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-surface-container text-on-surface-variant font-label text-body-sm tabular-nums">1</span>
+        </button>
+      </div>
+
+      <!-- Main Workspace: Table + Side Panel -->
+      <section aria-label="Correction requests and review panel" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+        <!-- Left: Corrections Table -->
+        <div class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap">Request date</th>
+                  <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap">Transaction reference</th>
+                  <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap">Client</th>
+                  <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap">Collector</th>
+                  <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap">Reason</th>
+                  <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap">Old value</th>
+                  <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap">New value</th>
+                  <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant whitespace-nowrap">Requested by</th>
+                </tr>
+              </thead>
+              <tbody id="corrections-tbody" class="divide-y divide-outline-variant">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Correction Detail Side Panel -->
+        <aside aria-label="Correction detail" class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-lg text-on-surface-container truncate" data-design-text-token="title-lg">Correction detail</h2>
+              <p id="panel-subtitle" class="font-body text-body-sm text-accent tabular-nums mt-0.5 truncate">TX-2026-8839 · Agnes Chirwa</p>
+            </div>
+            <span id="panel-reason-chip" class="inline-flex items-center px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface-container font-label text-body-sm shrink-0">Wrong amount</span>
+          </div>
+
+          <!-- Amber Batch Warning Banner -->
+          <div id="batch-warning-banner" role="alert" class="flex items-start gap-2.5 p-3 rounded-md bg-warning-container border border-on-warning-container/30 text-on-warning-container">
+            <span class="material-symbols-outlined text-title-lg shrink-0 mt-0.5" aria-hidden="true">warning</span>
+            <p class="font-body text-body-sm leading-snug">The batch file was already generated. A manager must approve this correction.</p>
+          </div>
+
+          <!-- Original vs Corrected Side-by-Side -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <!-- Original Record -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-3 flex flex-col gap-2">
+              <span class="font-label text-body-sm text-on-surface-variant">Original record</span>
+              <div class="flex flex-col gap-1.5 font-body text-body-sm">
+                <div>
+                  <span class="text-on-surface-variant block">Client</span>
+                  <span id="orig-client" class="text-on-surface-container font-medium">Agnes Chirwa</span>
+                </div>
+                <div>
+                  <span class="text-on-surface-variant block">Amount</span>
+                  <span id="orig-amount" class="text-on-surface-container font-medium tabular-nums">MWK 25,000</span>
+                </div>
+                <div>
+                  <span class="text-on-surface-variant block">Method</span>
+                  <span id="orig-method" class="text-on-surface-container font-medium">Cash</span>
+                </div>
+                <div>
+                  <span class="text-on-surface-variant block">Receipt</span>
+                  <span id="orig-receipt" class="text-on-surface-container font-medium tabular-nums">BK-2026-04 · #0415</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Corrected Record -->
+            <div class="bg-surface-container-low border border-accent/40 rounded-md p-3 flex flex-col gap-2">
+              <span class="font-label text-body-sm text-accent">Corrected record</span>
+              <div class="flex flex-col gap-1.5 font-body text-body-sm">
+                <div>
+                  <span class="text-on-surface-variant block">Client</span>
+                  <span id="new-client" class="text-on-surface-container font-medium">Agnes Chirwa</span>
+                </div>
+                <div>
+                  <span class="text-on-surface-variant block">Amount</span>
+                  <span id="new-amount" class="text-accent font-semibold tabular-nums">MWK 35,000</span>
+                </div>
+                <div>
+                  <span class="text-on-surface-variant block">Method</span>
+                  <span id="new-method" class="text-on-surface-container font-medium">Cash</span>
+                </div>
+                <div>
+                  <span class="text-on-surface-variant block">Receipt</span>
+                  <span id="new-receipt" class="text-on-surface-container font-medium tabular-nums">BK-2026-04 · #0415</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collector's Note -->
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-body-sm text-on-surface-variant">Collector&#39;s note</span>
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-3">
+              <p id="collector-note" class="font-body text-body-sm text-on-surface-container leading-relaxed">Client paid MWK 35,000 in cash (MWK 25,000 scheduled + MWK 10,000 arrears), but I entered 25,000 by mistake before syncing.</p>
+            </div>
+          </div>
+
+          <!-- Reviewer Note Input -->
+          <div id="decision-controls" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <label for="reviewer-note" class="font-label text-body-sm text-on-surface-variant">Note</label>
+              <textarea id="reviewer-note" rows="2" placeholder="Add an approval or rejection note..." class="w-full px-3 py-2 rounded-md bg-surface-container-low border border-outline text-on-surface font-body text-body-sm placeholder:text-on-surface-variant/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent resize-none"></textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" id="btn-approve" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                <span>Approve</span>
+              </button>
+              <button type="button" id="btn-reject" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-error-container border border-on-error-container/30 text-on-error-container hover:bg-error-container/80 font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cancel</span>
+                <span>Reject</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Outcome Status Banner (for Approved / Rejected tabs or after action) -->
+          <div id="decision-outcome" hidden class="flex items-center gap-2.5 p-3 rounded-md bg-success-container border border-accent/30 text-on-success-container">
+            <span id="outcome-icon" class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+            <p id="outcome-text" class="font-body text-body-sm">Approved by M. Vance on 21 Dec 2026.</p>
+          </div>
+        </aside>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const requests = [
+        {
+          id: 'COR-001',
+          status: 'waiting',
+          requestDate: '21 Dec, 11:18',
+          txRef: 'TX-2026-8839',
+          client: 'Agnes Chirwa',
+          collector: 'Chisomo Banda',
+          reason: 'Wrong amount',
+          oldValue: 'MWK 25,000',
+          newValue: 'MWK 35,000',
+          requestedBy: 'Chisomo Banda',
+          batchGenerated: true,
+          orig: { client: 'Agnes Chirwa', amount: 'MWK 25,000', method: 'Cash', receipt: 'BK-2026-04 · #0415', changed: 'amount' },
+          corr: { client: 'Agnes Chirwa', amount: 'MWK 35,000', method: 'Cash', receipt: 'BK-2026-04 · #0415', changed: 'amount' },
+          collectorNote: 'Client paid MWK 35,000 in cash (MWK 25,000 scheduled + MWK 10,000 arrears), but I entered 25,000 by mistake before syncing.',
+          outcomeText: ''
+        },
+        {
+          id: 'COR-002',
+          status: 'waiting',
+          requestDate: '21 Dec, 10:42',
+          txRef: 'TX-2026-8843',
+          client: 'John Mwale',
+          collector: 'Tadala Phiri',
+          reason: 'Wrong receipt',
+          oldValue: 'BK-2026-04 · #0418',
+          newValue: 'BK-2026-04 · #0419',
+          requestedBy: 'Tadala Phiri',
+          batchGenerated: false,
+          orig: { client: 'John Mwale', amount: 'MWK 15,000', method: 'Mpamba', receipt: 'BK-2026-04 · #0418', changed: 'receipt' },
+          corr: { client: 'John Mwale', amount: 'MWK 15,000', method: 'Mpamba', receipt: 'BK-2026-04 · #0419', changed: 'receipt' },
+          collectorNote: 'Receipt #0418 had a smudge on the carbon copy and was cancelled; issued #0419 to the client instead.',
+          outcomeText: ''
+        },
+        {
+          id: 'COR-003',
+          status: 'waiting',
+          requestDate: '21 Dec, 09:55',
+          txRef: 'TX-2026-8827',
+          client: 'Mercy Kachale',
+          collector: 'Kondwani Nkhoma',
+          reason: 'Failed digital payment',
+          oldValue: 'MWK 20,000 (Airtel)',
+          newValue: 'Voided (Reversed)',
+          requestedBy: 'M. Vance',
+          batchGenerated: false,
+          orig: { client: 'Mercy Kachale', amount: 'MWK 20,000', method: 'Airtel Money', receipt: 'BK-2026-02 · #0192', changed: 'amount' },
+          corr: { client: 'Mercy Kachale', amount: 'MWK 0 (Voided)', method: 'Airtel Money', receipt: 'Cancelled', changed: 'amount' },
+          collectorNote: 'Airtel Money prompt timed out and reversed on client phone; client paid cash on TX-2026-8844.',
+          outcomeText: ''
+        },
+        {
+          id: 'COR-004',
+          status: 'approved',
+          requestDate: '20 Dec, 16:10',
+          txRef: 'TX-2026-8791',
+          client: 'Grace Banda',
+          collector: 'Chisomo Banda',
+          reason: 'Wrong client',
+          oldValue: 'Memory Phiri',
+          newValue: 'Grace Banda',
+          requestedBy: 'Chisomo Banda',
+          batchGenerated: false,
+          orig: { client: 'Memory Phiri', amount: 'MWK 40,000', method: 'Cash', receipt: 'BK-2026-04 · #0401', changed: 'client' },
+          corr: { client: 'Grace Banda', amount: 'MWK 40,000', method: 'Cash', receipt: 'BK-2026-04 · #0401', changed: 'client' },
+          collectorNote: 'Selected Memory Phiri from the group list by mistake; payment was from Grace Banda.',
+          outcomeText: 'Approved by M. Vance on 20 Dec 2026. Note: Verified against physical receipt #0401.'
+        },
+        {
+          id: 'COR-005',
+          status: 'approved',
+          requestDate: '20 Dec, 14:25',
+          txRef: 'TX-2026-8778',
+          client: 'Esther Zimba',
+          collector: 'Tadala Phiri',
+          reason: 'Duplicate',
+          oldValue: 'MWK 12,000',
+          newValue: 'Voided (Duplicate)',
+          requestedBy: 'Tadala Phiri',
+          batchGenerated: false,
+          orig: { client: 'Esther Zimba', amount: 'MWK 12,000', method: 'Cash', receipt: 'BK-2026-04 · #0394', changed: 'amount' },
+          corr: { client: 'Esther Zimba', amount: 'MWK 0 (Duplicate)', method: 'Cash', receipt: 'BK-2026-04 · #0394', changed: 'amount' },
+          collectorNote: 'App lagged during poor network and submitted the same cash collection twice.',
+          outcomeText: 'Approved by M. Vance on 20 Dec 2026. Note: Confirmed duplicate of TX-2026-8777.'
+        },
+        {
+          id: 'COR-006',
+          status: 'rejected',
+          requestDate: '19 Dec, 17:05',
+          txRef: 'TX-2026-8712',
+          client: 'Peter Gondwe',
+          collector: 'Kondwani Nkhoma',
+          reason: 'Wrong amount',
+          oldValue: 'MWK 18,000',
+          newValue: 'MWK 15,000',
+          requestedBy: 'Kondwani Nkhoma',
+          batchGenerated: false,
+          orig: { client: 'Peter Gondwe', amount: 'MWK 18,000', method: 'Cash', receipt: 'BK-2026-02 · #0175', changed: 'amount' },
+          corr: { client: 'Peter Gondwe', amount: 'MWK 15,000', method: 'Cash', receipt: 'BK-2026-02 · #0175', changed: 'amount' },
+          collectorNote: 'Client says they only handed over MWK 15,000.',
+          outcomeText: 'Rejected by M. Vance on 19 Dec 2026. Note: Cash count at end of day matched MWK 18,000.'
+        }
+      ];
+
+      let activeTab = 'waiting';
+      let selectedId = 'COR-001';
+
+      const tbody = document.getElementById('corrections-tbody');
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const badgeWaiting = document.getElementById('badge-waiting');
+      const badgeApproved = document.getElementById('badge-approved');
+      const badgeRejected = document.getElementById('badge-rejected');
+
+      const panelSubtitle = document.getElementById('panel-subtitle');
+      const panelReasonChip = document.getElementById('panel-reason-chip');
+      const batchWarningBanner = document.getElementById('batch-warning-banner');
+      const origClient = document.getElementById('orig-client');
+      const origAmount = document.getElementById('orig-amount');
+      const origMethod = document.getElementById('orig-method');
+      const origReceipt = document.getElementById('orig-receipt');
+      const newClient = document.getElementById('new-client');
+      const newAmount = document.getElementById('new-amount');
+      const newMethod = document.getElementById('new-method');
+      const newReceipt = document.getElementById('new-receipt');
+      const collectorNote = document.getElementById('collector-note');
+      const reviewerNote = document.getElementById('reviewer-note');
+      const decisionControls = document.getElementById('decision-controls');
+      const decisionOutcome = document.getElementById('decision-outcome');
+      const outcomeIcon = document.getElementById('outcome-icon');
+      const outcomeText = document.getElementById('outcome-text');
+
+      function updateBadges() {
+        badgeWaiting.textContent = requests.filter(r => r.status === 'waiting').length;
+        badgeApproved.textContent = requests.filter(r => r.status === 'approved').length;
+        badgeRejected.textContent = requests.filter(r => r.status === 'rejected').length;
+      }
+
+      function renderTable() {
+        const filtered = requests.filter(r => r.status === activeTab);
+        if (!filtered.some(r => r.id === selectedId) && filtered.length > 0) {
+          selectedId = filtered[0].id;
+        }
+
+        tbody.innerHTML = filtered.map(item => {
+          const isSelected = item.id === selectedId;
+          const rowClass = isSelected
+            ? 'bg-primary/15 border-l-2 border-l-accent cursor-pointer transition-colors'
+            : 'hover:bg-surface-container-high/50 cursor-pointer transition-colors';
+
+          const reasonChipClass = item.batchGenerated
+            ? 'bg-warning-container text-on-warning-container'
+            : 'bg-surface-container-high text-on-surface-container';
+
+          return `
+            <tr data-id="${item.id}" class="${rowClass}">
+              <td class="px-3 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums">${item.requestDate}</td>
+              <td class="px-3 py-3 font-label text-body-sm text-accent whitespace-nowrap tabular-nums">${item.txRef}</td>
+              <td class="px-3 py-3 font-body text-body-sm text-on-surface-container whitespace-nowrap">${item.client}</td>
+              <td class="px-3 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap">${item.collector}</td>
+              <td class="px-3 py-3 whitespace-nowrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md font-label text-body-sm ${reasonChipClass}">${item.reason}</span>
+              </td>
+              <td class="px-3 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums">${item.oldValue}</td>
+              <td class="px-3 py-3 font-body text-body-sm text-on-surface-container font-medium whitespace-nowrap tabular-nums">${item.newValue}</td>
+              <td class="px-3 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap">${item.requestedBy}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('tr').forEach(tr => {
+          tr.addEventListener('click', () => {
+            selectedId = tr.getAttribute('data-id');
+            renderTable();
+            renderPanel();
+          });
+        });
+      }
+
+      function highlightClass(field, changedField) {
+        return field === changedField
+          ? 'text-accent font-semibold'
+          : 'text-on-surface-container font-medium';
+      }
+
+      function renderPanel() {
+        const item = requests.find(r => r.id === selectedId);
+        if (!item) return;
+
+        panelSubtitle.textContent = `${item.txRef} · ${item.client}`;
+        panelReasonChip.textContent = item.reason;
+        batchWarningBanner.hidden = !item.batchGenerated;
+
+        origClient.textContent = item.orig.client;
+        origAmount.textContent = item.orig.amount;
+        origMethod.textContent = item.orig.method;
+        origReceipt.textContent = item.orig.receipt;
+
+        newClient.textContent = item.corr.client;
+        newClient.className = `${highlightClass('client', item.corr.changed)}`;
+        newAmount.textContent = item.corr.amount;
+        newAmount.className = `${highlightClass('amount', item.corr.changed)} tabular-nums`;
+        newMethod.textContent = item.corr.method;
+        newMethod.className = `${highlightClass('method', item.corr.changed)}`;
+        newReceipt.textContent = item.corr.receipt;
+        newReceipt.className = `${highlightClass('receipt', item.corr.changed)} tabular-nums`;
+
+        collectorNote.textContent = item.collectorNote;
+        reviewerNote.value = '';
+
+        if (item.status === 'waiting') {
+          decisionControls.hidden = false;
+          decisionOutcome.hidden = true;
+        } else {
+          decisionControls.hidden = true;
+          decisionOutcome.hidden = false;
+          if (item.status === 'approved') {
+            decisionOutcome.className = 'flex items-center gap-2.5 p-3 rounded-md bg-success-container border border-accent/30 text-on-success-container';
+            outcomeIcon.textContent = 'check_circle';
+          } else {
+            decisionOutcome.className = 'flex items-center gap-2.5 p-3 rounded-md bg-error-container border border-on-error-container/30 text-on-error-container';
+            outcomeIcon.textContent = 'cancel';
+          }
+          outcomeText.textContent = item.outcomeText;
+        }
+      }
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.getAttribute('data-tab');
+          tabButtons.forEach(b => {
+            const isActive = b.getAttribute('data-tab') === activeTab;
+            b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            b.className = isActive
+              ? 'tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer'
+              : 'tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-container-high text-on-surface-variant hover:text-on-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer';
+          });
+          renderTable();
+          renderPanel();
+        });
+      });
+
+      document.getElementById('btn-approve').addEventListener('click', () => {
+        const item = requests.find(r => r.id === selectedId);
+        if (!item) return;
+        const note = reviewerNote.value.trim();
+        item.status = 'approved';
+        item.outcomeText = `Approved by M. Vance on 21 Dec 2026.${note ? ' Note: ' + note : ''}`;
+        updateBadges();
+        renderTable();
+        renderPanel();
+      });
+
+      document.getElementById('btn-reject').addEventListener('click', () => {
+        const item = requests.find(r => r.id === selectedId);
+        if (!item) return;
+        const note = reviewerNote.value.trim();
+        item.status = 'rejected';
+        item.outcomeText = `Rejected by M. Vance on 21 Dec 2026.${note ? ' Note: ' + note : ''}`;
+        updateBadges();
+        renderTable();
+        renderPanel();
+      });
+
+      updateBadges();
+      renderTable();
+      renderPanel();
+    })();
+  </script>
+
+
+</body></html>

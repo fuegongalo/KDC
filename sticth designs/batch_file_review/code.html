@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch file review — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-sm">
+          <a href="#sessions" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">event_note</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sessions</span>
+          </a>
+          <a href="#matching" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Matching</span>
+          </a>
+          <a href="#assignments" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">assignment_ind</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Assignments</span>
+          </a>
+          <a href="#batch" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Batch</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="#verification" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Verification</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">M. Vance</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe Collection Office</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Top Header with Session Name, Status Chip, and Top-Right Actions -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Batch file review</h1>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">pending</span>
+              <span>Matching review</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Limbe, 21 Dec 2026</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Resolve matches</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Approve and download</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Five Summary Cards -->
+      <section aria-label="Batch summary" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md items-stretch">
+        <article class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Eligible payments</span>
+          <span class="font-headline text-headline-md text-on-success-container tabular-nums" data-design-text-token="headline-md">14</span>
+        </article>
+
+        <article class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total amount</span>
+          <span class="font-headline text-headline-md text-accent tabular-nums" data-design-text-token="headline-md">MWK 342,000</span>
+        </article>
+
+        <article class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Unpaid clients excluded</span>
+          <span class="font-headline text-headline-md text-on-surface-container tabular-nums" data-design-text-token="headline-md">4</span>
+        </article>
+
+        <article class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Awaiting review</span>
+          <span class="font-headline text-headline-md text-on-warning-container tabular-nums" data-design-text-token="headline-md">2</span>
+        </article>
+
+        <article class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Rejected</span>
+          <span class="font-headline text-headline-md text-on-surface-variant tabular-nums" data-design-text-token="headline-md">0</span>
+        </article>
+      </section>
+
+      <!-- Batch Payments Table -->
+      <section aria-label="Batch payment records" class="flex flex-col gap-gutter-md">
+        <div class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Loan ID</th>
+                  <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Name</th>
+                  <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Surname</th>
+                  <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Group</th>
+                  <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Market</th>
+                  <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant text-right" data-design-text-token="label-md">Amount</th>
+                  <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Source transaction</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-container tabular-nums" data-design-text-token="body-sm">LN-48219</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Chisomo</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Banda</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Chikondi Women</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe</td>
+                  <td class="px-4 py-4 font-label text-label-md text-on-surface-container tabular-nums text-right" data-design-text-token="label-md">MWK 25,000</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Cash · RB-204 #004182</td>
+                </tr>
+
+                <!-- Row with amber chip "Paid above expected" -->
+                <tr>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-container tabular-nums" data-design-text-token="body-sm">LN-48224</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Kondwani</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Phiri</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Umodzi Traders</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe</td>
+                  <td class="px-4 py-4 text-right">
+                    <div class="inline-flex flex-col items-end gap-1">
+                      <span class="font-label text-label-md text-on-warning-container tabular-nums" data-design-text-token="label-md">MWK 45,000</span>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Paid above expected</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Airtel · AM-20261221-88412</td>
+                </tr>
+
+                <tr>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-container tabular-nums" data-design-text-token="body-sm">LN-48231</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Thandiwe</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Mwale</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tigwirizane</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe</td>
+                  <td class="px-4 py-4 font-label text-label-md text-on-surface-container tabular-nums text-right" data-design-text-token="label-md">MWK 38,000</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Cash · RB-204 #004185</td>
+                </tr>
+
+                <!-- Row with amber chip "Match uncertain" and shown as excluded -->
+                <tr class="bg-surface-container-low">
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">LN-48304</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mphatso</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Gondwe</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Chimwemwe</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe</td>
+                  <td class="px-4 py-4 text-right">
+                    <div class="inline-flex flex-col items-end gap-1">
+                      <span class="font-label text-label-md text-on-surface-variant line-through tabular-nums" data-design-text-token="label-md">MWK 29,500</span>
+                      <div class="flex flex-wrap items-center justify-end gap-1.5">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Match uncertain</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Excluded</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Mpamba · MP-991042</td>
+                </tr>
+
+                <tr>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-container tabular-nums" data-design-text-token="body-sm">LN-48248</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Pemphero</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Nyirenda</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Chikondi Women</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe</td>
+                  <td class="px-4 py-4 font-label text-label-md text-on-surface-container tabular-nums text-right" data-design-text-token="label-md">MWK 50,000</td>
+                  <td class="px-4 py-4 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Cash · RB-204 #004189</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Generated by: Staff A. Approved by: not yet.
+        </p>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>
