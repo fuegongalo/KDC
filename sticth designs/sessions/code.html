@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sessions — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Office Staff Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md px-2 pt-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="#sessions" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Sessions</span>
+          </a>
+          <a href="#clients" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">groups</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Clients</span>
+          </a>
+          <a href="#matching" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Matching</span>
+          </a>
+          <a href="#assignments" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">assignment_ind</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Assignments</span>
+          </a>
+          <a href="#receipts" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">receipt_long</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Receipts</span>
+          </a>
+          <a href="#transactions" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">payments</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Transactions</span>
+          </a>
+          <a href="#corrections" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">edit_note</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Corrections</span>
+          </a>
+          <a href="#batch" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Batch</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Reports</span>
+          </a>
+          <a href="#verification" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Verification</span>
+          </a>
+          <a href="#notifications" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">notifications</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Notifications</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">M. Vance</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe Collection Office</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Sessions</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Track daily collection sessions across markets, field submissions, batch approvals, and closing checks</p>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+          <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">New session</span>
+        </button>
+      </header>
+
+      <!-- Filter Row -->
+      <section aria-label="Session filters" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="date-from" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">From date</label>
+            <input id="date-from" type="date" value="2026-12-18" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="date-to" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">To date</label>
+            <input id="date-to" type="date" value="2026-12-21" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-market" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Market</label>
+            <select id="filter-market" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              <option value="all" selected>All markets</option>
+              <option value="Limbe">Limbe</option>
+              <option value="Zingwangwa">Zingwangwa</option>
+              <option value="Queens">Queens</option>
+              <option value="Kamba">Kamba</option>
+              <option value="Limbe Central">Limbe Central</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-status" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Status</label>
+            <select id="filter-status" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              <option value="all" selected>All statuses</option>
+              <option value="Field collection in progress">Field collection in progress</option>
+              <option value="Field collection submitted">Field collection submitted</option>
+              <option value="Office review">Office review</option>
+              <option value="Matching review">Matching review</option>
+              <option value="Batch file generated">Batch file generated</option>
+              <option value="Batch file approved">Batch file approved</option>
+              <option value="Uploaded">Uploaded</option>
+              <option value="Session closed">Session closed</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sessions Table -->
+      <section aria-label="Collection sessions" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">calendar_month</span>
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Collection sessions</h2>
+          </div>
+          <span id="session-count" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 6 of 6 sessions</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Collection date</th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Market</th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Status</th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap text-right" data-design-text-token="label-md">Collectors</th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap text-right" data-design-text-token="label-md">Clients</th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap text-right" data-design-text-token="label-md">Open issues</th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap text-right" data-design-text-token="label-md">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="sessions-tbody" class="divide-y divide-outline-variant">
+              <tr data-market="Limbe" data-status="Field collection in progress" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums whitespace-nowrap">21 Dec 2026</td>
+                <td class="px-gutter-lg py-3.5 font-label text-label-md text-on-surface-container whitespace-nowrap">Limbe</td>
+                <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-body-sm whitespace-nowrap">Field collection in progress</span>
+                </td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums text-right">4</td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums text-right">48</td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums text-right">0</td>
+                <td class="px-gutter-lg py-3.5 text-right whitespace-nowrap">
+                  <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span>Open</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-market="Zingwangwa" data-status="Office review" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums whitespace-nowrap">21 Dec 2026</td>
+                <td class="px-gutter-lg py-3.5 font-label text-label-md text-on-surface-container whitespace-nowrap">Zingwangwa</td>
+                <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-body-sm whitespace-nowrap">Office review</span>
+                </td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums text-right">3</td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums text-right">36</td>
+                <td class="px-gutter-lg py-3.5 font-label text-label-md text-on-error-container tabular-nums text-right">2</td>
+                <td class="px-gutter-lg py-3.5 text-right whitespace-nowrap">
+                  <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span>Open</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-market="Queens" data-status="Matching review" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums whitespace-nowrap">20 Dec 2026</td>
+                <td class="px-gutter-lg py-3.5 font-label text-label-md text-on-surface-container whitespace-nowrap">Queens</td>
+                <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-body-sm whitespace-nowrap">Matching review</span>
+                </td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums text-right">3</td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums text-right">42</td>
+                <td class="px-gutter-lg py-3.5 font-label text-label-md text-on-warning-container tabular-nums text-right">1</td>
+                <td class="px-gutter-lg py-3.5 text-right whitespace-nowrap">
+                  <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span>Open</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-market="Kamba" data-status="Batch file approved" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums whitespace-nowrap">20 Dec 2026</td>
+                <td class="px-gutter-lg py-3.5 font-label text-label-md text-on-surface-container whitespace-nowrap">Kamba</td>
+                <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap">Batch file approved</span>
+                </td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums text-right">2</td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums text-right">29</td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums text-right">0</td>
+                <td class="px-gutter-lg py-3.5 text-right whitespace-nowrap">
+                  <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span>Open</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-market="Limbe Central" data-status="Uploaded" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums whitespace-nowrap">19 Dec 2026</td>
+                <td class="px-gutter-lg py-3.5 font-label text-label-md text-on-surface-container whitespace-nowrap">Limbe Central</td>
+                <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap">Uploaded</span>
+                </td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums text-right">4</td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums text-right">51</td>
+                <td class="px-gutter-lg py-3.5 font-label text-label-md text-on-warning-container tabular-nums text-right">1</td>
+                <td class="px-gutter-lg py-3.5 text-right whitespace-nowrap">
+                  <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span>Open</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-market="Limbe" data-status="Session closed" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums whitespace-nowrap">18 Dec 2026</td>
+                <td class="px-gutter-lg py-3.5 font-label text-label-md text-on-surface-container whitespace-nowrap">Limbe</td>
+                <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-container font-label text-body-sm whitespace-nowrap">Session closed</span>
+                </td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums text-right">4</td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-container tabular-nums text-right">46</td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums text-right">0</td>
+                <td class="px-gutter-lg py-3.5 text-right whitespace-nowrap">
+                  <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                    <span>Open</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var marketSelect = document.getElementById('filter-market');
+      var statusSelect = document.getElementById('filter-status');
+      var tbody = document.getElementById('sessions-tbody');
+      var countEl = document.getElementById('session-count');
+
+      function applyFilters() {
+        var market = marketSelect.value;
+        var status = statusSelect.value;
+        var rows = tbody.querySelectorAll('tr');
+        var visible = 0;
+
+        rows.forEach(function (row) {
+          var rowMarket = row.getAttribute('data-market');
+          var rowStatus = row.getAttribute('data-status');
+          var show = (market === 'all' || rowMarket === market) && (status === 'all' || rowStatus === status);
+          row.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        countEl.textContent = 'Showing ' + visible + ' of ' + rows.length + ' sessions';
+      }
+
+      if (marketSelect && statusSelect) {
+        marketSelect.addEventListener('change', applyFilters);
+        statusSelect.addEventListener('change', applyFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System settings — Kairos Digital Collections Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-sm">
+          <a href="#users" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Users</span>
+          </a>
+          <a href="#collectors" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">badge</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Collectors</span>
+          </a>
+          <a href="#markets" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">storefront</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Markets</span>
+          </a>
+          <a href="#commission-rules" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">percent</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Commission rules</span>
+          </a>
+          <a href="#batch-template" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">table_chart</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Batch template</span>
+          </a>
+          <a href="#security-settings" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">security</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Security settings</span>
+          </a>
+          <a href="#system-settings" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">System settings</span>
+          </a>
+          <a href="#activity-log" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Activity log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Alinafe Tembo</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Administrator</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">System settings</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Manage regional defaults, accepted payment methods, correction thresholds, and import rules</p>
+        </div>
+      </header>
+
+      <!-- Settings Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+
+        <!-- Card 1: General -->
+        <section aria-label="General" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">tune</span>
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">General</h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="time-zone" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Time zone</label>
+              <select id="time-zone" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+                <option value="Africa/Blantyre" selected>Africa/Blantyre (UTC+2)</option>
+                <option value="Africa/Johannesburg">Africa/Johannesburg (UTC+2)</option>
+                <option value="UTC">UTC (UTC+0)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="currency" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Currency</label>
+                <select id="currency" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+                  <option value="MWK" selected>MWK</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="date-format" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Date format</label>
+                <select id="date-format" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+                  <option value="DD/MM/YYYY" selected>DD/MM/YYYY</option>
+                  <option value="DD MMM YYYY">DD MMM YYYY</option>
+                  <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                  <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: Payment methods -->
+        <section aria-label="Payment methods" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">payments</span>
+              <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Payment methods</h2>
+            </div>
+
+            <button id="add-method-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span class="material-symbols-outlined text-body-lg text-accent" aria-hidden="true">add</span>
+              <span>Add method</span>
+            </button>
+          </div>
+
+          <div id="payment-methods-list" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">universal_currency_alt</span>
+                <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Cash</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Cash" class="setting-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-outline-variant bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="inline-block h-5 w-5 translate-x-6 translate-y-0.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">smartphone</span>
+                <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Airtel Money</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Airtel Money" class="setting-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-outline-variant bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="inline-block h-5 w-5 translate-x-6 translate-y-0.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">smartphone</span>
+                <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Mpamba</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Mpamba" class="setting-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-outline-variant bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="inline-block h-5 w-5 translate-x-6 translate-y-0.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">account_balance</span>
+                <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Bank transfer</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Bank transfer" class="setting-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-outline-variant bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="inline-block h-5 w-5 translate-x-6 translate-y-0.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 3: Corrections -->
+        <section aria-label="Corrections" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">edit_note</span>
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Corrections</h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="correction-limit" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Office staff can approve corrections up to (MWK)</label>
+              <input id="correction-limit" type="text" inputmode="numeric" value="50,000" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+
+            <div class="flex items-center gap-gutter-sm p-3 rounded-md bg-surface-container-low border border-outline-variant text-on-surface-variant">
+              <span class="material-symbols-outlined text-body-lg text-accent shrink-0" aria-hidden="true">info</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Above this amount, a manager must approve.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 4: Payment rules -->
+        <section aria-label="Payment rules" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">rule</span>
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Payment rules</h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <div class="flex flex-col gap-0.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Block a payment above the loan balance</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-body-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span>
+                    <span>Locked</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Always enforced — cannot be changed</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-disabled="true" disabled aria-label="Block a payment above the loan balance (locked)" class="relative inline-flex h-7 w-12 shrink-0 cursor-not-allowed rounded-full border border-outline-variant bg-primary opacity-75">
+                <span class="inline-block h-5 w-5 translate-x-6 translate-y-0.5 rounded-full bg-on-primary"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Allow payments above the expected amount</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Flagged for review in batch file when above expected payment</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Allow payments above the expected amount" class="setting-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-outline-variant bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="inline-block h-5 w-5 translate-x-6 translate-y-0.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 5: Import checks -->
+        <section aria-label="Import checks" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">compare_arrows</span>
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Import checks</h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="import-diff-threshold" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Warn when the client counts of two files differ by more than (%)</label>
+            <input id="import-diff-threshold" type="number" value="10" min="0" max="100" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          </div>
+        </section>
+
+        <!-- Card 6: Receipt delivery statuses -->
+        <section aria-label="Receipt delivery statuses" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">receipt_long</span>
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Receipt delivery statuses</h2>
+          </div>
+
+          <ul class="flex flex-col gap-gutter-sm">
+            <li class="flex items-center justify-between p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Issued and delivered</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap">Completed</span>
+            </li>
+            <li class="flex items-center justify-between p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Issued but awaiting collection</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-body-sm whitespace-nowrap">Awaiting</span>
+            </li>
+            <li class="flex items-center justify-between p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Pending issue</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-container font-label text-body-sm whitespace-nowrap">Pending</span>
+            </li>
+            <li class="flex items-center justify-between p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Cancelled</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-body-sm whitespace-nowrap">Void</span>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- Bottom Action Bar -->
+      <footer class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">history</span>
+          <span id="save-status-text" class="font-body text-body-sm" data-design-text-token="body-sm">Changes are written to the activity log.</span>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="save-settings-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">save</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Save settings</span>
+        </button>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggles = document.querySelectorAll('.setting-toggle');
+      toggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isOn = btn.getAttribute('aria-checked') === 'true';
+          var knob = btn.querySelector('span');
+          if (isOn) {
+            btn.setAttribute('aria-checked', 'false');
+            btn.classList.remove('bg-primary');
+            btn.classList.add('bg-surface-container-high');
+            if (knob) {
+              knob.classList.remove('translate-x-6', 'bg-on-primary');
+              knob.classList.add('translate-x-1', 'bg-on-surface-variant');
+            }
+          } else {
+            btn.setAttribute('aria-checked', 'true');
+            btn.classList.remove('bg-surface-container-high');
+            btn.classList.add('bg-primary');
+            if (knob) {
+              knob.classList.remove('translate-x-1', 'bg-on-surface-variant');
+              knob.classList.add('translate-x-6', 'bg-on-primary');
+            }
+          }
+        });
+      });
+
+      var saveBtn = document.getElementById('save-settings-btn');
+      var statusText = document.getElementById('save-status-text');
+      if (saveBtn && statusText) {
+        saveBtn.addEventListener('click', function () {
+          statusText.textContent = 'System settings saved and recorded in the activity log.';
+          statusText.classList.remove('text-on-surface-variant');
+          statusText.classList.add('text-accent');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 4 of 5 – Collateral — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Progress -->
+    <header class="px-gutter-lg pt-gutter-lg pb-gutter-md flex flex-col gap-3 border-b border-outline-variant bg-surface sticky top-0 z-10">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="../registration-step-3/RegistrationStep3.html" aria-label="Back to Step 3" class="min-w-12 min-h-12 inline-flex items-center justify-center rounded-md bg-surface-container border border-outline-variant text-accent hover:border-outline shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-lg text-on-surface leading-snug" data-design-text-token="title-lg">Step 4 of 5 – Collateral</h1>
+          <span id="draft-status" class="font-body text-body-sm text-accent inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">cloud_done</span>
+            <span>Draft saved</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 80% Progress Bar -->
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Registration progress">
+          <div class="h-full w-4/5 bg-accent rounded-full"></div>
+        </div>
+        <span class="font-label text-body-sm text-accent tabular-nums shrink-0">80%</span>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-28 flex flex-col gap-4">
+
+      <!-- Collateral Items Header & Add Button -->
+      <div class="flex items-center justify-between gap-3">
+        <span id="item-counter" class="font-body text-body-sm text-on-surface-variant tabular-nums">Item 2 of maximum 5</span>
+        <button type="button" id="open-sheet-btn" class="min-h-12 px-4 py-2.5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline hover:border-accent font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer transition-colors">
+          <span class="material-symbols-outlined text-lg text-accent" aria-hidden="true">add</span>
+          <span>Add item</span>
+        </button>
+      </div>
+
+      <!-- Collateral Cards List -->
+      <section aria-label="Collateral items" class="flex flex-col gap-3">
+
+        <!-- Card 1: Fridge -->
+        <article class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex items-start gap-3">
+          <!-- Photo Thumbnail -->
+          <div class="w-16 h-16 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0 text-accent" aria-label="Fridge photo thumbnail">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">kitchen</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-start justify-between gap-2">
+              <h2 class="font-headline text-title-lg text-on-surface-container leading-tight">Fridge</h2>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" aria-label="Edit Fridge" class="min-w-12 min-h-12 -my-2 inline-flex items-center justify-center rounded-md text-accent hover:bg-surface-container-high cursor-pointer transition-colors">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">edit</span>
+                </button>
+                <button type="button" aria-label="Remove Fridge" class="min-w-12 min-h-12 -my-2 inline-flex items-center justify-center rounded-md text-on-error-container hover:bg-error-container cursor-pointer transition-colors">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Hisense double-door fridge, silver, good working condition</p>
+            <p class="font-label text-label-md text-accent tabular-nums mt-0.5">MWK 180,000.00</p>
+          </div>
+        </article>
+
+        <!-- Card 2: Laptop -->
+        <article class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex items-start gap-3">
+          <!-- Photo Thumbnail -->
+          <div class="w-16 h-16 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0 text-accent" aria-label="Laptop photo thumbnail">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">laptop_mac</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-start justify-between gap-2">
+              <h2 class="font-headline text-title-lg text-on-surface-container leading-tight">Laptop</h2>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" aria-label="Edit Laptop" class="min-w-12 min-h-12 -my-2 inline-flex items-center justify-center rounded-md text-accent hover:bg-surface-container-high cursor-pointer transition-colors">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">edit</span>
+                </button>
+                <button type="button" aria-label="Remove Laptop" class="min-w-12 min-h-12 -my-2 inline-flex items-center justify-center rounded-md text-on-error-container hover:bg-error-container cursor-pointer transition-colors">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">HP ProBook 14-inch laptop with charger</p>
+            <p class="font-label text-label-md text-accent tabular-nums mt-0.5">MWK 120,000.00</p>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Summary Bar -->
+      <section aria-label="Collateral summary" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="font-label text-label-md text-on-surface-container">Total estimated value:</span>
+          <span class="font-headline text-title-lg text-accent tabular-nums">MWK 300,000.00</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant">Estimated, not verified.</p>
+      </section>
+
+      <!-- Bottom Sheet: Add Collateral Item -->
+      <section id="add-item-sheet" aria-label="Add collateral item" class="bg-surface-container border border-outline rounded-md p-4 flex flex-col gap-4">
+        <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto" aria-hidden="true"></div>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Add collateral item</h2>
+          <button type="button" id="close-sheet-btn" aria-label="Close add item sheet" class="min-w-12 min-h-12 -mr-2 inline-flex items-center justify-center rounded-md text-on-surface-variant hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Collateral type (dropdown) -->
+        <div class="flex flex-col gap-1.5">
+          <label for="collateral-type" class="font-label text-label-md text-on-surface-container">Collateral type</label>
+          <select id="collateral-type" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md cursor-pointer">
+            <option value="Fridge / Freezer">Fridge / Freezer</option>
+            <option value="Laptop / Electronics" selected>Laptop / Electronics</option>
+            <option value="Television / Audio">Television / Audio</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Motorcycle / Bicycle">Motorcycle / Bicycle</option>
+            <option value="Machinery / Tools">Machinery / Tools</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div class="flex flex-col gap-1.5">
+          <label for="collateral-desc" class="font-label text-label-md text-on-surface-container">Description</label>
+          <input id="collateral-desc" type="text" placeholder="Brand, model, colour, condition" value="32-inch Samsung LED TV, black" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md">
+        </div>
+
+        <!-- Estimated value (MWK) -->
+        <div class="flex flex-col gap-1.5">
+          <label for="collateral-value" class="font-label text-label-md text-on-surface-container">Estimated value (MWK)</label>
+          <input id="collateral-value" type="text" inputmode="numeric" value="95,000.00" placeholder="0.00" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md tabular-nums">
+        </div>
+
+        <!-- Owner name & conditional Relationship -->
+        <div class="flex flex-col gap-2">
+          <div class="flex flex-col gap-1.5">
+            <label for="owner-name" class="font-label text-label-md text-on-surface-container">Owner name</label>
+            <input id="owner-name" type="text" value="Chimwemwe Phiri" placeholder="Full name of item owner" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md">
+          </div>
+          <label class="min-h-12 px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" id="owner-is-client" class="w-5 h-5 rounded bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+            <span class="font-body text-body-sm text-on-surface">Owner is the client</span>
+          </label>
+        </div>
+
+        <!-- Relationship to client (shown only if owner is not the client) -->
+        <div id="relationship-field" class="flex flex-col gap-1.5">
+          <label for="owner-relationship" class="font-label text-label-md text-on-surface-container">Relationship to client</label>
+          <select id="owner-relationship" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md cursor-pointer">
+            <option value="Spouse" selected>Spouse</option>
+            <option value="Parent">Parent</option>
+            <option value="Sibling">Sibling</option>
+            <option value="Business partner">Business partner</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <!-- Photos (at least one) -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-on-surface-container">Photos</span>
+            <span class="font-body text-body-sm text-on-surface-variant">At least 1 required</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" class="min-h-20 rounded-md bg-success-container border border-accent p-2 flex flex-col items-center justify-center gap-1 text-on-success-container cursor-pointer" aria-label="Collateral photo 1 added">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_camera</span>
+              <span class="font-label text-body-sm">Photo 1</span>
+            </button>
+            <button type="button" class="min-h-20 rounded-md bg-surface-container-low border border-dashed border-outline hover:border-accent p-2 flex flex-col items-center justify-center gap-1 text-on-surface-variant cursor-pointer" aria-label="Add another photo">
+              <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">add</span>
+              <span class="font-label text-body-sm">Add photo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Save item button -->
+        <button type="button" id="save-item-btn" class="w-full min-h-12 px-4 py-3 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg flex items-center justify-center cursor-pointer transition-colors">
+          <span>Save item</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-lg py-3 grid grid-cols-3 gap-2.5 z-20">
+      <a href="../registration-step-3/RegistrationStep3.html" class="min-h-12 px-3 py-3 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md flex items-center justify-center transition-colors">
+        <span>Back</span>
+      </a>
+      <button type="button" id="save-draft-btn" class="min-h-12 px-3 py-3 rounded-md bg-surface-container-low text-on-surface border border-outline hover:border-accent font-label text-label-md flex items-center justify-center cursor-pointer transition-colors">
+        <span>Save draft</span>
+      </button>
+      <button type="button" class="min-h-12 px-3 py-3 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md flex items-center justify-center gap-1 cursor-pointer transition-colors">
+        <span>Next</span>
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const ownerIsClient = document.getElementById('owner-is-client');
+      const relationshipField = document.getElementById('relationship-field');
+      ownerIsClient.addEventListener('change', () => {
+        relationshipField.hidden = ownerIsClient.checked;
+      });
+
+      const sheet = document.getElementById('add-item-sheet');
+      const openSheetBtn = document.getElementById('open-sheet-btn');
+      const closeSheetBtn = document.getElementById('close-sheet-btn');
+      openSheetBtn.addEventListener('click', () => {
+        sheet.hidden = false;
+        sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      closeSheetBtn.addEventListener('click', () => {
+        sheet.hidden = true;
+      });
+
+      const saveDraftBtn = document.getElementById('save-draft-btn');
+      const draftStatus = document.getElementById('draft-status').querySelector('span:last-child');
+      saveDraftBtn.addEventListener('click', () => {
+        draftStatus.textContent = 'Draft saved just now';
+      });
+    })();
+  </script>
+
+
+</body></html>

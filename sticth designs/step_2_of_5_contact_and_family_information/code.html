@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 2 of 5 – Contact and family information — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Progress -->
+    <header class="px-gutter-lg pt-gutter-lg pb-gutter-md flex flex-col gap-3 border-b border-outline-variant bg-surface sticky top-0 z-10">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="../registration-step-1/RegistrationStep1.html" aria-label="Back to Step 1" class="min-w-12 min-h-12 inline-flex items-center justify-center rounded-md bg-surface-container border border-outline-variant text-accent hover:border-outline shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-lg text-on-surface leading-snug" data-design-text-token="title-lg">Step 2 of 5 – Contact and family information</h1>
+          <span id="draft-status" class="font-body text-body-sm text-accent inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">cloud_done</span>
+            <span>Draft saved</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 40% Progress Bar -->
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Registration progress">
+          <div class="h-full w-2/5 bg-accent rounded-full"></div>
+        </div>
+        <span class="font-label text-body-sm text-accent tabular-nums shrink-0">40%</span>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-28 flex flex-col gap-4">
+
+      <!-- Group & Contact Card -->
+      <section aria-label="Group and phone numbers" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-4">
+
+        <!-- Client group (searchable dropdown) -->
+        <div class="flex flex-col gap-1.5 relative">
+          <label for="group-trigger" class="font-label text-label-md text-on-surface-container">Client group</label>
+          <button type="button" id="group-trigger" aria-expanded="false" aria-haspopup="listbox" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md flex items-center justify-between gap-2 cursor-pointer text-left">
+            <span id="group-selected" class="tabular-nums">QU002</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Searchable Dropdown Panel -->
+          <div id="group-menu" hidden class="mt-1 bg-surface-container border border-outline rounded-md p-2 flex flex-col gap-1.5 shadow-lg z-20">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-lg text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="group-search" type="search" placeholder="Search group code..." class="w-full min-h-10 pl-9 pr-3 py-2 rounded-md bg-surface-container-low border border-outline text-on-surface placeholder-on-surface-variant font-body text-body-sm focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+            </div>
+            <div role="listbox" aria-label="Client groups" class="flex flex-col gap-1 max-h-40 overflow-y-auto">
+              <button type="button" role="option" data-code="QU001" data-area="Queens" class="group-option min-h-10 px-3 py-2 rounded-md text-left font-body text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">QU001 — Queens Market A</button>
+              <button type="button" role="option" data-code="QU002" data-area="Queens" class="group-option min-h-10 px-3 py-2 rounded-md text-left font-body text-body-md bg-primary text-on-primary cursor-pointer">QU002 — Queens Market B</button>
+              <button type="button" role="option" data-code="LM004" data-area="Limbe" class="group-option min-h-10 px-3 py-2 rounded-md text-left font-body text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">LM004 — Limbe Central</button>
+              <button type="button" role="option" data-code="ZG001" data-area="Zingwangwa" class="group-option min-h-10 px-3 py-2 rounded-md text-left font-body text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">ZG001 — Zingwangwa</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Market / Area (read-only) -->
+        <div class="flex flex-col gap-1.5">
+          <label for="market-area" class="font-label text-label-md text-on-surface-variant">Market / Area</label>
+          <input id="market-area" type="text" readonly value="Queens" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low/60 text-on-surface-variant border border-outline-variant font-body text-body-md cursor-default focus-visible:ring-2 focus-visible:ring-accent">
+        </div>
+
+        <!-- Phone number -->
+        <div class="flex flex-col gap-1.5">
+          <label for="phone-1" class="font-label text-label-md text-on-surface-container">Phone number</label>
+          <input id="phone-1" type="tel" value="0999 241 805" placeholder="0999 000 000" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md tabular-nums">
+          <span class="font-body text-body-sm text-on-surface-variant">Example: 0999 000 000</span>
+        </div>
+
+        <!-- Phone number (2) optional -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <label for="phone-2" class="font-label text-label-md text-on-surface-container">Phone number (2)</label>
+            <span class="font-body text-body-sm text-on-surface-variant">Optional</span>
+          </div>
+          <input id="phone-2" type="tel" placeholder="0999 000 000" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md tabular-nums">
+          <span class="font-body text-body-sm text-on-surface-variant">Example: 0999 000 000</span>
+        </div>
+
+      </section>
+
+      <!-- Section: Spouse (shown only when marital status is Married) -->
+      <section id="spouse-section" aria-label="Spouse" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Spouse</h2>
+          <span class="px-2.5 py-1 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm">Required · Married</span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="spouse-name" class="font-label text-label-md text-on-surface-container">Spouse name <span class="text-on-warning-container">*</span></label>
+          <input id="spouse-name" type="text" required value="Chimwemwe Phiri" placeholder="Enter spouse full name" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="spouse-contact" class="font-label text-label-md text-on-surface-container">Spouse contact <span class="text-on-warning-container">*</span></label>
+          <input id="spouse-contact" type="tel" required value="0888 514 220" placeholder="0999 000 000" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md tabular-nums">
+          <span class="font-body text-body-sm text-on-surface-variant">Example: 0999 000 000</span>
+        </div>
+      </section>
+
+      <!-- Section: Next of kin -->
+      <section aria-label="Next of kin" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Next of kin</h2>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="kin-name" class="font-label text-label-md text-on-surface-container">Name</label>
+          <input id="kin-name" type="text" value="Kondwani Banda" placeholder="Enter full name" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="kin-phone" class="font-label text-label-md text-on-surface-container">Phone number</label>
+          <input id="kin-phone" type="tel" value="0995 312 740" placeholder="0999 000 000" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md tabular-nums">
+          <span class="font-body text-body-sm text-on-surface-variant">Example: 0999 000 000</span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="kin-relationship" class="font-label text-label-md text-on-surface-container">Relationship</label>
+          <select id="kin-relationship" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md cursor-pointer">
+            <option value="Parent">Parent</option>
+            <option value="Sibling" selected>Sibling</option>
+            <option value="Child">Child</option>
+            <option value="Uncle / Aunt">Uncle / Aunt</option>
+            <option value="Cousin">Cousin</option>
+            <option value="Friend">Friend</option>
+          </select>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-lg py-3 grid grid-cols-3 gap-2.5">
+      <a href="../registration-step-1/RegistrationStep1.html" class="min-h-12 px-3 py-3 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md flex items-center justify-center transition-colors">
+        <span>Back</span>
+      </a>
+      <button type="button" id="save-draft-btn" class="min-h-12 px-3 py-3 rounded-md bg-surface-container-low text-on-surface border border-outline hover:border-accent font-label text-label-md flex items-center justify-center cursor-pointer transition-colors">
+        <span>Save draft</span>
+      </button>
+      <button type="button" class="min-h-12 px-3 py-3 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md flex items-center justify-center gap-1 cursor-pointer transition-colors">
+        <span>Next</span>
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const trigger = document.getElementById('group-trigger');
+      const menu = document.getElementById('group-menu');
+      const search = document.getElementById('group-search');
+      const selectedSpan = document.getElementById('group-selected');
+      const marketInput = document.getElementById('market-area');
+      const options = document.querySelectorAll('.group-option');
+
+      trigger.addEventListener('click', () => {
+        const open = !menu.hidden;
+        menu.hidden = open;
+        trigger.setAttribute('aria-expanded', String(!open));
+        if (!open) search.focus();
+      });
+
+      search.addEventListener('input', () => {
+        const q = search.value.trim().toLowerCase();
+        options.forEach((opt) => {
+          opt.hidden = q && !opt.textContent.toLowerCase().includes(q);
+        });
+      });
+
+      options.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          selectedSpan.textContent = opt.dataset.code;
+          marketInput.value = opt.dataset.area;
+          options.forEach((o) => {
+            if (o === opt) {
+              o.className = 'group-option min-h-10 px-3 py-2 rounded-md text-left font-body text-body-md bg-primary text-on-primary cursor-pointer';
+            } else {
+              o.className = 'group-option min-h-10 px-3 py-2 rounded-md text-left font-body text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer';
+            }
+          });
+          menu.hidden = true;
+          trigger.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      const saveDraftBtn = document.getElementById('save-draft-btn');
+      const draftStatus = document.getElementById('draft-status').querySelector('span:last-child');
+      saveDraftBtn.addEventListener('click', () => {
+        draftStatus.textContent = 'Draft saved just now';
+      });
+    })();
+  </script>
+
+
+</body></html>

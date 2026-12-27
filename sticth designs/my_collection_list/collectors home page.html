@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My collection list — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg pt-gutter-xl pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Top Greeting & Date -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Good morning, M. Vance</h1>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe &amp; Zingwangwa Route</span>
+        </div>
+        <span class="font-label text-label-md text-accent shrink-0" data-design-text-token="label-md">Mon 21 Dec 2026</span>
+      </header>
+
+      <!-- Green Summary Card -->
+      <section aria-label="Daily collection summary" class="bg-primary text-on-primary rounded-md p-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-primary opacity-90" data-design-text-token="label-md">Recorded today</span>
+          <span class="font-headline text-headline-lg text-on-primary tabular-nums" data-design-text-token="headline-lg">MWK 40,000</span>
+          <span class="font-body text-body-sm text-on-primary opacity-90 tabular-nums" data-design-text-token="body-sm">2 of 18 clients paid</span>
+        </div>
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-success-container text-on-success-container shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">payments</span>
+        </span>
+      </section>
+
+      <!-- Three Tabs: Scheduled 18, Arrears 5, Other -->
+      <div role="tablist" aria-label="Collection categories" class="grid grid-cols-3 gap-gutter-sm bg-surface-container border border-outline-variant rounded-md p-1.5">
+        <button type="button" role="tab" id="tab-scheduled" aria-selected="true" aria-controls="panel-scheduled" data-tab-target="panel-scheduled" class="min-h-12 px-2 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md flex items-center justify-center cursor-pointer transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Scheduled 18</span>
+        </button>
+
+        <button type="button" role="tab" id="tab-arrears" aria-selected="false" aria-controls="panel-arrears" data-tab-target="panel-arrears" class="min-h-12 px-2 py-2 rounded-sm text-on-surface-variant hover:text-on-surface-container font-label text-label-md flex items-center justify-center cursor-pointer transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Arrears 5</span>
+        </button>
+
+        <button type="button" role="tab" id="tab-other" aria-selected="false" aria-controls="panel-other" data-tab-target="panel-other" class="min-h-12 px-2 py-2 rounded-sm text-on-surface-variant hover:text-on-surface-container font-label text-label-md flex items-center justify-center cursor-pointer transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Other</span>
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined text-title-lg text-accent absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+        <input id="collection-search" type="search" aria-label="Search clients" placeholder="Search client, group, or phone..." class="w-full min-h-12 pl-11 pr-4 py-3 rounded-md bg-surface-container-low text-on-surface-container-low placeholder:text-on-surface-variant border border-outline focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent font-body text-body-md transition-colors duration-state-change">
+      </div>
+
+      <!-- Panel 1: Scheduled 18 (Active on load) -->
+      <section id="panel-scheduled" role="tabpanel" aria-labelledby="tab-scheduled" class="flex flex-col gap-gutter-md">
+        <!-- Card 1: Paid -->
+        <article data-collection-card="true" data-search="Chisomo Banda Chikondi Women Limbe 0999" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 class="font-label text-label-lg text-on-surface-container truncate" data-design-text-token="label-lg">Chisomo Banda</h2>
+              <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Chikondi Women · Limbe</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">0999 *** 412</span>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md shrink-0" data-design-text-token="label-md">Paid</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Expected</span>
+            <span class="font-label text-label-lg text-on-surface-container tabular-nums" data-design-text-token="label-lg">MWK 25,000</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Part paid -->
+        <article data-collection-card="true" data-search="Kondwani Phiri Umodzi Traders Limbe 0888" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 class="font-label text-label-lg text-on-surface-container truncate" data-design-text-token="label-lg">Kondwani Phiri</h2>
+              <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Umodzi Traders · Limbe</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">0888 *** 731</span>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-warning-container text-on-warning-container border border-outline-variant font-label text-label-md shrink-0" data-design-text-token="label-md">Part paid</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Expected</span>
+            <span class="font-label text-label-lg text-on-surface-container tabular-nums" data-design-text-token="label-lg">MWK 30,000</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Awaiting entry -->
+        <article data-collection-card="true" data-search="Thandiwe Mwale Tigwirizane Zingwangwa 0995" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 class="font-label text-label-lg text-on-surface-container truncate" data-design-text-token="label-lg">Thandiwe Mwale</h2>
+              <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Tigwirizane · Zingwangwa</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">0995 *** 108</span>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md shrink-0" data-design-text-token="label-md">Awaiting entry</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Expected</span>
+            <span class="font-label text-label-lg text-on-surface-container tabular-nums" data-design-text-token="label-lg">MWK 38,000</span>
+          </div>
+        </article>
+
+        <!-- Card 4: Awaiting entry -->
+        <article data-collection-card="true" data-search="Mphatso Gondwe Chimwemwe Zingwangwa 0884" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 class="font-label text-label-lg text-on-surface-container truncate" data-design-text-token="label-lg">Mphatso Gondwe</h2>
+              <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Chimwemwe · Zingwangwa</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">0884 *** 629</span>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md shrink-0" data-design-text-token="label-md">Awaiting entry</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Expected</span>
+            <span class="font-label text-label-lg text-on-surface-container tabular-nums" data-design-text-token="label-lg">MWK 29,500</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panel 2: Arrears 5 (Hidden on load) -->
+      <section id="panel-arrears" role="tabpanel" aria-labelledby="tab-arrears" hidden class="flex flex-col gap-gutter-md">
+        <!-- Arrears Card 1 -->
+        <a href="../arrears%20payment.html" data-collect-client="true" data-client="Pemphero Nyirenda" data-group="Chikondi Women · Limbe" data-phone="0991 *** 205" data-expected="74000" data-days="12" data-collection-card="true" data-search="Pemphero Nyirenda Chikondi Women Limbe 0991" class="block bg-surface-container border border-outline-variant hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-md p-gutter-lg flex flex-col gap-gutter-md transition-colors">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 class="font-label text-label-lg text-on-surface-container truncate" data-design-text-token="label-lg">Pemphero Nyirenda</h2>
+              <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Chikondi Women · Limbe</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">0991 *** 205</span>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md shrink-0" data-design-text-token="label-md">Awaiting entry</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-error-container font-medium tabular-nums" data-design-text-token="body-sm">12 days in arrears</span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0" data-design-text-token="label-md">Collect Now</span>
+          </div>
+
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Expected</span>
+            <span class="font-label text-label-lg text-on-surface-container tabular-nums" data-design-text-token="label-lg">MWK 74,000</span>
+          </div>
+        </a>
+
+        <!-- Arrears Card 2 -->
+        <a href="../arrears%20payment.html" data-collect-client="true" data-client="Tadala Kachale" data-group="Tigwirizane · Zingwangwa" data-phone="0882 *** 844" data-expected="52000" data-days="21" data-collection-card="true" data-search="Tadala Kachale Tigwirizane Zingwangwa 0882" class="block bg-surface-container border border-outline-variant hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-md p-gutter-lg flex flex-col gap-gutter-md transition-colors">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 class="font-label text-label-lg text-on-surface-container truncate" data-design-text-token="label-lg">Tadala Kachale</h2>
+              <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Tigwirizane · Zingwangwa</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">0882 *** 844</span>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-warning-container text-on-warning-container border border-outline-variant font-label text-label-md shrink-0" data-design-text-token="label-md">Part paid</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-error-container font-medium tabular-nums" data-design-text-token="body-sm">21 days in arrears</span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0" data-design-text-token="label-md">Collect Now</span>
+          </div>
+
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Expected</span>
+            <span class="font-label text-label-lg text-on-surface-container tabular-nums" data-design-text-token="label-lg">MWK 52,000</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Panel 3: Other (Hidden on load) -->
+      <section id="panel-other" role="tabpanel" aria-labelledby="tab-other" hidden class="flex flex-col gap-gutter-md">
+        <article data-collection-card="true" data-search="Limbani Nkhoma Umodzi Traders Limbe 0994" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 class="font-label text-label-lg text-on-surface-container truncate" data-design-text-token="label-lg">Limbani Nkhoma</h2>
+              <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Umodzi Traders · Limbe</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">0994 *** 519</span>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md shrink-0" data-design-text-token="label-md">Awaiting entry</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Expected</span>
+            <span class="font-label text-label-lg text-on-surface-container tabular-nums" data-design-text-token="label-lg">MWK 18,000</span>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation: List, Search, End of day -->
+    <nav aria-label="Field app navigation" class="fixed bottom-0 inset-x-0 z-20 max-w-md mx-auto bg-surface-container border-t border-outline-variant grid grid-cols-3">
+      <a href="#list" aria-current="page" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-accent">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">list_alt</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">List</span>
+      </a>
+      <a href="#search" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Search</span>
+      </a>
+      <a href="#end-of-day" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">End of day</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <dialog id="client-confirm-dialog" aria-labelledby="client-confirm-title" class="bg-surface-container text-on-surface border border-outline-variant rounded-md p-0 max-w-sm w-[calc(100%-32px)] backdrop:bg-black/70">
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 id="client-confirm-title" class="font-headline text-title-lg text-on-surface-container">Select client</h2>
+      <p id="client-confirm-message" class="font-body text-body-md text-on-surface-variant"></p>
+      <div class="flex justify-end gap-gutter-sm">
+        <button type="button" id="cancel-client-selection" class="min-h-11 px-4 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md">Cancel</button>
+        <button type="button" id="confirm-client-selection" class="min-h-11 px-4 rounded-md bg-primary text-on-primary font-label text-label-md">Continue</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('[role="tab"]');
+      var panels = document.querySelectorAll('[role="tabpanel"]');
+      var searchInput = document.getElementById('collection-search');
+      var clientDialog = document.getElementById('client-confirm-dialog');
+      var clientMessage = document.getElementById('client-confirm-message');
+      var pendingClientUrl = '';
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetId = tab.getAttribute('data-tab-target');
+          tabs.forEach(function (t) {
+            var isTarget = t === tab;
+            t.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+            if (isTarget) {
+              t.classList.add('bg-primary', 'text-on-primary');
+              t.classList.remove('text-on-surface-variant', 'hover:text-on-surface-container');
+            } else {
+              t.classList.remove('bg-primary', 'text-on-primary');
+              t.classList.add('text-on-surface-variant', 'hover:text-on-surface-container');
+            }
+          });
+
+          panels.forEach(function (panel) {
+            if (panel.id === targetId) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          });
+        });
+
+        if (window.location.hash === '#arrears') {
+          var arrearsTab = document.getElementById('tab-arrears');
+          if (arrearsTab) arrearsTab.click();
+        }
+
+        document.querySelectorAll('[data-collect-client]').forEach(function (card) {
+          card.addEventListener('click', function (event) {
+            event.preventDefault();
+            var query = new URLSearchParams({
+              client: card.dataset.client,
+              group: card.dataset.group,
+              phone: card.dataset.phone,
+              expected: card.dataset.expected,
+              days: card.dataset.days
+            });
+            pendingClientUrl = card.getAttribute('href') + '?' + query.toString();
+            clientMessage.textContent = 'Open the arrears transaction card for ' + card.dataset.client + '?';
+            clientDialog.showModal();
+          });
+        });
+
+        document.getElementById('cancel-client-selection').addEventListener('click', function () {
+          pendingClientUrl = '';
+          clientDialog.close();
+        });
+        document.getElementById('confirm-client-selection').addEventListener('click', function () {
+          if (!pendingClientUrl) return;
+          window.location.href = pendingClientUrl;
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          var query = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('[data-collection-card="true"]').forEach(function (card) {
+            var text = (card.getAttribute('data-search') || '').toLowerCase();
+            if (!query || text.indexOf(query) !== -1) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 5 of 5 – Residential, church and consent — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Progress -->
+    <header class="px-gutter-lg pt-gutter-lg pb-gutter-md flex flex-col gap-3 border-b border-outline-variant bg-surface sticky top-0 z-10">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="../registration-step-4/RegistrationStep4.html" aria-label="Back to Step 4" class="min-w-12 min-h-12 inline-flex items-center justify-center rounded-md bg-surface-container border border-outline-variant text-accent hover:border-outline shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-lg text-on-surface leading-snug" data-design-text-token="title-lg">Step 5 of 5 – Residential, church and consent</h1>
+          <span id="draft-status" class="font-body text-body-sm text-accent inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">cloud_done</span>
+            <span>Draft saved</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 100% Progress Bar -->
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Registration progress">
+          <div class="h-full w-full bg-accent rounded-full"></div>
+        </div>
+        <span class="font-label text-body-sm text-accent tabular-nums shrink-0">100%</span>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-28 flex flex-col gap-4">
+
+      <!-- Section: Residence -->
+      <section aria-label="Residence" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Residence</h2>
+
+        <!-- House status (radio) -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface-container">House status</span>
+          <div class="flex flex-col gap-2" role="radiogroup" aria-label="House status">
+            <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="house-status" value="Own house" class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+              <span class="font-body text-body-md text-on-surface">Own house</span>
+            </label>
+            <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-accent flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="house-status" value="Rented house" checked class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+              <span class="font-body text-body-md text-on-surface">Rented house</span>
+            </label>
+            <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="house-status" value="Family house" class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+              <span class="font-body text-body-md text-on-surface">Family house</span>
+            </label>
+            <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="house-status" value="Other" class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+              <span class="font-body text-body-md text-on-surface">Other</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Residential area -->
+        <div class="flex flex-col gap-1.5">
+          <label for="residential-area" class="font-label text-label-md text-on-surface-container">Residential area</label>
+          <input id="residential-area" type="text" value="Ndirande Makata" placeholder="Enter residential area or village" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md">
+        </div>
+
+        <!-- Written directions -->
+        <div class="flex flex-col gap-1.5">
+          <label for="res-directions" class="font-label text-label-md text-on-surface-container">Written directions</label>
+          <textarea id="res-directions" rows="3" placeholder="Describe how to reach the client&#39;s home" class="w-full px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md resize-none">Turn left after Makata Primary School borehole, second house with blue iron gate.</textarea>
+        </div>
+
+        <!-- Optional Add GPS pin -->
+        <div class="flex flex-col gap-1.5">
+          <button type="button" id="add-gps-btn" class="w-full min-h-12 px-4 py-3 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline hover:border-accent font-label text-label-md inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
+            <span class="material-symbols-outlined text-xl text-accent" aria-hidden="true">add_location_alt</span>
+            <span>Add GPS pin</span>
+          </button>
+          <span id="gps-note" class="font-body text-body-sm text-on-surface-variant">Optional</span>
+        </div>
+      </section>
+
+      <!-- Section: Church (optional) -->
+      <section aria-label="Church (optional)" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Church</h2>
+          <span class="font-body text-body-sm text-on-surface-variant">Optional</span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="church-name" class="font-label text-label-md text-on-surface-container">Church name</label>
+          <input id="church-name" type="text" value="CCAP Ndirande Congregation" placeholder="Enter church or congregation name" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="church-address" class="font-label text-label-md text-on-surface-container">Church address</label>
+          <input id="church-address" type="text" value="Makata Road, Ndirande" placeholder="Enter church location or street" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md">
+        </div>
+      </section>
+
+      <!-- Section: Loan request (optional) -->
+      <section aria-label="Loan request (optional)" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Loan request</h2>
+          <span class="font-body text-body-sm text-on-surface-variant">Optional</span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="loan-amount" class="font-label text-label-md text-on-surface-container">Requested first loan amount (MWK)</label>
+          <input id="loan-amount" type="text" inputmode="numeric" value="150,000.00" placeholder="0.00" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md tabular-nums">
+          <span class="font-body text-body-sm text-on-surface-variant">This is a request only. It does not create a loan.</span>
+        </div>
+      </section>
+
+      <!-- Section: Client consent -->
+      <section aria-label="Client consent" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h2 class="font-headline text-title-lg text-on-surface-container whitespace-nowrap" data-design-text-token="title-lg">Client consent</h2>
+          <!-- English / Chichewa toggle -->
+          <div class="inline-flex rounded-md bg-surface-container-low border border-outline-variant p-0.5" role="group" aria-label="Consent language">
+            <button type="button" data-lang="en" aria-pressed="true" class="lang-btn min-h-10 px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-body-sm cursor-pointer transition-colors">
+              English
+            </button>
+            <button type="button" data-lang="ny" aria-pressed="false" class="lang-btn min-h-10 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-label text-body-sm cursor-pointer transition-colors">
+              Chichewa
+            </button>
+          </div>
+        </div>
+
+        <!-- Consent statement card -->
+        <div class="rounded-md bg-surface-container-low border border-outline-variant p-3.5">
+          <p id="consent-text" class="font-body text-body-sm text-on-surface leading-relaxed">
+            I confirm that the personal, business, and collateral details provided are true and complete. I give Kairos Digital Collections permission to verify my information, record my photos and location, and contact my next of kin if required.
+          </p>
+        </div>
+
+        <!-- Consent method -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface-container">Consent method</span>
+          <div class="flex flex-col gap-2" role="radiogroup" aria-label="Consent method">
+            <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-accent flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="consent-method" value="Signed on screen" checked class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+              <span class="font-body text-body-md text-on-surface">Signed on screen</span>
+            </label>
+            <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="consent-method" value="Thumbprint photo" class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+              <span class="font-body text-body-md text-on-surface">Thumbprint photo</span>
+            </label>
+            <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="consent-method" value="Verbal with witness" class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+              <span class="font-body text-body-md text-on-surface">Verbal with witness</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Signature pad -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-on-surface-container">Signature pad</span>
+            <button type="button" id="clear-sig-btn" class="min-h-10 px-3 py-1.5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-body-sm cursor-pointer transition-colors">
+              Clear
+            </button>
+          </div>
+          <div class="relative h-32 rounded-md bg-surface-container-low border border-outline overflow-hidden" aria-label="Client signature pad">
+            <svg id="sig-svg" viewBox="0 0 320 128" class="w-full h-full" aria-hidden="true">
+              <line x1="20" y1="98" x2="300" y2="98" stroke="#2A342F" stroke-width="1" stroke-dasharray="4 4"></line>
+              <path id="sig-path" d="M 48 82 C 62 48, 76 44, 84 74 C 90 92, 108 52, 124 66 C 138 78, 152 54, 174 68 C 194 80, 218 58, 246 72" fill="none" stroke="#5CC49A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span id="sig-placeholder" hidden class="absolute inset-0 flex items-center justify-center font-body text-body-sm text-on-surface-variant pointer-events-none">
+              Sign inside this box
+            </span>
+          </div>
+        </div>
+
+        <!-- Checkbox: The client agrees -->
+        <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-accent flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" id="client-agrees" checked class="w-5 h-5 rounded bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+          <span class="font-label text-label-md text-on-surface">The client agrees</span>
+        </label>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-lg py-3 grid grid-cols-3 gap-2.5 z-20">
+      <a href="../registration-step-4/RegistrationStep4.html" class="min-h-12 px-3 py-3 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md flex items-center justify-center transition-colors">
+        <span>Back</span>
+      </a>
+      <button type="button" id="save-draft-btn" class="min-h-12 px-3 py-3 rounded-md bg-surface-container-low text-on-surface border border-outline hover:border-accent font-label text-label-md flex items-center justify-center cursor-pointer transition-colors">
+        <span>Save draft</span>
+      </button>
+      <button type="button" class="min-h-12 px-3 py-3 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md flex items-center justify-center gap-1 cursor-pointer transition-colors">
+        <span>Review</span>
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">check_circle</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      function bindRadioGroup(name) {
+        const radios = document.querySelectorAll(`input[name="${name}"]`);
+        radios.forEach((radio) => {
+          radio.addEventListener('change', () => {
+            radios.forEach((r) => {
+              const label = r.closest('label');
+              label.className = r.checked
+                ? 'min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-accent flex items-center gap-3 cursor-pointer'
+                : 'min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center gap-3 cursor-pointer';
+            });
+          });
+        });
+      }
+      bindRadioGroup('house-status');
+      bindRadioGroup('consent-method');
+
+      const consentCopy = {
+        en: 'I confirm that the personal, business, and collateral details provided are true and complete. I give Kairos Digital Collections permission to verify my information, record my photos and location, and contact my next of kin if required.',
+        ny: 'Ndikutsimikizira kuti zonse zokhudza ine, bizinesi yanga, ndi chikole zomwe ndapereka ndi zoona komanso zokwanira. Ndikupereka chilolezo ku Kairos Digital Collections kuti ifufuze, itenge zithunzi ndi malo, komanso ilankhule ndi m’bale wanga ngati pakufunika.'
+      };
+      const consentText = document.getElementById('consent-text');
+      const langBtns = document.querySelectorAll('.lang-btn');
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.lang;
+          consentText.textContent = consentCopy[lang];
+          langBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'lang-btn min-h-10 px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-body-sm cursor-pointer transition-colors'
+              : 'lang-btn min-h-10 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-label text-body-sm cursor-pointer transition-colors';
+          });
+        });
+      });
+
+      const clearSigBtn = document.getElementById('clear-sig-btn');
+      const sigPath = document.getElementById('sig-path');
+      const sigPlaceholder = document.getElementById('sig-placeholder');
+      clearSigBtn.addEventListener('click', () => {
+        sigPath.hidden = true;
+        sigPlaceholder.hidden = false;
+      });
+
+      const addGpsBtn = document.getElementById('add-gps-btn');
+      const gpsNote = document.getElementById('gps-note');
+      addGpsBtn.addEventListener('click', () => {
+        gpsNote.textContent = 'GPS pin saved (Accuracy: 10 m)';
+        gpsNote.className = 'font-body text-body-sm text-accent tabular-nums';
+      });
+
+      const saveDraftBtn = document.getElementById('save-draft-btn');
+      const draftStatus = document.getElementById('draft-status').querySelector('span:last-child');
+      saveDraftBtn.addEventListener('click', () => {
+        draftStatus.textContent = 'Draft saved just now';
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matching Review — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (verbatim shell, Matching active) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-sm">
+          <a href="#sessions" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">event_note</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sessions</span>
+          </a>
+          <a href="#matching" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Matching</span>
+          </a>
+          <a href="#assignments" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">assignment_ind</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Assignments</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">M. Vance</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe Collection Office</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-xl max-w-6xl">
+      <header class="flex flex-col gap-gutter-xs">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Matching Review</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Resolve schedule records that require manual confirmation against the batch collection file.
+        </p>
+      </header>
+
+      <!-- Top Three Summary Cards -->
+      <section aria-label="Matching summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Matched automatically</span>
+            <span class="font-headline text-headline-lg text-on-success-container tabular-nums" data-design-text-token="headline-lg">98</span>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-success-container text-on-success-container border border-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          </span>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Need review</span>
+            <span class="font-headline text-headline-lg text-on-warning-container tabular-nums" data-design-text-token="headline-lg">14</span>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-warning-container text-on-warning-container border border-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">pending</span>
+          </span>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Not matched</span>
+            <span class="font-headline text-headline-lg text-on-error-container tabular-nums" data-design-text-token="headline-lg">3</span>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-error-container text-on-error-container border border-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">link_off</span>
+          </span>
+        </article>
+      </section>
+
+      <!-- Two-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: List of records that need review -->
+        <section aria-label="Records needing review" class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-gutter-xl py-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Records needing review</h2>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums" data-design-text-token="label-md">14</span>
+          </header>
+
+          <ul id="review-list" class="divide-y divide-outline-variant">
+            <li>
+              <button type="button" data-review-item="true" aria-current="true" class="w-full text-left px-gutter-xl py-gutter-lg bg-surface-container-low border-l-4 border-accent flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg text-on-surface-container" data-design-text-token="label-lg">Chisomo Banda</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Group: Chikondi Women · Market: Limbe</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-review-item="true" aria-current="false" class="w-full text-left px-gutter-xl py-gutter-lg hover:bg-surface-container-low flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg text-on-surface-container" data-design-text-token="label-lg">Kondwani Phiri</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Group: Umodzi Traders · Market: Limbe</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-review-item="true" aria-current="false" class="w-full text-left px-gutter-xl py-gutter-lg hover:bg-surface-container-low flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg text-on-surface-container" data-design-text-token="label-lg">Thandiwe Mwale</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Group: Tigwirizane · Market: Limbe</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-review-item="true" aria-current="false" class="w-full text-left px-gutter-xl py-gutter-lg hover:bg-surface-container-low flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg text-on-surface-container" data-design-text-token="label-lg">Dalitso Kamanga</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Group: Mtendere · Market: Limbe</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-review-item="true" aria-current="false" class="w-full text-left px-gutter-xl py-gutter-lg hover:bg-surface-container-low flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg text-on-surface-container" data-design-text-token="label-lg">Mphatso Gondwe</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Group: Chikondi Women · Market: Limbe</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-review-item="true" aria-current="false" class="w-full text-left px-gutter-xl py-gutter-lg hover:bg-surface-container-low flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg text-on-surface-container" data-design-text-token="label-lg">Pemphero Nyirenda</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Group: Chimwemwe · Market: Limbe</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Right Column: Selected record in detail -->
+        <section aria-label="Selected record detail" class="lg:col-span-7 flex flex-col gap-gutter-xl">
+
+          <!-- Schedule record card -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+              <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Schedule record</h2>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-on-surface-container-high font-label text-label-md" data-design-text-token="label-md">Limbe Schedule</span>
+            </header>
+
+            <dl class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Market</dt>
+                <dd class="font-body text-body-md text-on-surface-container" data-design-text-token="body-md">Limbe</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Group</dt>
+                <dd class="font-body text-body-md text-on-surface-container" data-design-text-token="body-md">Chikondi Women</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Name</dt>
+                <dd class="font-body text-body-md text-on-surface-container" data-design-text-token="body-md">Chisomo Banda</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Balance</dt>
+                <dd class="font-label text-label-lg text-accent tabular-nums whitespace-nowrap" data-design-text-token="label-lg">MWK 140,000</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Possible batch records -->
+          <div class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Possible batch records</h2>
+
+            <div class="flex flex-col gap-gutter-md" role="radiogroup" aria-label="Possible batch records">
+              <!-- Selectable Card 1 -->
+              <label data-batch-card="true" class="bg-surface-container border border-accent rounded-md p-gutter-xl flex flex-col gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <input type="radio" name="batch-record" value="LN-48219" checked class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-2 cursor-pointer">
+                    <span class="font-label text-label-lg text-on-surface-container tabular-nums" data-design-text-token="label-lg">Loan ID: LN-48219</span>
+                  </div>
+                </div>
+                <dl class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pl-8">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Name</dt>
+                    <dd class="font-body text-body-md text-on-surface-container" data-design-text-token="body-md">Chisomo</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Surname</dt>
+                    <dd class="font-body text-body-md text-on-surface-container" data-design-text-token="body-md">Banda</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Group</dt>
+                    <dd class="font-body text-body-md text-on-surface-container" data-design-text-token="body-md">Chikondi Women</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Balance</dt>
+                    <dd class="font-label text-label-lg text-on-success-container tabular-nums whitespace-nowrap" data-design-text-token="label-lg">MWK 140,000</dd>
+                  </div>
+                </dl>
+              </label>
+
+              <!-- Selectable Card 2 (with amber label) -->
+              <label data-batch-card="true" class="bg-surface-container border border-outline-variant hover:border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <input type="radio" name="batch-record" value="LN-48304" class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-2 cursor-pointer">
+                    <span class="font-label text-label-lg text-on-surface-container tabular-nums" data-design-text-token="label-lg">Loan ID: LN-48304</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container border border-outline-variant">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Balance is different</span>
+                  </span>
+                </div>
+                <dl class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pl-8">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Name</dt>
+                    <dd class="font-body text-body-md text-on-surface-container" data-design-text-token="body-md">Chisomo</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Surname</dt>
+                    <dd class="font-body text-body-md text-on-surface-container" data-design-text-token="body-md">Banda-Phiri</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Group</dt>
+                    <dd class="font-body text-body-md text-on-surface-container" data-design-text-token="body-md">Chikondi Women</dd>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Balance</dt>
+                    <dd class="font-label text-label-lg text-on-warning-container tabular-nums whitespace-nowrap" data-design-text-token="label-lg">MWK 155,000</dd>
+                  </div>
+                </dl>
+              </label>
+            </div>
+          </div>
+
+          <!-- Bottom Buttons -->
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Confirm match</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Not matched</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var batchCards = document.querySelectorAll('[data-batch-card="true"]');
+      batchCards.forEach(function (card) {
+        var radio = card.querySelector('input[type="radio"]');
+        if (!radio) return;
+        radio.addEventListener('change', function () {
+          batchCards.forEach(function (other) {
+            var otherRadio = other.querySelector('input[type="radio"]');
+            if (otherRadio && otherRadio.checked) {
+              other.classList.add('border-accent');
+              other.classList.remove('border-outline-variant', 'hover:border-outline');
+            } else {
+              other.classList.remove('border-accent');
+              other.classList.add('border-outline-variant', 'hover:border-outline');
+            }
+          });
+        });
+      });
+
+      var reviewItems = document.querySelectorAll('[data-review-item="true"]');
+      reviewItems.forEach(function (item) {
+        item.addEventListener('click', function () {
+          reviewItems.forEach(function (other) {
+            other.setAttribute('aria-current', 'false');
+            other.classList.remove('bg-surface-container-low', 'border-l-4', 'border-accent');
+            other.classList.add('hover:bg-surface-container-low');
+          });
+          item.setAttribute('aria-current', 'true');
+          item.classList.add('bg-surface-container-low', 'border-l-4', 'border-accent');
+          item.classList.remove('hover:bg-surface-container-low');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

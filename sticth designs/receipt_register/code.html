@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt register — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Office Staff Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md px-2 pt-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="#sessions" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">event_note</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Sessions</span>
+          </a>
+          <a href="#clients" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">groups</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Clients</span>
+          </a>
+          <a href="#matching" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Matching</span>
+          </a>
+          <a href="#assignments" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">assignment_ind</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Assignments</span>
+          </a>
+          <a href="#receipts" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Receipts</span>
+          </a>
+          <a href="#transactions" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">payments</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Transactions</span>
+          </a>
+          <a href="#corrections" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">edit_note</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Corrections</span>
+          </a>
+          <a href="#batch" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Batch</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Reports</span>
+          </a>
+          <a href="#verification" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Verification</span>
+          </a>
+          <a href="#notifications" class="flex items-center gap-gutter-md px-3.5 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">notifications</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Notifications</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">M. Vance</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Limbe Collection Office</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <header class="flex flex-col gap-gutter-xs">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Receipt register</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Track issued paper and digital receipts, delivery statuses, and missing receipt numbers</p>
+      </header>
+
+      <!-- Top Summary Cards -->
+      <section aria-label="Receipt summary" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
+        <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-body-sm text-on-surface-variant">Receipts today</span>
+          <span class="font-headline text-title-lg text-on-surface-container tabular-nums" data-design-text-token="title-lg">86</span>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-body-sm text-on-surface-variant">Missing numbers</span>
+          <span class="font-headline text-title-lg text-on-warning-container tabular-nums" data-design-text-token="title-lg">2</span>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-body-sm text-on-surface-variant">Duplicates</span>
+          <span class="font-headline text-title-lg text-accent tabular-nums" data-design-text-token="title-lg">0</span>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-body-sm text-on-surface-variant">Receipts without transaction</span>
+          <span class="font-headline text-title-lg text-on-warning-container tabular-nums" data-design-text-token="title-lg">1</span>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-body-sm text-on-surface-variant">Transactions without receipt</span>
+          <span class="font-headline text-title-lg text-accent tabular-nums" data-design-text-token="title-lg">0</span>
+        </div>
+      </section>
+
+      <!-- Filters -->
+      <section aria-label="Receipt filters" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-date" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Date</label>
+            <input id="filter-date" type="date" value="2026-12-21" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-collector" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Collector</label>
+            <select id="filter-collector" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              <option value="all" selected>All collectors</option>
+              <option value="Chisomo Banda">Chisomo Banda</option>
+              <option value="Kondwani Phiri">Kondwani Phiri</option>
+              <option value="Thandiwe Mwale">Thandiwe Mwale</option>
+              <option value="Yamikani Gondwe">Yamikani Gondwe</option>
+              <option value="Madalitso Chirwa">Madalitso Chirwa</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-book" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Receipt book</label>
+            <select id="filter-book" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              <option value="all" selected>All books</option>
+              <option value="BK-2026-04">BK-2026-04</option>
+              <option value="BK-2026-05">BK-2026-05</option>
+              <option value="BK-2026-06">BK-2026-06</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-status" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Delivery status</label>
+            <select id="filter-status" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              <option value="all" selected>All statuses</option>
+              <option value="Issued and delivered">Issued and delivered</option>
+              <option value="Issued awaiting collection">Issued awaiting collection</option>
+              <option value="Pending issue">Pending issue</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Receipt Register Table -->
+      <section aria-label="Receipts table" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-1.5 py-3 font-label text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Receipt book</th>
+                <th scope="col" class="px-1.5 py-3 font-label text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Receipt number</th>
+                <th scope="col" class="px-1.5 py-3 font-label text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Client</th>
+                <th scope="col" class="px-1.5 py-3 font-label text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">Amount</th>
+                <th scope="col" class="px-1.5 py-3 font-label text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Type</th>
+                <th scope="col" class="px-1.5 py-3 font-label text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Date</th>
+                <th scope="col" class="px-1.5 py-3 font-label text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Collector</th>
+                <th scope="col" class="px-1.5 py-3 font-label text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Method</th>
+                <th scope="col" class="px-1.5 py-3 font-label text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Delivery status</th>
+              </tr>
+            </thead>
+            <tbody id="receipts-tbody" class="divide-y divide-outline-variant">
+              <tr data-collector="Chisomo Banda" data-book="BK-2026-04" data-status="Issued and delivered" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">BK-2026-04</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container tabular-nums whitespace-nowrap">#0417</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container whitespace-nowrap">Grace Banda</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container tabular-nums text-right whitespace-nowrap">MWK 25,000</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Scheduled</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">21 Dec</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-container whitespace-nowrap">Chisomo Banda</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Cash</td>
+                <td class="px-1.5 py-3 whitespace-nowrap">
+                  <span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap">Issued and delivered</span>
+                </td>
+              </tr>
+
+              <tr data-collector="Kondwani Phiri" data-book="BK-2026-05" data-status="Issued awaiting collection" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">BK-2026-05</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container tabular-nums whitespace-nowrap">#0508</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container whitespace-nowrap">Memory Phiri</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container tabular-nums text-right whitespace-nowrap">MWK 40,000</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Scheduled</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">21 Dec</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-container whitespace-nowrap">Kondwani Phiri</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Airtel Money</td>
+                <td class="px-1.5 py-3 whitespace-nowrap">
+                  <span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-body-sm whitespace-nowrap">Issued awaiting collection</span>
+                </td>
+              </tr>
+
+              <tr data-collector="Thandiwe Mwale" data-book="BK-2026-06" data-status="Pending issue" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">BK-2026-06</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container tabular-nums whitespace-nowrap">#0612</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container whitespace-nowrap">John Mwale</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container tabular-nums text-right whitespace-nowrap">MWK 15,000</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Arrears</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">21 Dec</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-container whitespace-nowrap">Thandiwe Mwale</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Mpamba</td>
+                <td class="px-1.5 py-3 whitespace-nowrap">
+                  <span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-container font-label text-body-sm whitespace-nowrap">Pending issue</span>
+                </td>
+              </tr>
+
+              <tr data-collector="Chisomo Banda" data-book="BK-2026-04" data-status="Cancelled" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">BK-2026-04</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container tabular-nums whitespace-nowrap">#0416</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container whitespace-nowrap">Mercy Kachale</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container tabular-nums text-right whitespace-nowrap">MWK 30,000</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Unscheduled</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">21 Dec</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-container whitespace-nowrap">Chisomo Banda</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Cash</td>
+                <td class="px-1.5 py-3 whitespace-nowrap">
+                  <span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-body-sm whitespace-nowrap">Cancelled</span>
+                </td>
+              </tr>
+
+              <tr data-collector="Yamikani Gondwe" data-book="BK-2026-05" data-status="Issued and delivered" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">BK-2026-05</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container tabular-nums whitespace-nowrap">#0510</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container whitespace-nowrap">Esther Zimba</td>
+                <td class="px-1.5 py-3 font-label text-body-sm text-on-surface-container tabular-nums text-right whitespace-nowrap">MWK 20,000</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Scheduled</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">21 Dec</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-container whitespace-nowrap">Yamikani Gondwe</td>
+                <td class="px-1.5 py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap">Cash</td>
+                <td class="px-1.5 py-3 whitespace-nowrap">
+                  <span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap">Issued and delivered</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section: Missing receipt numbers -->
+      <section aria-label="Missing receipt numbers" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-on-warning-container" aria-hidden="true">warning</span>
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Missing receipt numbers</h2>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">2 gaps detected</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="missing-row flex flex-wrap items-center justify-between gap-gutter-md p-3.5 rounded-md bg-surface-container-low border border-outline-variant">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-body-sm tabular-nums whitespace-nowrap">BK-2026-04 · #0418</span>
+              <span class="font-body text-body-sm text-on-surface-container">Assigned to Chisomo Banda · Skipped between #0417 and #0419</span>
+            </div>
+            <button type="button" class="mark-cancelled-btn inline-flex items-center px-3.5 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer">Mark cancelled</button>
+          </div>
+
+          <div class="missing-row flex flex-wrap items-center justify-between gap-gutter-md p-3.5 rounded-md bg-surface-container-low border border-outline-variant">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-body-sm tabular-nums whitespace-nowrap">BK-2026-05 · #0509</span>
+              <span class="font-body text-body-sm text-on-surface-container">Assigned to Kondwani Phiri · Skipped between #0508 and #0510</span>
+            </div>
+            <button type="button" class="mark-cancelled-btn inline-flex items-center px-3.5 py-1.5 rounded-md bg-surface-container-high border border-outline-variant text-on-surface-container hover:border-accent font-label text-body-sm whitespace-nowrap cursor-pointer">Mark cancelled</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var collectorSel = document.getElementById('filter-collector');
+      var bookSel = document.getElementById('filter-book');
+      var statusSel = document.getElementById('filter-status');
+
+      function applyFilters() {
+        var c = collectorSel.value;
+        var b = bookSel.value;
+        var s = statusSel.value;
+        document.querySelectorAll('#receipts-tbody tr').forEach(function (row) {
+          var rc = row.getAttribute('data-collector');
+          var rb = row.getAttribute('data-book');
+          var rs = row.getAttribute('data-status');
+          row.hidden = !((c === 'all' || rc === c) && (b === 'all' || rb === b) && (s === 'all' || rs === s));
+        });
+      }
+
+      [collectorSel, bookSel, statusSel].forEach(function (el) {
+        if (el) el.addEventListener('change', applyFilters);
+      });
+
+      document.querySelectorAll('.mark-cancelled-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.textContent = 'Cancelled';
+          btn.disabled = true;
+          btn.classList.remove('bg-surface-container-high', 'text-on-surface-container');
+          btn.classList.add('bg-error-container', 'text-on-error-container', 'cursor-default');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

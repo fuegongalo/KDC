@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 3 of 5 – Business and location — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Progress -->
+    <header class="px-gutter-lg pt-gutter-lg pb-gutter-md flex flex-col gap-3 border-b border-outline-variant bg-surface sticky top-0 z-10">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="../registration-step-2/RegistrationStep2.html" aria-label="Back to Step 2" class="min-w-12 min-h-12 inline-flex items-center justify-center rounded-md bg-surface-container border border-outline-variant text-accent hover:border-outline shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-lg text-on-surface leading-snug" data-design-text-token="title-lg">Step 3 of 5 – Business and location</h1>
+          <span id="draft-status" class="font-body text-body-sm text-accent inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">cloud_done</span>
+            <span>Draft saved</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 60% Progress Bar -->
+      <div class="flex items-center gap-3">
+        <div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Registration progress">
+          <div class="h-full w-3/5 bg-accent rounded-full"></div>
+        </div>
+        <span class="font-label text-body-sm text-accent tabular-nums shrink-0">60%</span>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-28 flex flex-col gap-4">
+
+      <!-- Section: Nature of business -->
+      <section aria-label="Nature of business" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface-container">Nature of business</span>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Business categories">
+            <button type="button" data-category="Grocery shop" aria-pressed="true" class="biz-chip min-h-12 px-3.5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer transition-colors">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">check</span>
+              <span>Grocery shop</span>
+            </button>
+            <button type="button" data-category="Market trading" aria-pressed="false" class="biz-chip min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer transition-colors">
+              <span>Market trading</span>
+            </button>
+            <button type="button" data-category="Clothing" aria-pressed="false" class="biz-chip min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer transition-colors">
+              <span>Clothing</span>
+            </button>
+            <button type="button" data-category="Food sales" aria-pressed="false" class="biz-chip min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer transition-colors">
+              <span>Food sales</span>
+            </button>
+            <button type="button" data-category="Agriculture" aria-pressed="false" class="biz-chip min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer transition-colors">
+              <span>Agriculture</span>
+            </button>
+            <button type="button" data-category="Other" aria-pressed="false" class="biz-chip min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer transition-colors">
+              <span>Other</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="biz-description" class="font-label text-label-md text-on-surface-container">Short description</label>
+          <input id="biz-description" type="text" value="Retail shop selling cooking oil, sugar, maize flour, and soap" placeholder="Describe what the client sells or does" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md">
+        </div>
+      </section>
+
+      <!-- Section: Business premises ownership -->
+      <section aria-label="Business premises ownership" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <span class="font-label text-label-md text-on-surface-container">Business premises ownership</span>
+        <div class="flex flex-col gap-2" role="radiogroup" aria-label="Business premises ownership">
+          <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center gap-3 cursor-pointer">
+            <input type="radio" name="ownership" value="Owned" class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+            <span class="font-body text-body-md text-on-surface">Owned</span>
+          </label>
+          <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-accent flex items-center gap-3 cursor-pointer">
+            <input type="radio" name="ownership" value="Rented" checked class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+            <span class="font-body text-body-md text-on-surface">Rented</span>
+          </label>
+          <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center gap-3 cursor-pointer">
+            <input type="radio" name="ownership" value="Family-owned" class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+            <span class="font-body text-body-md text-on-surface">Family-owned</span>
+          </label>
+          <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center gap-3 cursor-pointer">
+            <input type="radio" name="ownership" value="Market stall" class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+            <span class="font-body text-body-md text-on-surface">Market stall</span>
+          </label>
+          <label class="min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center gap-3 cursor-pointer">
+            <input type="radio" name="ownership" value="Other" class="w-5 h-5 bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0 cursor-pointer">
+            <span class="font-body text-body-md text-on-surface">Other</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section: Business location & GPS -->
+      <section aria-label="Business location" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="biz-area" class="font-label text-label-md text-on-surface-container">Business location / area</label>
+          <input id="biz-area" type="text" value="Queens Market, Block B" placeholder="Enter market, trading centre, or street" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md">
+        </div>
+
+        <!-- Location Card -->
+        <div class="rounded-md bg-surface-container-low border border-outline-variant p-3 flex flex-col gap-3">
+          <!-- Small dark-mode map preview with pin -->
+          <div class="relative h-32 w-full rounded-md bg-surface border border-outline-variant overflow-hidden" aria-label="Map preview showing pinned business location">
+            <svg viewBox="0 0 320 128" class="w-full h-full" aria-hidden="true">
+              <rect width="320" height="128" fill="#0F1412"></rect>
+              <!-- Subtle map grid & blocks -->
+              <rect x="18" y="14" width="64" height="36" rx="4" fill="#1A211E"></rect>
+              <rect x="102" y="14" width="84" height="36" rx="4" fill="#1A211E"></rect>
+              <rect x="206" y="14" width="96" height="36" rx="4" fill="#1A211E"></rect>
+              <rect x="18" y="70" width="76" height="44" rx="4" fill="#1A211E"></rect>
+              <rect x="114" y="70" width="92" height="44" rx="4" fill="#1A211E"></rect>
+              <rect x="226" y="70" width="76" height="44" rx="4" fill="#1A211E"></rect>
+              <!-- Roads -->
+              <line x1="0" y1="60" x2="320" y2="60" stroke="#2A342F" stroke-width="6"></line>
+              <line x1="94" y1="0" x2="94" y2="128" stroke="#2A342F" stroke-width="5"></line>
+              <line x1="198" y1="0" x2="198" y2="128" stroke="#2A342F" stroke-width="4"></line>
+              <!-- Accuracy halo -->
+              <circle cx="160" cy="60" r="22" fill="#163026" fill-opacity="0.7" stroke="#5CC49A" stroke-width="1" stroke-opacity="0.5"></circle>
+            </svg>
+            <!-- Pin -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <span class="material-symbols-outlined text-headline-lg text-accent drop-shadow" aria-hidden="true">location_on</span>
+            </div>
+            <div class="absolute bottom-2 right-2 px-2 py-1 rounded-md bg-surface-container/90 border border-outline-variant font-label text-body-sm text-accent tabular-nums">
+              Accuracy: 12 m
+            </div>
+          </div>
+
+          <button type="button" id="use-location-btn" class="w-full min-h-12 px-4 py-3 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline hover:border-accent font-label text-label-md inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
+            <span class="material-symbols-outlined text-xl text-accent" aria-hidden="true">my_location</span>
+            <span>Use my current location</span>
+          </button>
+
+          <p class="font-body text-body-sm text-on-surface-variant">
+            The app asks for location only when you tap the button.
+          </p>
+        </div>
+
+        <!-- Written directions -->
+        <div class="flex flex-col gap-1.5">
+          <label for="written-directions" class="font-label text-label-md text-on-surface-container">Written directions</label>
+          <textarea id="written-directions" rows="3" placeholder="Describe how to reach the business from the main road" class="w-full px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md resize-none">Enter Queens Market from the main minibus stage, walk past the maize mill, third shop on the left.</textarea>
+        </div>
+
+        <!-- Nearest landmark -->
+        <div class="flex flex-col gap-1.5">
+          <label for="nearest-landmark" class="font-label text-label-md text-on-surface-container">Nearest landmark</label>
+          <input id="nearest-landmark" type="text" value="Opposite Queens Maize Mill" placeholder="e.g. Borehole, school, clinic, or stage" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md">
+        </div>
+      </section>
+
+      <!-- Section: Business photos -->
+      <section aria-label="Business photos" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-md text-on-surface-container">Business photos</span>
+          <span id="photo-count" class="font-body text-body-sm text-on-surface-variant tabular-nums">1 of 3 added</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <!-- Photo 1 (captured preview) -->
+          <button type="button" data-slot="1" data-filled="true" class="photo-tile min-h-24 rounded-md bg-success-container border border-accent p-2 flex flex-col items-center justify-center gap-1.5 text-on-success-container cursor-pointer transition-colors" aria-label="Business photo 1 added, tap to retake">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">storefront</span>
+            <span class="font-label text-body-sm">Photo 1</span>
+          </button>
+
+          <!-- Photo 2 (plus tile) -->
+          <button type="button" data-slot="2" data-filled="false" class="photo-tile min-h-24 rounded-md bg-surface-container-low border border-dashed border-outline hover:border-accent p-2 flex flex-col items-center justify-center gap-1.5 text-on-surface-variant cursor-pointer transition-colors" aria-label="Add business photo 2">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">add</span>
+            <span class="font-label text-body-sm">Add photo</span>
+          </button>
+
+          <!-- Photo 3 (plus tile) -->
+          <button type="button" data-slot="3" data-filled="false" class="photo-tile min-h-24 rounded-md bg-surface-container-low border border-dashed border-outline hover:border-accent p-2 flex flex-col items-center justify-center gap-1.5 text-on-surface-variant cursor-pointer transition-colors" aria-label="Add business photo 3">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">add</span>
+            <span class="font-label text-body-sm">Add photo</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-lg py-3 grid grid-cols-3 gap-2.5">
+      <a href="../registration-step-2/RegistrationStep2.html" class="min-h-12 px-3 py-3 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md flex items-center justify-center transition-colors">
+        <span>Back</span>
+      </a>
+      <button type="button" id="save-draft-btn" class="min-h-12 px-3 py-3 rounded-md bg-surface-container-low text-on-surface border border-outline hover:border-accent font-label text-label-md flex items-center justify-center cursor-pointer transition-colors">
+        <span>Save draft</span>
+      </button>
+      <button type="button" class="min-h-12 px-3 py-3 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md flex items-center justify-center gap-1 cursor-pointer transition-colors">
+        <span>Next</span>
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.biz-chip');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => {
+            const isSelected = c === chip;
+            c.setAttribute('aria-pressed', String(isSelected));
+            if (isSelected) {
+              c.className = 'biz-chip min-h-12 px-3.5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer transition-colors';
+              c.innerHTML = `<span class="material-symbols-outlined text-base" aria-hidden="true">check</span><span>${c.dataset.category}</span>`;
+            } else {
+              c.className = 'biz-chip min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer transition-colors';
+              c.innerHTML = `<span>${c.dataset.category}</span>`;
+            }
+          });
+        });
+      });
+
+      const ownershipRadios = document.querySelectorAll('input[name="ownership"]');
+      ownershipRadios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+          ownershipRadios.forEach((r) => {
+            const label = r.closest('label');
+            if (r.checked) {
+              label.className = 'min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-accent flex items-center gap-3 cursor-pointer';
+            } else {
+              label.className = 'min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center gap-3 cursor-pointer';
+            }
+          });
+        });
+      });
+
+      const photoTiles = document.querySelectorAll('.photo-tile');
+      const photoCount = document.getElementById('photo-count');
+      function updatePhotoCount() {
+        const filled = Array.from(photoTiles).filter((t) => t.dataset.filled === 'true').length;
+        photoCount.textContent = `${filled} of 3 added`;
+      }
+      photoTiles.forEach((tile) => {
+        tile.addEventListener('click', () => {
+          const isFilled = tile.dataset.filled === 'true';
+          const slot = tile.dataset.slot;
+          if (isFilled) {
+            tile.dataset.filled = 'false';
+            tile.className = 'photo-tile min-h-24 rounded-md bg-surface-container-low border border-dashed border-outline hover:border-accent p-2 flex flex-col items-center justify-center gap-1.5 text-on-surface-variant cursor-pointer transition-colors';
+            tile.innerHTML = '<span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">add</span><span class="font-label text-body-sm">Add photo</span>';
+          } else {
+            tile.dataset.filled = 'true';
+            tile.className = 'photo-tile min-h-24 rounded-md bg-success-container border border-accent p-2 flex flex-col items-center justify-center gap-1.5 text-on-success-container cursor-pointer transition-colors';
+            tile.innerHTML = `<span class="material-symbols-outlined text-headline-md" aria-hidden="true">storefront</span><span class="font-label text-body-sm">Photo ${slot}</span>`;
+          }
+          updatePhotoCount();
+        });
+      });
+
+      const saveDraftBtn = document.getElementById('save-draft-btn');
+      const draftStatus = document.getElementById('draft-status').querySelector('span:last-child');
+      saveDraftBtn.addEventListener('click', () => {
+        draftStatus.textContent = 'Draft saved just now';
+      });
+    })();
+  </script>
+
+
+</body></html>

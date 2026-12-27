@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex flex-col px-gutter-lg pt-gutter-lg pb-24 gap-4">
+
+      <!-- Top Header & Filter Chips -->
+      <header class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Notifications</h1>
+          <span id="unread-summary" class="px-2.5 py-1 rounded-md bg-success-container text-on-success-container font-label text-body-sm tabular-nums">3 unread</span>
+        </div>
+
+        <div role="tablist" aria-label="Filter notifications" class="flex items-center gap-2.5">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-chip min-h-12 px-5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer transition-colors">
+            All
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="action" class="filter-chip min-h-12 px-5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md cursor-pointer transition-colors">
+            Needs action
+          </button>
+        </div>
+      </header>
+
+      <!-- Notification Cards List -->
+      <section aria-label="Notifications list" id="notifications-list" class="flex flex-col gap-2.5">
+
+        <!-- 1. Correction approved (unread) -->
+        <button type="button" data-needs-action="false" data-unread="true" class="notif-card w-full min-h-12 text-left bg-surface-container border border-outline-variant hover:border-accent rounded-md p-3.5 flex items-start gap-3 cursor-pointer transition-colors">
+          <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-label text-label-lg text-on-surface-container">Your correction request was approved</p>
+              <span class="unread-dot w-2.5 h-2.5 rounded-full bg-accent shrink-0" aria-label="Unread"></span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">TX-2026-8841 for Grace Banda was updated to MWK 35,000.</p>
+            <span class="font-label text-body-sm text-on-surface-variant tabular-nums">12 min ago</span>
+          </div>
+        </button>
+
+        <!-- 2. Correction rejected (unread, needs action) -->
+        <button type="button" data-needs-action="true" data-unread="true" class="notif-card w-full min-h-12 text-left bg-surface-container border border-outline-variant hover:border-accent rounded-md p-3.5 flex items-start gap-3 cursor-pointer transition-colors">
+          <div class="w-10 h-10 rounded-md bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cancel</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-label text-label-lg text-on-surface-container">Your correction request was rejected. Reason: wrong receipt number</p>
+              <span class="unread-dot w-2.5 h-2.5 rounded-full bg-accent shrink-0" aria-label="Unread"></span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Check receipt book BK-2026-04 for Chisomo Phiri and submit again.</p>
+            <span class="font-label text-body-sm text-on-surface-variant tabular-nums">38 min ago</span>
+          </div>
+        </button>
+
+        <!-- 3. Cash transfer waiting (unread, needs action) -->
+        <button type="button" data-needs-action="true" data-unread="true" class="notif-card w-full min-h-12 text-left bg-surface-container border border-outline-variant hover:border-accent rounded-md p-3.5 flex items-start gap-3 cursor-pointer transition-colors">
+          <div class="w-10 h-10 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">swap_horiz</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-label text-label-lg text-on-surface-container">A transfer waits for your confirmation</p>
+              <span class="unread-dot w-2.5 h-2.5 rounded-full bg-accent shrink-0" aria-label="Unread"></span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Kondwani Banda sent MWK 20,000 cash. Confirm once received.</p>
+            <span class="font-label text-body-sm text-on-surface-variant tabular-nums">1 hr ago</span>
+          </div>
+        </button>
+
+        <!-- 4. Client moved (read) -->
+        <button type="button" data-needs-action="false" data-unread="false" class="notif-card w-full min-h-12 text-left bg-surface-container border border-outline-variant hover:border-accent rounded-md p-3.5 flex items-start gap-3 cursor-pointer transition-colors">
+          <div class="w-10 h-10 rounded-md bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_remove</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <p class="font-label text-label-lg text-on-surface-container">A client was moved to another collector</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Dalitso Tembo (Limbe Market) is now assigned to Yamikani Mwale.</p>
+            <span class="font-label text-body-sm text-on-surface-variant tabular-nums">Yesterday, 16:40</span>
+          </div>
+        </button>
+
+        <!-- 5. End-of-day report reviewed (read) -->
+        <button type="button" data-needs-action="false" data-unread="false" class="notif-card w-full min-h-12 text-left bg-surface-container border border-outline-variant hover:border-accent rounded-md p-3.5 flex items-start gap-3 cursor-pointer transition-colors">
+          <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <p class="font-label text-label-lg text-on-surface-container">Your end-of-day report was reviewed</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Limbe Session report approved by M. Vance with MWK 0 difference.</p>
+            <span class="font-label text-body-sm text-on-surface-variant tabular-nums">Yesterday, 17:55</span>
+          </div>
+        </button>
+
+        <!-- 6. Phone approved (read) -->
+        <button type="button" data-needs-action="false" data-unread="false" class="notif-card w-full min-h-12 text-left bg-surface-container border border-outline-variant hover:border-accent rounded-md p-3.5 flex items-start gap-3 cursor-pointer transition-colors">
+          <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smartphone</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <p class="font-label text-label-lg text-on-surface-container">Your phone was approved</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Tecno Spark 20 is verified for Limbe Collection Office.</p>
+            <span class="font-label text-body-sm text-on-surface-variant tabular-nums">18 Dec, 09:15</span>
+          </div>
+        </button>
+
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container border-t border-outline-variant px-2 py-1.5 grid grid-cols-4 gap-1">
+      <a href="../my-collection-list/MyCollectionList.html" class="min-h-12 rounded-md flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">format_list_bulleted</span>
+        <span class="font-label text-body-sm">List</span>
+      </a>
+
+      <a href="../other-payments/OtherPayments.html" class="min-h-12 rounded-md flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        <span class="font-label text-body-sm">Search</span>
+      </a>
+
+      <a href="../end-of-day/EndOfDay.html" class="min-h-12 rounded-md flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment_turned_in</span>
+        <span class="font-label text-body-sm">End of day</span>
+      </a>
+
+      <a href="#notifications" aria-current="page" class="min-h-12 rounded-md bg-surface-container-high flex flex-col items-center justify-center gap-0.5 text-accent relative">
+        <div class="relative inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span id="nav-badge" class="ml-1 px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-body-sm leading-none tabular-nums">3</span>
+        </div>
+        <span class="font-label text-body-sm max-w-full truncate">Notifications</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.notif-card');
+      const navBadge = document.getElementById('nav-badge');
+      const unreadSummary = document.getElementById('unread-summary');
+
+      function updateUnreadCount() {
+        const unreadCount = document.querySelectorAll('.notif-card[data-unread="true"]').length;
+        if (navBadge) {
+          navBadge.textContent = unreadCount;
+          navBadge.hidden = unreadCount === 0;
+        }
+        if (unreadSummary) {
+          unreadSummary.textContent = unreadCount + ' unread';
+        }
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const filter = chip.getAttribute('data-filter');
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-selected', active ? 'true' : 'false');
+            c.className = active
+              ? 'filter-chip min-h-12 px-5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer transition-colors'
+              : 'filter-chip min-h-12 px-5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md cursor-pointer transition-colors';
+          });
+
+          cards.forEach((card) => {
+            if (filter === 'action') {
+              card.hidden = card.getAttribute('data-needs-action') !== 'true';
+            } else {
+              card.hidden = false;
+            }
+          });
+        });
+      });
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          if (card.getAttribute('data-unread') === 'true') {
+            card.setAttribute('data-unread', 'false');
+            const dot = card.querySelector('.unread-dot');
+            if (dot) dot.remove();
+            updateUnreadCount();
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

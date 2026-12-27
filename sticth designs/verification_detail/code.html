@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verification Detail — Kairos Client Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Top Client Header -->
+    <header class="sticky top-0 z-10 bg-surface border-b border-outline-variant px-gutter-lg py-3 flex items-center gap-3">
+      <a href="../verification-queue/VerificationQueue.html" aria-label="Back to verification queue" class="min-h-12 min-w-12 -ml-2 rounded-md flex items-center justify-center text-on-surface-variant hover:text-on-surface shrink-0">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <!-- Client Photo Placeholder -->
+      <div class="w-12 h-12 rounded-md bg-success-container border border-accent/40 flex items-center justify-center text-accent shrink-0" aria-hidden="true">
+        <span class="font-headline text-title-lg">TB</span>
+      </div>
+
+      <div class="min-w-0 flex-1">
+        <h1 class="font-headline text-title-lg text-on-surface leading-tight truncate" data-design-text-token="title-lg">
+          Thandiwe Banda
+        </h1>
+        <p class="font-body text-body-sm text-on-surface-variant truncate tabular-nums">
+          <span class="font-label text-on-surface">QU002</span> · REG-2027-000124
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg pt-4 pb-32 flex flex-col gap-4">
+
+      <!-- Card 1: Client Details (Read-Only Summary) -->
+      <section aria-label="Client details" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">1. Client details</h2>
+          <span class="px-2.5 py-0.5 rounded-md bg-surface-container-high text-on-surface-variant font-label text-body-sm whitespace-nowrap shrink-0">Read-only</span>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-x-3 gap-y-2.5 pt-2 border-t border-outline-variant">
+          <div>
+            <dt class="font-body text-body-sm text-on-surface-variant">Phone</dt>
+            <dd class="font-label text-body-md text-on-surface tabular-nums">0999 412 810</dd>
+          </div>
+          <div>
+            <dt class="font-body text-body-sm text-on-surface-variant">National ID</dt>
+            <dd class="font-label text-body-md text-on-surface tabular-nums">•••••8KP</dd>
+          </div>
+          <div>
+            <dt class="font-body text-body-sm text-on-surface-variant">Marital status</dt>
+            <dd class="font-label text-body-md text-on-surface">Married</dd>
+          </div>
+          <div>
+            <dt class="font-body text-body-sm text-on-surface-variant">Residential area</dt>
+            <dd class="font-label text-body-md text-on-surface">Ndirande</dd>
+          </div>
+          <div class="col-span-2">
+            <dt class="font-body text-body-sm text-on-surface-variant">Requested loan amount</dt>
+            <dd class="font-headline text-title-lg text-accent tabular-nums">MWK 150,000.00</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Card 2: Business Check -->
+      <section aria-label="Business check" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">2. Business check</h2>
+          <span id="businessStatusChip" class="px-2.5 py-1 rounded-md bg-info-container text-on-info-container font-label text-body-sm whitespace-nowrap shrink-0">
+            Pending
+          </span>
+        </div>
+
+        <!-- Map Pin Preview -->
+        <div class="rounded-md bg-surface-container-low border border-outline-variant overflow-hidden">
+          <div class="h-28 relative flex items-center justify-center bg-surface-container-low">
+            <!-- Subtle dark grid lines -->
+            <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, #2A342F 1px, transparent 1px), linear-gradient(to bottom, #2A342F 1px, transparent 1px); background-size: 24px 24px;"></div>
+            <div class="relative flex flex-col items-center gap-1">
+              <span class="material-symbols-outlined text-3xl text-accent" aria-hidden="true">location_on</span>
+              <span class="px-2 py-0.5 rounded bg-surface-container border border-outline-variant font-label text-body-sm text-on-surface tabular-nums">
+                Queens · Accuracy 12 m
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Written Directions -->
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-variant">Written directions</span>
+          <p class="font-body text-body-md text-on-surface bg-surface-container-low border border-outline-variant rounded-md p-3">
+            Second stall row behind the main tomato shade, green iron roof, next to Chipiku depot.
+          </p>
+        </div>
+
+        <!-- Business Photos -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface-variant">Business photos</span>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="h-20 rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center gap-1 text-on-surface-variant">
+              <span class="material-symbols-outlined text-xl text-accent" aria-hidden="true">storefront</span>
+              <span class="font-label text-body-sm">Front</span>
+            </div>
+            <div class="h-20 rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center gap-1 text-on-surface-variant">
+              <span class="material-symbols-outlined text-xl text-accent" aria-hidden="true">inventory_2</span>
+              <span class="font-label text-body-sm">Stock</span>
+            </div>
+            <div class="h-20 rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center gap-1 text-on-surface-variant">
+              <span class="material-symbols-outlined text-xl text-accent" aria-hidden="true">signpost</span>
+              <span class="font-label text-body-sm">Landmark</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verification Method -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface-variant">Verification method</span>
+          <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Verification method">
+            <button type="button" data-method="Site visit" aria-checked="true" role="radio" class="method-btn min-h-12 px-2 rounded-md bg-primary text-on-primary border border-primary font-label text-body-sm whitespace-nowrap transition-colors">
+              Site visit
+            </button>
+            <button type="button" data-method="Phone call" aria-checked="false" role="radio" class="method-btn min-h-12 px-2 rounded-md bg-surface-container-high text-on-surface border border-outline-variant font-label text-body-sm whitespace-nowrap transition-colors">
+              Phone call
+            </button>
+            <button type="button" data-method="Other" aria-checked="false" role="radio" class="method-btn min-h-12 px-2 rounded-md bg-surface-container-high text-on-surface border border-outline-variant font-label text-body-sm whitespace-nowrap transition-colors">
+              Other
+            </button>
+          </div>
+        </div>
+
+        <!-- Mark Verified / Failed Buttons -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="markVerifiedBtn" type="button" class="min-h-12 px-3 rounded-md bg-success-container border border-accent/50 text-on-success-container font-label text-label-md flex items-center justify-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">check_circle</span>
+            <span>Mark verified</span>
+          </button>
+          <button id="markFailedBtn" type="button" class="min-h-12 px-3 rounded-md bg-error-container border border-on-error-container/50 text-on-error-container font-label text-label-md flex items-center justify-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">cancel</span>
+            <span>Failed</span>
+          </button>
+        </div>
+
+        <!-- Notes Field -->
+        <div class="flex flex-col gap-1.5">
+          <label for="businessNotes" class="font-label text-label-md text-on-surface-variant">Notes</label>
+          <textarea id="businessNotes" rows="2" placeholder="Add verification notes..." class="w-full px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"></textarea>
+        </div>
+      </section>
+
+      <!-- Card 3: Collateral Check -->
+      <section aria-label="Collateral check" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">3. Collateral check</h2>
+
+        <!-- Collateral Item 1 -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-md p-3.5 flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-14 h-14 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-accent shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-2xl">kitchen</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-headline text-body-lg text-on-surface leading-tight">Fridge</h3>
+                <span class="px-2.5 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap shrink-0">
+                  Verified
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Hisense 190L fridge, silver</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                Owner: <span class="text-on-surface">Thandiwe Banda</span> · Est: <span class="text-on-surface tabular-nums">MWK 180,000.00</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="verifiedVal1" class="font-label text-label-md text-on-surface-variant">Verified value (MWK)</label>
+            <input id="verifiedVal1" type="text" inputmode="numeric" value="175,000.00" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container border border-outline text-on-surface font-body text-body-md tabular-nums focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+          </div>
+        </div>
+
+        <!-- Collateral Item 2 -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-md p-3.5 flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-14 h-14 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-accent shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-2xl">laptop_mac</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-headline text-body-lg text-on-surface leading-tight">Laptop</h3>
+                <span class="px-2.5 py-0.5 rounded-md bg-info-container text-on-info-container font-label text-body-sm whitespace-nowrap shrink-0">
+                  Pending
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5">HP EliteBook 840 G5, good condition</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                Owner: <span class="text-on-surface">Chisomo Banda</span> · Est: <span class="text-on-surface tabular-nums">MWK 120,000.00</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="verifiedVal2" class="font-label text-label-md text-on-surface-variant">Verified value (MWK)</label>
+            <input id="verifiedVal2" type="text" inputmode="numeric" value="120,000.00" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container border border-outline text-on-surface font-body text-body-md tabular-nums focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Sheet: Return for Correction -->
+      <section id="returnSheet" aria-label="Return for correction" class="bg-surface-container border border-on-warning-container/60 rounded-md p-4 flex flex-col gap-4">
+        <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto" aria-hidden="true"></div>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-lg text-on-warning-container" data-design-text-token="title-lg">Return for correction</h2>
+          <button id="closeReturnSheet" type="button" aria-label="Close return for correction sheet" class="min-w-12 min-h-12 -mr-2 rounded-md flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Required Reason Field -->
+        <div class="flex flex-col gap-1.5">
+          <label for="returnReason" class="font-label text-label-md text-on-surface">
+            Reason <span class="text-on-warning-container">*</span>
+          </label>
+          <textarea id="returnReason" rows="2" required placeholder="Explain what the Registration Officer needs to fix..." class="w-full px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"></textarea>
+        </div>
+
+        <!-- Checkboxes for Fields to Fix -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface">Fields to fix</span>
+          <label class="min-h-12 px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" checked class="w-5 h-5 rounded bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0">
+            <span class="font-body text-body-md text-on-surface">Business photos</span>
+          </label>
+          <label class="min-h-12 px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" class="w-5 h-5 rounded bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0">
+            <span class="font-body text-body-md text-on-surface">Business location / map pin</span>
+          </label>
+          <label class="min-h-12 px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" class="w-5 h-5 rounded bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0">
+            <span class="font-body text-body-md text-on-surface">Collateral photos or value</span>
+          </label>
+          <label class="min-h-12 px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" class="w-5 h-5 rounded bg-surface-container-low border-outline text-primary focus:ring-accent focus:ring-offset-0">
+            <span class="font-body text-body-md text-on-surface">Client details / National ID</span>
+          </label>
+        </div>
+
+        <button type="button" class="w-full min-h-12 px-4 py-3 rounded-md bg-warning-container border border-on-warning-container text-on-warning-container font-label text-label-lg transition-colors">
+          Send back for correction
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-lg py-3 flex items-center gap-2.5 z-20">
+      <button id="openReturnSheet" type="button" class="min-h-12 px-3.5 py-2.5 rounded-md border border-on-warning-container text-on-warning-container bg-transparent hover:bg-warning-container/20 font-label text-label-md whitespace-nowrap shrink-0 transition-colors">
+        Return for correction
+      </button>
+      <a href="../verification-queue/VerificationQueue.html" class="flex-1 min-h-12 px-3.5 py-2.5 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md flex items-center justify-center text-center leading-tight transition-colors">
+        Complete – recommend approval
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const methodBtns = document.querySelectorAll('.method-btn');
+      const statusChip = document.getElementById('businessStatusChip');
+      const markVerifiedBtn = document.getElementById('markVerifiedBtn');
+      const markFailedBtn = document.getElementById('markFailedBtn');
+      const returnSheet = document.getElementById('returnSheet');
+      const openReturnSheet = document.getElementById('openReturnSheet');
+      const closeReturnSheet = document.getElementById('closeReturnSheet');
+
+      methodBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          methodBtns.forEach((b) => {
+            const selected = b === btn;
+            b.setAttribute('aria-checked', String(selected));
+            b.classList.toggle('bg-primary', selected);
+            b.classList.toggle('text-on-primary', selected);
+            b.classList.toggle('border-primary', selected);
+            b.classList.toggle('bg-surface-container-high', !selected);
+            b.classList.toggle('text-on-surface', !selected);
+            b.classList.toggle('border-outline-variant', !selected);
+          });
+        });
+      });
+
+      markVerifiedBtn.addEventListener('click', () => {
+        statusChip.textContent = 'Verified';
+        statusChip.className = 'px-2.5 py-1 rounded-md bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap shrink-0';
+      });
+
+      markFailedBtn.addEventListener('click', () => {
+        statusChip.textContent = 'Failed';
+        statusChip.className = 'px-2.5 py-1 rounded-md bg-error-container text-on-error-container font-label text-body-sm whitespace-nowrap shrink-0';
+      });
+
+      openReturnSheet.addEventListener('click', () => {
+        returnSheet.classList.remove('hidden');
+        returnSheet.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      closeReturnSheet.addEventListener('click', () => {
+        returnSheet.classList.add('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

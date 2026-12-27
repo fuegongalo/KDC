@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrations — Kairos Client Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header: Title + Search + Filter Chips -->
+    <header class="sticky top-0 z-10 bg-surface border-b border-outline-variant">
+      <div class="px-gutter-lg pt-gutter-lg pb-3 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h1 class="font-headline text-headline-md text-on-surface leading-tight" data-design-text-token="headline-md">
+            Registrations
+          </h1>
+          <span id="resultsCount" class="font-label text-body-sm text-on-surface-variant tabular-nums">6 records</span>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative">
+          <span class="material-symbols-outlined text-xl text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="searchInput" type="search" placeholder="Search name, ID or reference" aria-label="Search name, ID or reference" class="w-full min-h-12 pl-11 pr-4 py-2.5 rounded-md bg-surface-container-low border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+        </div>
+      </div>
+
+      <!-- Horizontal Filter Chips -->
+      <div id="filterChips" role="tablist" aria-label="Filter by registration status" class="px-gutter-lg pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" role="tab" aria-selected="true" data-status="All" class="filter-chip min-h-12 px-4 rounded-md bg-primary text-on-primary border border-primary font-label text-label-md whitespace-nowrap shrink-0 transition-colors">
+          All
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-status="Draft" class="filter-chip min-h-12 px-4 rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-outline font-label text-label-md whitespace-nowrap shrink-0 transition-colors">
+          Draft
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-status="Submitted" class="filter-chip min-h-12 px-4 rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-outline font-label text-label-md whitespace-nowrap shrink-0 transition-colors">
+          Submitted
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-status="In verification" class="filter-chip min-h-12 px-4 rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-outline font-label text-label-md whitespace-nowrap shrink-0 transition-colors">
+          In verification
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-status="Returned" class="filter-chip min-h-12 px-4 rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-outline font-label text-label-md whitespace-nowrap shrink-0 transition-colors">
+          Returned
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-status="Approved" class="filter-chip min-h-12 px-4 rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-outline font-label text-label-md whitespace-nowrap shrink-0 transition-colors">
+          Approved
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-status="Rejected" class="filter-chip min-h-12 px-4 rounded-md bg-surface-container-high text-on-surface border border-outline-variant hover:border-outline font-label text-label-md whitespace-nowrap shrink-0 transition-colors">
+          Rejected
+        </button>
+      </div>
+    </header>
+
+    <!-- Main List -->
+    <main class="flex-1 px-gutter-lg pt-4 pb-36 flex flex-col gap-3">
+      <div id="registrationsList" class="flex flex-col gap-3">
+
+        <!-- Card 1: Returned -->
+        <a href="../registration-review/RegistrationReview.html" data-status="Returned" data-search="chisomo mwale reg-2027-000123 qu002" class="reg-card bg-surface-container border border-outline-variant hover:border-outline rounded-md p-4 flex flex-col gap-2.5 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-lg text-on-surface leading-tight truncate">Chisomo Mwale</h2>
+              <p class="font-label text-body-sm text-on-surface-variant tabular-nums mt-0.5">REG-2027-000123</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm whitespace-nowrap shrink-0">
+              Returned
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant text-body-sm text-on-surface-variant">
+            <span class="font-label text-on-surface tabular-nums">Group QU002</span>
+            <span class="tabular-nums">22 Dec 2026</span>
+          </div>
+        </a>
+
+        <!-- Card 2: In verification -->
+        <a href="../registration-review/RegistrationReview.html" data-status="In verification" data-search="thandiwe banda reg-2027-000124 qu002" class="reg-card bg-surface-container border border-outline-variant hover:border-outline rounded-md p-4 flex flex-col gap-2.5 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-lg text-on-surface leading-tight truncate">Thandiwe Banda</h2>
+              <p class="font-label text-body-sm text-on-surface-variant tabular-nums mt-0.5">REG-2027-000124</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-info-container text-on-info-container font-label text-body-sm whitespace-nowrap shrink-0">
+              In verification
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant text-body-sm text-on-surface-variant">
+            <span class="font-label text-on-surface tabular-nums">Group QU002</span>
+            <span class="tabular-nums">22 Dec 2026</span>
+          </div>
+        </a>
+
+        <!-- Card 3: Draft -->
+        <a href="../registration-step-2/RegistrationStep2.html" data-status="Draft" data-search="tadala kamanga reg-2027-000125 qu001" class="reg-card bg-surface-container border border-outline-variant hover:border-outline rounded-md p-4 flex flex-col gap-2.5 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-lg text-on-surface leading-tight truncate">Tadala Kamanga</h2>
+              <p class="font-label text-body-sm text-on-surface-variant tabular-nums mt-0.5">REG-2027-000125</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface-variant font-label text-body-sm whitespace-nowrap shrink-0">
+              Draft
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant text-body-sm text-on-surface-variant">
+            <span class="font-label text-on-surface tabular-nums">Group QU001</span>
+            <span class="tabular-nums">22 Dec 2026</span>
+          </div>
+        </a>
+
+        <!-- Card 4: Submitted -->
+        <a href="../registration-review/RegistrationReview.html" data-status="Submitted" data-search="dalitso chirwa reg-2027-000122 qu002" class="reg-card bg-surface-container border border-outline-variant hover:border-outline rounded-md p-4 flex flex-col gap-2.5 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-lg text-on-surface leading-tight truncate">Dalitso Chirwa</h2>
+              <p class="font-label text-body-sm text-on-surface-variant tabular-nums mt-0.5">REG-2027-000122</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-arrears-container text-on-arrears-container font-label text-body-sm whitespace-nowrap shrink-0">
+              Submitted
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant text-body-sm text-on-surface-variant">
+            <span class="font-label text-on-surface tabular-nums">Group QU002</span>
+            <span class="tabular-nums">21 Dec 2026</span>
+          </div>
+        </a>
+
+        <!-- Card 5: Approved -->
+        <a href="../client-profile/ClientProfile.html" data-status="Approved" data-search="kondwani phiri reg-2027-000121 cl-000123 qu004" class="reg-card bg-surface-container border border-outline-variant hover:border-outline rounded-md p-4 flex flex-col gap-2.5 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-lg text-on-surface leading-tight truncate">Kondwani Phiri</h2>
+              <p class="font-label text-body-sm text-on-surface-variant tabular-nums mt-0.5">REG-2027-000121</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-success-container text-on-success-container font-label text-body-sm whitespace-nowrap shrink-0">
+              Approved
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant text-body-sm text-on-surface-variant">
+            <span class="font-label text-on-surface tabular-nums">Group QU004</span>
+            <span class="tabular-nums">21 Dec 2026</span>
+          </div>
+        </a>
+
+        <!-- Card 6: Rejected -->
+        <a href="../registration-review/RegistrationReview.html" data-status="Rejected" data-search="zione nkhoma reg-2027-000118 qu003" class="reg-card bg-surface-container border border-outline-variant hover:border-outline rounded-md p-4 flex flex-col gap-2.5 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="font-headline text-title-lg text-on-surface leading-tight truncate">Zione Nkhoma</h2>
+              <p class="font-label text-body-sm text-on-surface-variant tabular-nums mt-0.5">REG-2027-000118</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-error-container text-on-error-container font-label text-body-sm whitespace-nowrap shrink-0">
+              Rejected
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant text-body-sm text-on-surface-variant">
+            <span class="font-label text-on-surface tabular-nums">Group QU003</span>
+            <span class="tabular-nums">20 Dec 2026</span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden bg-surface-container border border-outline-variant rounded-md p-6 text-center flex-col items-center gap-2">
+        <span class="material-symbols-outlined text-3xl text-on-surface-variant" aria-hidden="true">search_off</span>
+        <p class="font-headline text-title-lg text-on-surface">No matching registrations</p>
+        <p class="font-body text-body-sm text-on-surface-variant">Try another name, reference, or status filter.</p>
+      </div>
+    </main>
+
+    <!-- Floating Action Button: New -->
+    <div class="fixed bottom-20 left-0 right-0 max-w-md mx-auto pointer-events-none px-gutter-lg flex justify-end z-20">
+      <a href="../registration-step-1/RegistrationStep1.html" class="pointer-events-auto min-h-12 px-5 py-3 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg shadow-lg flex items-center gap-2 transition-colors">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">add</span>
+        <span>New</span>
+      </a>
+    </div>
+
+    <!-- Bottom Navigation: Home, Registrations, Profile -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant grid grid-cols-3 z-20">
+      <a href="../registration-home/RegistrationHome.html" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface font-label text-body-sm">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">home</span>
+        <span>Home</span>
+      </a>
+      <a href="RegistrationList.html" aria-current="page" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-accent font-label text-body-sm">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">assignment</span>
+        <span>Registrations</span>
+      </a>
+      <a href="../client-profile/ClientProfile.html" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface font-label text-body-sm">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">person</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('searchInput');
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.reg-card');
+      const emptyState = document.getElementById('emptyState');
+      const resultsCount = document.getElementById('resultsCount');
+
+      let activeStatus = 'All';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cardStatus = card.getAttribute('data-status');
+          const searchText = card.getAttribute('data-search') || '';
+          const matchesStatus = activeStatus === 'All' || cardStatus === activeStatus;
+          const matchesQuery = !query || searchText.includes(query);
+
+          if (matchesStatus && matchesQuery) {
+            card.classList.remove('hidden');
+            visibleCount += 1;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        resultsCount.textContent = visibleCount === 1 ? '1 record' : visibleCount + ' records';
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeStatus = chip.getAttribute('data-status');
+          chips.forEach((c) => {
+            const isSelected = c === chip;
+            c.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              c.classList.remove('bg-surface-container-high', 'text-on-surface', 'border-outline-variant');
+              c.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+            } else {
+              c.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+              c.classList.add('bg-surface-container-high', 'text-on-surface', 'border-outline-variant');
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Management Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md px-2 pt-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Management navigation" class="flex flex-col gap-1">
+          <a href="../management-dashboard/ManagementDashboard.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="#performance" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md bg-primary text-on-primary transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Performance</span>
+          </a>
+          <a href="#daily-closing" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Daily closing</span>
+          </a>
+          <a href="#commissions" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">percent</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Commissions</span>
+          </a>
+          <a href="#arrears" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">schedule</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Arrears</span>
+          </a>
+          <a href="#differences" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">balance</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Differences</span>
+          </a>
+          <a href="#approvals" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">approval</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Approvals</span>
+          </a>
+          <a href="#transactions" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">payments</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Transactions</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Management Footer -->
+      <div class="border-t border-outline-variant pt-4 flex items-center gap-3 px-2">
+        <div class="w-9 h-9 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-accent font-label text-label-md shrink-0">
+          CB
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-md text-on-surface-container truncate">Chisomo Banda</span>
+          <span class="font-body text-body-sm text-on-surface-variant truncate">Management Area</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 flex flex-col gap-5">
+
+      <!-- Top Header & Filters -->
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Performance</h1>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Date Range -->
+          <div class="flex items-center gap-2 bg-surface-container-low border border-outline focus-within:outline focus-within:outline-2 focus-within:outline-accent rounded-md px-3 py-2">
+            <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">date_range</span>
+            <label for="date-range" class="sr-only">Date range</label>
+            <select id="date-range" class="bg-surface-container-low border-0 p-0 pr-6 text-on-surface font-label text-label-md focus:ring-0 cursor-pointer">
+              <option value="7d" selected>15 Dec – 21 Dec 2026</option>
+              <option value="14d">8 Dec – 21 Dec 2026</option>
+              <option value="30d">Last 30 days</option>
+            </select>
+          </div>
+
+          <!-- Market Filter -->
+          <div class="flex items-center gap-2 bg-surface-container-low border border-outline focus-within:outline focus-within:outline-2 focus-within:outline-accent rounded-md px-3 py-2">
+            <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">storefront</span>
+            <label for="market-filter" class="sr-only">Market</label>
+            <select id="market-filter" class="bg-surface-container-low border-0 p-0 pr-6 text-on-surface font-label text-label-md focus:ring-0 cursor-pointer">
+              <option value="all" selected>All markets</option>
+              <option value="Limbe Market">Limbe Market</option>
+              <option value="Blantyre Central">Blantyre Central</option>
+              <option value="Zingwangwa">Zingwangwa</option>
+              <option value="Ndirande">Ndirande</option>
+            </select>
+          </div>
+
+          <!-- Collector Filter -->
+          <div class="flex items-center gap-2 bg-surface-container-low border border-outline focus-within:outline focus-within:outline-2 focus-within:outline-accent rounded-md px-3 py-2">
+            <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">person</span>
+            <label for="collector-filter" class="sr-only">Collector</label>
+            <select id="collector-filter" class="bg-surface-container-low border-0 p-0 pr-6 text-on-surface font-label text-label-md focus:ring-0 cursor-pointer">
+              <option value="all" selected>All collectors</option>
+              <option value="Grace Mwale">Grace Mwale</option>
+              <option value="Kondwani Banda">Kondwani Banda</option>
+              <option value="Yamikani Phiri">Yamikani Phiri</option>
+              <option value="Tadala Kachale">Tadala Kachale</option>
+              <option value="Pemphero Nyirenda">Pemphero Nyirenda</option>
+            </select>
+          </div>
+
+          <!-- Export Button -->
+          <button type="button" class="px-4 py-2 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md inline-flex items-center gap-2 cursor-pointer transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+            <span>Export</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Top 3 Summary Cards -->
+      <section aria-label="Performance summary" class="grid grid-cols-3 gap-4">
+        <article class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-on-surface-variant">Collection rate</span>
+          <div class="flex items-center gap-2.5">
+            <span class="font-headline text-headline-lg text-accent tabular-nums">78%</span>
+            <span class="px-2 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm tabular-nums">+4% vs last week</span>
+          </div>
+        </article>
+
+        <article class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-on-surface-variant">Average clients per collector</span>
+          <div class="flex items-center gap-2.5">
+            <span class="font-headline text-headline-lg text-on-surface-container tabular-nums">34</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Across 5 active collectors</span>
+          </div>
+        </article>
+
+        <article class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+          <span class="font-body text-body-sm text-on-surface-variant">Transactions per day</span>
+          <div class="flex items-center gap-2.5">
+            <span class="font-headline text-headline-lg text-on-surface-container tabular-nums">86</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Daily average this week</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Charts Row -->
+      <section aria-label="Performance charts" class="grid grid-cols-12 gap-4">
+
+        <!-- Line Chart: Collection over time -->
+        <article class="col-span-6 bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Collection over time</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Daily confirmed collections (MWK)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-surface-container-high font-label text-body-sm text-on-surface-container-high tabular-nums">Peak: MWK 845k</span>
+          </div>
+
+          <div class="w-full pt-1">
+            <svg viewBox="0 0 460 170" class="w-full h-44 overflow-visible" role="img" aria-label="Line chart of collection over time from Mon 15 Dec to Mon 21 Dec">
+              <defs>
+                <linearGradient id="perfArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1F6B4F" stop-opacity="0.45"></stop>
+                  <stop offset="100%" stop-color="#1F6B4F" stop-opacity="0.02"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Horizontal Grid Lines -->
+              <line x1="42" y1="18" x2="446" y2="18" stroke="#2A342F" stroke-width="1"></line>
+              <line x1="42" y1="54" x2="446" y2="54" stroke="#2A342F" stroke-width="1"></line>
+              <line x1="42" y1="90" x2="446" y2="90" stroke="#2A342F" stroke-width="1"></line>
+              <line x1="42" y1="126" x2="446" y2="126" stroke="#2A342F" stroke-width="1"></line>
+
+              <!-- Y-Axis Labels -->
+              <text x="34" y="22" text-anchor="end" fill="#9DABA4" font-size="10" font-family="Inter, sans-serif">900k</text>
+              <text x="34" y="58" text-anchor="end" fill="#9DABA4" font-size="10" font-family="Inter, sans-serif">700k</text>
+              <text x="34" y="94" text-anchor="end" fill="#9DABA4" font-size="10" font-family="Inter, sans-serif">500k</text>
+              <text x="34" y="130" text-anchor="end" fill="#9DABA4" font-size="10" font-family="Inter, sans-serif">300k</text>
+
+              <!-- Area & Line -->
+              <polygon points="54,76 118,62 182,82 246,44 310,30 374,56 438,46 438,126 54,126" fill="url(#perfArea)"></polygon>
+              <polyline points="54,76 118,62 182,82 246,44 310,30 374,56 438,46" fill="none" stroke="#5CC49A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+              <!-- Data Points -->
+              <circle cx="54" cy="76" r="4" fill="#5CC49A" stroke="#0F1412" stroke-width="1.5"></circle>
+              <circle cx="118" cy="62" r="4" fill="#5CC49A" stroke="#0F1412" stroke-width="1.5"></circle>
+              <circle cx="182" cy="82" r="4" fill="#5CC49A" stroke="#0F1412" stroke-width="1.5"></circle>
+              <circle cx="246" cy="44" r="4" fill="#5CC49A" stroke="#0F1412" stroke-width="1.5"></circle>
+              <circle cx="310" cy="30" r="4" fill="#5CC49A" stroke="#0F1412" stroke-width="1.5"></circle>
+              <circle cx="374" cy="56" r="4" fill="#5CC49A" stroke="#0F1412" stroke-width="1.5"></circle>
+              <circle cx="438" cy="46" r="4" fill="#5CC49A" stroke="#0F1412" stroke-width="1.5"></circle>
+
+              <!-- X-Axis Labels -->
+              <text x="54" y="148" text-anchor="middle" fill="#9DABA4" font-size="10" font-family="Inter, sans-serif">Mon 15</text>
+              <text x="118" y="148" text-anchor="middle" fill="#9DABA4" font-size="10" font-family="Inter, sans-serif">Tue 16</text>
+              <text x="182" y="148" text-anchor="middle" fill="#9DABA4" font-size="10" font-family="Inter, sans-serif">Wed 17</text>
+              <text x="246" y="148" text-anchor="middle" fill="#9DABA4" font-size="10" font-family="Inter, sans-serif">Thu 18</text>
+              <text x="310" y="148" text-anchor="middle" fill="#9DABA4" font-size="10" font-family="Inter, sans-serif">Fri 19</text>
+              <text x="374" y="148" text-anchor="middle" fill="#9DABA4" font-size="10" font-family="Inter, sans-serif">Sat 20</text>
+              <text x="438" y="148" text-anchor="middle" fill="#ECF1EE" font-size="10" font-weight="600" font-family="Inter, sans-serif">Mon 21</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Bar Chart: Collection by collector -->
+        <article class="col-span-6 bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Collection by collector</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Total recorded for selected period</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-surface-container-high font-label text-body-sm text-on-surface-container-high tabular-nums">5 collectors</span>
+          </div>
+
+          <div class="flex flex-col gap-3 pt-1">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface-container">Grace Mwale</span>
+                <span class="font-label text-accent tabular-nums">MWK 1,420,000</span>
+              </div>
+              <div class="w-full h-2.5 rounded-md bg-surface-container-low border border-outline-variant overflow-hidden">
+                <div class="h-full rounded-md bg-primary" style="width: 90%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface-container">Kondwani Banda</span>
+                <span class="font-label text-accent tabular-nums">MWK 1,185,000</span>
+              </div>
+              <div class="w-full h-2.5 rounded-md bg-surface-container-low border border-outline-variant overflow-hidden">
+                <div class="h-full rounded-md bg-primary" style="width: 75%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface-container">Yamikani Phiri</span>
+                <span class="font-label text-accent tabular-nums">MWK 960,000</span>
+              </div>
+              <div class="w-full h-2.5 rounded-md bg-surface-container-low border border-outline-variant overflow-hidden">
+                <div class="h-full rounded-md bg-primary" style="width: 61%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface-container">Tadala Kachale</span>
+                <span class="font-label text-accent tabular-nums">MWK 780,000</span>
+              </div>
+              <div class="w-full h-2.5 rounded-md bg-surface-container-low border border-outline-variant overflow-hidden">
+                <div class="h-full rounded-md bg-primary" style="width: 49%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface-container">Pemphero Nyirenda</span>
+                <span class="font-label text-accent tabular-nums">MWK 510,000</span>
+              </div>
+              <div class="w-full h-2.5 rounded-md bg-surface-container-low border border-outline-variant overflow-hidden">
+                <div class="h-full rounded-md bg-primary" style="width: 32%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Collector Performance Table -->
+      <section aria-label="Collector performance table" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-4 py-3 font-label text-body-sm text-on-surface-variant">Collector</th>
+                <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant text-right">Clients assigned</th>
+                <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant text-right">Paid</th>
+                <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant text-right">Unpaid</th>
+                <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant text-right">Collection rate</th>
+                <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant text-right">Total recorded</th>
+                <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant text-right">Arrears collected</th>
+                <th scope="col" class="px-3 py-3 font-label text-body-sm text-on-surface-variant text-right">Corrections</th>
+                <th scope="col" class="px-4 py-3 font-label text-body-sm text-on-surface-variant text-right">Open differences</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container-high/40 transition-colors">
+                <td class="px-4 py-3">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-on-surface-container">Grace Mwale</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Limbe Market</span>
+                  </div>
+                </td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-container text-right tabular-nums">42</td>
+                <td class="px-3 py-3 font-body text-body-md text-accent text-right tabular-nums">36</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-variant text-right tabular-nums">6</td>
+                <td class="px-3 py-3 text-right">
+                  <span class="px-2.5 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm tabular-nums">86%</span>
+                </td>
+                <td class="px-3 py-3 font-label text-label-md text-on-surface-container text-right tabular-nums">MWK 1,420,000</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-arrears-container text-right tabular-nums">MWK 145,000</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-container text-right tabular-nums">1</td>
+                <td class="px-4 py-3 text-right">
+                  <span class="px-2.5 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm tabular-nums">MWK 0</span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-high/40 transition-colors">
+                <td class="px-4 py-3">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-on-surface-container">Kondwani Banda</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Blantyre Central</span>
+                  </div>
+                </td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-container text-right tabular-nums">38</td>
+                <td class="px-3 py-3 font-body text-body-md text-accent text-right tabular-nums">31</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-variant text-right tabular-nums">7</td>
+                <td class="px-3 py-3 text-right">
+                  <span class="px-2.5 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm tabular-nums">82%</span>
+                </td>
+                <td class="px-3 py-3 font-label text-label-md text-on-surface-container text-right tabular-nums">MWK 1,185,000</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-arrears-container text-right tabular-nums">MWK 92,000</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-container text-right tabular-nums">2</td>
+                <td class="px-4 py-3 text-right">
+                  <span class="px-2.5 py-0.5 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm tabular-nums">MWK 5,000</span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-high/40 transition-colors">
+                <td class="px-4 py-3">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-on-surface-container">Yamikani Phiri</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Zingwangwa</span>
+                  </div>
+                </td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-container text-right tabular-nums">34</td>
+                <td class="px-3 py-3 font-body text-body-md text-accent text-right tabular-nums">26</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-variant text-right tabular-nums">8</td>
+                <td class="px-3 py-3 text-right">
+                  <span class="px-2.5 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm tabular-nums">76%</span>
+                </td>
+                <td class="px-3 py-3 font-label text-label-md text-on-surface-container text-right tabular-nums">MWK 960,000</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-arrears-container text-right tabular-nums">MWK 68,000</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-container text-right tabular-nums">0</td>
+                <td class="px-4 py-3 text-right">
+                  <span class="px-2.5 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm tabular-nums">MWK 0</span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-high/40 transition-colors">
+                <td class="px-4 py-3">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-on-surface-container">Tadala Kachale</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Ndirande</span>
+                  </div>
+                </td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-container text-right tabular-nums">30</td>
+                <td class="px-3 py-3 font-body text-body-md text-accent text-right tabular-nums">22</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-variant text-right tabular-nums">8</td>
+                <td class="px-3 py-3 text-right">
+                  <span class="px-2.5 py-0.5 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm tabular-nums">73%</span>
+                </td>
+                <td class="px-3 py-3 font-label text-label-md text-on-surface-container text-right tabular-nums">MWK 780,000</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-arrears-container text-right tabular-nums">MWK 54,000</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-container text-right tabular-nums">1</td>
+                <td class="px-4 py-3 text-right">
+                  <span class="px-2.5 py-0.5 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm tabular-nums">MWK 2,500</span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-high/40 transition-colors">
+                <td class="px-4 py-3">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-on-surface-container">Pemphero Nyirenda</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Limbe Market</span>
+                  </div>
+                </td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-container text-right tabular-nums">26</td>
+                <td class="px-3 py-3 font-body text-body-md text-accent text-right tabular-nums">18</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-variant text-right tabular-nums">8</td>
+                <td class="px-3 py-3 text-right">
+                  <span class="px-2.5 py-0.5 rounded-md bg-warning-container text-on-warning-container font-label text-body-sm tabular-nums">69%</span>
+                </td>
+                <td class="px-3 py-3 font-label text-label-md text-on-surface-container text-right tabular-nums">MWK 510,000</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-arrears-container text-right tabular-nums">MWK 32,000</td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-container text-right tabular-nums">0</td>
+                <td class="px-4 py-3 text-right">
+                  <span class="px-2.5 py-0.5 rounded-md bg-success-container text-on-success-container font-label text-body-sm tabular-nums">MWK 0</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

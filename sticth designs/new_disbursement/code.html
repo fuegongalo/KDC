@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New disbursement — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="px-gutter-lg pt-gutter-lg pb-gutter-md flex items-center gap-2.5 border-b border-outline-variant bg-surface sticky top-0 z-10">
+      <a href="../my-collection-list/MyCollectionList.html" aria-label="Back to collection list" class="min-w-12 min-h-12 inline-flex items-center justify-center rounded-md bg-surface-container border border-outline-variant text-accent hover:border-outline shrink-0">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-title-lg text-on-surface truncate" data-design-text-token="title-lg">New disbursement</h1>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-28 flex flex-col gap-4">
+
+      <!-- Market & Group Selectors -->
+      <section aria-label="Market and group" class="bg-surface-container border border-outline-variant rounded-md p-4 grid grid-cols-2 gap-3">
+        <div class="flex flex-col gap-1.5">
+          <label for="market-select" class="font-label text-label-md text-on-surface-container">Market</label>
+          <select id="market-select" class="w-full min-h-12 px-3 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md cursor-pointer">
+            <option value="Queens" selected>Queens</option>
+            <option value="Limbe">Limbe</option>
+            <option value="Zingwangwa">Zingwangwa</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="group-select" class="font-label text-label-md text-on-surface-container">Group</label>
+          <select id="group-select" class="w-full min-h-12 px-3 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-md tabular-nums cursor-pointer">
+            <option value="QU002" selected>QU002</option>
+            <option value="QU001">QU001</option>
+            <option value="QU003">QU003</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Searchable Client List -->
+      <section aria-label="Select client" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <span class="font-label text-label-md text-on-surface-container">Select client</span>
+
+        <!-- Search Box -->
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-xl text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="client-search" type="search" placeholder="Search client name or ID..." class="w-full min-h-12 pl-10 pr-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline text-on-surface placeholder-on-surface-variant font-body text-body-md focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+        </div>
+
+        <!-- Client Rows -->
+        <div id="client-list" class="flex flex-col gap-2" role="radiogroup" aria-label="Clients">
+          <!-- Eligible Row 1 (Selected) -->
+          <button type="button" data-name="Thandiwe Phiri" data-id="CL-000123" class="eligible-client min-h-14 px-3.5 py-2.5 rounded-md bg-success-container/50 border border-accent flex items-center justify-between gap-3 text-left cursor-pointer transition-colors" aria-checked="true" role="radio">
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-md text-on-surface font-medium truncate">Thandiwe Phiri</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">CL-000123</span>
+            </div>
+            <span class="material-symbols-outlined text-xl text-accent shrink-0" aria-hidden="true">check_circle</span>
+          </button>
+
+          <!-- Eligible Row 2 -->
+          <button type="button" data-name="Mercy Banda" data-id="CL-000148" class="eligible-client min-h-14 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center justify-between gap-3 text-left cursor-pointer transition-colors" aria-checked="false" role="radio">
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-md text-on-surface font-medium truncate">Mercy Banda</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">CL-000148</span>
+            </div>
+            <span class="material-symbols-outlined text-xl text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <!-- Disabled Row 1: Has arrears -->
+          <button type="button" disabled aria-disabled="true" data-name="Chisomo Mwale" data-id="CL-000094" class="client-row min-h-14 px-3.5 py-2.5 rounded-md bg-surface-container-high/50 border border-outline-variant/60 flex items-center justify-between gap-3 text-left opacity-60 cursor-not-allowed">
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-md text-on-surface-variant font-medium truncate">Chisomo Mwale</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Has arrears</span>
+            </div>
+            <span class="material-symbols-outlined text-lg text-on-surface-variant shrink-0" aria-hidden="true">block</span>
+          </button>
+
+          <!-- Disabled Row 2: Open loan -->
+          <button type="button" disabled aria-disabled="true" data-name="Gift Kamanga" data-id="CL-000112" class="client-row min-h-14 px-3.5 py-2.5 rounded-md bg-surface-container-high/50 border border-outline-variant/60 flex items-center justify-between gap-3 text-left opacity-60 cursor-not-allowed">
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-md text-on-surface-variant font-medium truncate">Gift Kamanga</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Open loan</span>
+            </div>
+            <span class="material-symbols-outlined text-lg text-on-surface-variant shrink-0" aria-hidden="true">block</span>
+          </button>
+
+          <!-- Disabled Row 3: Loan not matured -->
+          <button type="button" disabled aria-disabled="true" data-name="Lonjezo Chirwa" data-id="CL-000131" class="client-row min-h-14 px-3.5 py-2.5 rounded-md bg-surface-container-high/50 border border-outline-variant/60 flex items-center justify-between gap-3 text-left opacity-60 cursor-not-allowed">
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-md text-on-surface-variant font-medium truncate">Lonjezo Chirwa</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Loan not matured</span>
+            </div>
+            <span class="material-symbols-outlined text-lg text-on-surface-variant shrink-0" aria-hidden="true">block</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Loan Fields (after selecting a client) -->
+      <section aria-label="Disbursement details" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+          <span class="font-body text-body-sm text-on-surface-variant">Selected client</span>
+          <span id="selected-client-label" class="font-label text-label-md text-accent truncate">Thandiwe Phiri (CL-000123)</span>
+        </div>
+
+        <!-- Principal (MWK, numbers only) -->
+        <div class="flex flex-col gap-1.5">
+          <label for="principal-input" class="font-label text-label-md text-on-surface-container">Principal (MWK)</label>
+          <input id="principal-input" type="number" inputmode="numeric" min="0" step="1000" value="80000" placeholder="0" class="w-full min-h-12 px-3.5 py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline placeholder-on-surface-variant focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent font-body text-body-lg tabular-nums">
+          <span class="font-body text-body-sm text-on-surface-variant">Numbers only</span>
+        </div>
+
+        <!-- Loan period (6, 7 or 8 weeks) -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface-container">Loan period</span>
+          <div class="grid grid-cols-3 gap-2" role="group" aria-label="Loan period in weeks">
+            <button type="button" data-weeks="6" aria-pressed="true" class="period-btn min-h-12 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer transition-colors">6 weeks</button>
+            <button type="button" data-weeks="7" aria-pressed="false" class="period-btn min-h-12 px-3 py-2.5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md cursor-pointer transition-colors">7 weeks</button>
+            <button type="button" data-weeks="8" aria-pressed="false" class="period-btn min-h-12 px-3 py-2.5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md cursor-pointer transition-colors">8 weeks</button>
+          </div>
+        </div>
+
+        <!-- System Dates (read-only) -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="disbursement-date" class="font-label text-label-md text-on-surface-variant">Disbursement date</label>
+            <input id="disbursement-date" type="text" readonly value="22-Dec-2026" class="w-full min-h-12 px-3 py-2.5 rounded-md bg-surface-container-low/60 text-on-surface-variant border border-outline-variant font-body text-body-md tabular-nums cursor-default focus-visible:ring-2 focus-visible:ring-accent">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="first-collection-date" class="font-label text-label-md text-on-surface-variant">First collection date</label>
+            <input id="first-collection-date" type="text" readonly value="29-Dec-2026" class="w-full min-h-12 px-3 py-2.5 rounded-md bg-surface-container-low/60 text-on-surface-variant border border-outline-variant font-body text-body-md tabular-nums cursor-default focus-visible:ring-2 focus-visible:ring-accent">
+          </div>
+        </div>
+
+        <!-- Fixed Interest -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <span class="font-body text-body-sm text-on-surface-variant">Interest rate</span>
+          <span class="px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-body-sm tabular-nums">25% (Fixed)</span>
+        </div>
+      </section>
+
+      <!-- Calculation Card -->
+      <section aria-label="Loan calculation" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-3 text-body-md">
+          <span class="text-on-surface-variant">Interest</span>
+          <span id="calc-interest" class="text-on-surface font-medium tabular-nums">MWK 20,000.00</span>
+        </div>
+        <div class="flex items-center justify-between gap-3 text-body-md">
+          <span class="text-on-surface-variant">Total</span>
+          <span id="calc-total" class="text-on-surface font-medium tabular-nums">MWK 100,000.00</span>
+        </div>
+        <div class="pt-2.5 border-t border-outline-variant flex items-center justify-between gap-3">
+          <span class="font-label text-label-md text-on-surface-container">Weekly instalment</span>
+          <span id="calc-weekly" class="font-headline text-title-lg text-accent tabular-nums">MWK 16,666.67</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-lg py-3 z-20">
+      <button type="button" class="w-full min-h-12 px-4 py-3 rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg flex items-center justify-center cursor-pointer transition-colors">
+        <span>Save disbursement</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('client-search');
+      const allRows = document.querySelectorAll('#client-list > button');
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        allRows.forEach((row) => {
+          const name = (row.dataset.name || '').toLowerCase();
+          const id = (row.dataset.id || '').toLowerCase();
+          row.hidden = q && !name.includes(q) && !id.includes(q);
+        });
+      });
+
+      const eligibleClients = document.querySelectorAll('.eligible-client');
+      const selectedLabel = document.getElementById('selected-client-label');
+      eligibleClients.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          eligibleClients.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-checked', String(active));
+            const icon = b.querySelector('.material-symbols-outlined');
+            if (active) {
+              b.className = 'eligible-client min-h-14 px-3.5 py-2.5 rounded-md bg-success-container/50 border border-accent flex items-center justify-between gap-3 text-left cursor-pointer transition-colors';
+              icon.textContent = 'check_circle';
+              icon.className = 'material-symbols-outlined text-xl text-accent shrink-0';
+            } else {
+              b.className = 'eligible-client min-h-14 px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant hover:border-outline flex items-center justify-between gap-3 text-left cursor-pointer transition-colors';
+              icon.textContent = 'radio_button_unchecked';
+              icon.className = 'material-symbols-outlined text-xl text-outline shrink-0';
+            }
+          });
+          selectedLabel.textContent = `${btn.dataset.name} (${btn.dataset.id})`;
+        });
+      });
+
+      const principalInput = document.getElementById('principal-input');
+      const periodBtns = document.querySelectorAll('.period-btn');
+      const calcInterest = document.getElementById('calc-interest');
+      const calcTotal = document.getElementById('calc-total');
+      const calcWeekly = document.getElementById('calc-weekly');
+      let weeks = 6;
+
+      function formatMwk(num) {
+        return 'MWK ' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function recalc() {
+        const principal = Math.max(0, Number(principalInput.value) || 0);
+        const interest = principal * 0.25;
+        const total = principal + interest;
+        const weekly = total / weeks;
+        calcInterest.textContent = formatMwk(interest);
+        calcTotal.textContent = formatMwk(total);
+        calcWeekly.textContent = formatMwk(weekly);
+      }
+
+      principalInput.addEventListener('input', recalc);
+      periodBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          weeks = Number(btn.dataset.weeks);
+          periodBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'period-btn min-h-12 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer transition-colors'
+              : 'period-btn min-h-12 px-3 py-2.5 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant hover:border-outline font-label text-label-md cursor-pointer transition-colors';
+          });
+          recalc();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

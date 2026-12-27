@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review registration — Kairos Digital Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-gutter-lg pt-gutter-lg pb-gutter-md flex items-center gap-2.5 border-b border-outline-variant bg-surface sticky top-0 z-10">
+      <a href="../registration-step-5/RegistrationStep5.html" aria-label="Back to Step 5" class="min-w-12 min-h-12 inline-flex items-center justify-center rounded-md bg-surface-container border border-outline-variant text-accent hover:border-outline shrink-0">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col min-w-0">
+        <h1 class="font-headline text-title-lg text-on-surface leading-snug" data-design-text-token="title-lg">Review registration</h1>
+        <span id="draft-status" class="font-body text-body-sm text-accent inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">cloud_done</span>
+          <span>Draft saved</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-28 flex flex-col gap-4">
+
+      <!-- Red Alert Box: 2 required items missing -->
+      <section role="alert" aria-label="Missing required items" class="rounded-md bg-error-container border border-on-error-container/40 p-4 flex flex-col gap-2.5">
+        <div class="flex items-center gap-2 text-on-error-container">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">error</span>
+          <h2 class="font-headline text-title-lg leading-snug">2 required items missing</h2>
+        </div>
+        <ul class="flex flex-col gap-1.5 pl-7 list-disc text-on-error-container font-body text-body-sm">
+          <li>
+            <a href="../registration-step-1/RegistrationStep1.html" class="underline hover:no-underline font-medium text-on-error-container">
+              National ID photo – front (Personal)
+            </a>
+          </li>
+          <li>
+            <a href="../registration-step-2/RegistrationStep2.html" class="underline hover:no-underline font-medium text-on-error-container">
+              Spouse contact (Contact and family)
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Amber Banner: Possible duplicate -->
+      <section role="status" aria-label="Possible duplicate warning" class="rounded-md bg-warning-container border border-on-warning-container/40 px-4 py-3 flex items-start gap-2.5 text-on-warning-container">
+        <span class="material-symbols-outlined text-title-lg shrink-0 mt-0.5" aria-hidden="true">warning</span>
+        <p class="font-body text-body-sm leading-snug">Possible duplicate: same phone number as another client.</p>
+      </section>
+
+      <!-- Collapsible Section 1: Personal -->
+      <section aria-label="Personal" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-outline-variant">
+          <button type="button" aria-expanded="true" aria-controls="panel-personal" class="accordion-toggle flex-1 min-h-12 flex items-center gap-2 text-left cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant chevron" aria-hidden="true">expand_less</span>
+            <span class="font-headline text-title-lg text-on-surface-container">Personal</span>
+            <span class="px-2 py-0.5 rounded-md bg-error-container text-on-error-container font-label text-body-sm whitespace-nowrap shrink-0">1 missing</span>
+          </button>
+          <a href="../registration-step-1/RegistrationStep1.html" class="min-h-12 px-2 inline-flex items-center font-label text-label-md text-accent hover:underline shrink-0">Edit</a>
+        </div>
+        <div id="panel-personal" class="p-4 flex flex-col gap-2.5">
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Full name</span>
+            <span class="text-on-surface font-medium text-right">Thandiwe Phiri</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">National ID</span>
+            <span class="text-on-surface font-medium tabular-nums text-right">MW482910</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Date of birth</span>
+            <span class="text-on-surface font-medium tabular-nums text-right">08-Feb-2000</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Marital status</span>
+            <span class="text-on-surface font-medium text-right">Married</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">National ID photo – front</span>
+            <span class="text-on-error-container font-medium text-right">Missing</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Section 2: Contact and family -->
+      <section aria-label="Contact and family" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-outline-variant">
+          <button type="button" aria-expanded="true" aria-controls="panel-contact" class="accordion-toggle flex-1 min-h-12 flex items-center gap-2 text-left cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant chevron" aria-hidden="true">expand_less</span>
+            <span class="font-headline text-title-lg text-on-surface-container">Contact and family</span>
+            <span class="px-2 py-0.5 rounded-md bg-error-container text-on-error-container font-label text-body-sm whitespace-nowrap shrink-0">1 missing</span>
+          </button>
+          <a href="../registration-step-2/RegistrationStep2.html" class="min-h-12 px-2 inline-flex items-center font-label text-label-md text-accent hover:underline shrink-0">Edit</a>
+        </div>
+        <div id="panel-contact" class="p-4 flex flex-col gap-2.5">
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Client group</span>
+            <span class="text-on-surface font-medium tabular-nums text-right">QU002 (Queens)</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Phone number</span>
+            <span class="text-on-warning-container font-medium tabular-nums text-right">0999 241 805</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Spouse name</span>
+            <span class="text-on-surface font-medium text-right">Chimwemwe Phiri</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Spouse contact</span>
+            <span class="text-on-error-container font-medium text-right">Missing</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Next of kin</span>
+            <span class="text-on-surface font-medium text-right">Kondwani Banda (Sibling)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Section 3: Business and location -->
+      <section aria-label="Business and location" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="flex items-center justify-between gap-2 px-4 py-2">
+          <button type="button" aria-expanded="false" aria-controls="panel-business" class="accordion-toggle flex-1 min-h-12 flex items-center gap-2 text-left cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant chevron" aria-hidden="true">expand_more</span>
+            <span class="font-headline text-title-lg text-on-surface-container">Business and location</span>
+          </button>
+          <a href="../registration-step-3/RegistrationStep3.html" class="min-h-12 px-2 inline-flex items-center font-label text-label-md text-accent hover:underline shrink-0">Edit</a>
+        </div>
+        <div id="panel-business" hidden class="p-4 pt-2 border-t border-outline-variant flex flex-col gap-2.5">
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Category</span>
+            <span class="text-on-surface font-medium text-right">Grocery shop (Rented)</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Area</span>
+            <span class="text-on-surface font-medium text-right">Queens Market, Block B</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">GPS accuracy</span>
+            <span class="text-accent font-medium tabular-nums text-right">12 m</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Section 4: Collateral -->
+      <section aria-label="Collateral" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="flex items-center justify-between gap-2 px-4 py-2">
+          <button type="button" aria-expanded="false" aria-controls="panel-collateral" class="accordion-toggle flex-1 min-h-12 flex items-center gap-2 text-left cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant chevron" aria-hidden="true">expand_more</span>
+            <span class="font-headline text-title-lg text-on-surface-container">Collateral</span>
+          </button>
+          <a href="../registration-step-4/RegistrationStep4.html" class="min-h-12 px-2 inline-flex items-center font-label text-label-md text-accent hover:underline shrink-0">Edit</a>
+        </div>
+        <div id="panel-collateral" hidden class="p-4 pt-2 border-t border-outline-variant flex flex-col gap-2.5">
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Fridge</span>
+            <span class="text-on-surface font-medium tabular-nums text-right">MWK 180,000.00</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Laptop</span>
+            <span class="text-on-surface font-medium tabular-nums text-right">MWK 120,000.00</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Total estimated</span>
+            <span class="text-accent font-medium tabular-nums text-right">MWK 300,000.00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Section 5: Residential and church -->
+      <section aria-label="Residential and church" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="flex items-center justify-between gap-2 px-4 py-2">
+          <button type="button" aria-expanded="false" aria-controls="panel-residence" class="accordion-toggle flex-1 min-h-12 flex items-center gap-2 text-left cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant chevron" aria-hidden="true">expand_more</span>
+            <span class="font-headline text-title-lg text-on-surface-container">Residential and church</span>
+          </button>
+          <a href="../registration-step-5/RegistrationStep5.html" class="min-h-12 px-2 inline-flex items-center font-label text-label-md text-accent hover:underline shrink-0">Edit</a>
+        </div>
+        <div id="panel-residence" hidden class="p-4 pt-2 border-t border-outline-variant flex flex-col gap-2.5">
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">House status</span>
+            <span class="text-on-surface font-medium text-right">Rented house</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Residential area</span>
+            <span class="text-on-surface font-medium text-right">Ndirande Makata</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Church</span>
+            <span class="text-on-surface font-medium text-right">CCAP Ndirande</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Section 6: Consent -->
+      <section aria-label="Consent" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="flex items-center justify-between gap-2 px-4 py-2">
+          <button type="button" aria-expanded="false" aria-controls="panel-consent" class="accordion-toggle flex-1 min-h-12 flex items-center gap-2 text-left cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant chevron" aria-hidden="true">expand_more</span>
+            <span class="font-headline text-title-lg text-on-surface-container">Consent</span>
+          </button>
+          <a href="../registration-step-5/RegistrationStep5.html" class="min-h-12 px-2 inline-flex items-center font-label text-label-md text-accent hover:underline shrink-0">Edit</a>
+        </div>
+        <div id="panel-consent" hidden class="p-4 pt-2 border-t border-outline-variant flex flex-col gap-2.5">
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Method</span>
+            <span class="text-on-surface font-medium text-right">Signed on screen</span>
+          </div>
+          <div class="flex justify-between gap-3 text-body-sm">
+            <span class="text-on-surface-variant">Client agreement</span>
+            <span class="text-accent font-medium text-right">Agreed</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-gutter-lg py-3 grid grid-cols-2 gap-3 z-20">
+      <button type="button" id="save-draft-btn" class="min-h-12 px-4 py-3 rounded-md bg-surface-container-low text-on-surface border border-outline hover:border-accent font-label text-label-lg flex items-center justify-center cursor-pointer transition-colors">
+        <span>Save draft</span>
+      </button>
+      <button type="button" disabled aria-disabled="true" class="min-h-12 px-4 py-3 rounded-md bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-lg flex items-center justify-center opacity-60 cursor-not-allowed">
+        <span>Submit</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggles = document.querySelectorAll('.accordion-toggle');
+      toggles.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          const chevron = btn.querySelector('.chevron');
+          btn.setAttribute('aria-expanded', String(!expanded));
+          panel.hidden = expanded;
+          chevron.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      });
+
+      const saveDraftBtn = document.getElementById('save-draft-btn');
+      const draftStatus = document.getElementById('draft-status').querySelector('span:last-child');
+      saveDraftBtn.addEventListener('click', () => {
+        draftStatus.textContent = 'Draft saved just now';
+      });
+    })();
+  </script>
+
+
+</body></html>

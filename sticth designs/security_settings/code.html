@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security settings — Kairos Digital Collections Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-sm">
+          <a href="#users" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Users</span>
+          </a>
+          <a href="#collectors" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">badge</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Collectors</span>
+          </a>
+          <a href="#markets" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">storefront</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Markets</span>
+          </a>
+          <a href="#commission-rules" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">percent</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Commission rules</span>
+          </a>
+          <a href="#batch-template" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">table_chart</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Batch template</span>
+          </a>
+          <a href="#security-settings" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">security</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Security settings</span>
+          </a>
+          <a href="#system-settings" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">System settings</span>
+          </a>
+          <a href="#activity-log" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Activity log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Alinafe Tembo</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Administrator</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Security settings</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Configure authentication policies, session timeouts, device limits, and approval controls</p>
+        </div>
+      </header>
+
+      <!-- Settings Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+
+        <!-- Card 1: Collector login -->
+        <section aria-label="Collector login" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">pin</span>
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Collector login</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="pin-length" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">PIN length</label>
+              <input id="pin-length" type="number" value="6" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="wrong-tries" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Wrong tries before lock</label>
+              <input id="wrong-tries" type="number" value="5" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="lock-time" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Lock time (minutes)</label>
+              <input id="lock-time" type="number" value="15" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="tries-admin-unlock" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Tries before admin unlock</label>
+              <input id="tries-admin-unlock" type="number" value="10" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-2">
+            <div class="flex items-center justify-between p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Block simple PINs</span>
+              <button type="button" role="switch" aria-checked="true" aria-label="Block simple PINs" class="setting-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-outline-variant bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="inline-block h-5 w-5 translate-x-6 translate-y-0.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Allow fingerprint unlock</span>
+              <button type="button" role="switch" aria-checked="true" aria-label="Allow fingerprint unlock" class="setting-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-outline-variant bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="inline-block h-5 w-5 translate-x-6 translate-y-0.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: Session timeouts -->
+        <section aria-label="Session timeouts" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">timer</span>
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Session timeouts</h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="collector-app-lock" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Collector app lock (minutes)</label>
+              <input id="collector-app-lock" type="number" value="3" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="office-logout" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Office and management logout (minutes)</label>
+              <input id="office-logout" type="number" value="20" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="collector-full-login" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Collector full login every (day)</label>
+              <input id="collector-full-login" type="number" value="1" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 3: Phones -->
+        <section aria-label="Phones" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">smartphone</span>
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Phones</h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="phones-allowed" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Phones allowed for each collector</label>
+              <input id="phones-allowed" type="number" value="1" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-md bg-surface-container-low border border-outline-variant">
+              <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Admin approval for new phones</span>
+              <button type="button" role="switch" aria-checked="true" aria-label="Admin approval for new phones" class="setting-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-outline-variant bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="inline-block h-5 w-5 translate-x-6 translate-y-0.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 4: Separation of duties -->
+        <section aria-label="Separation of duties" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">verified_user</span>
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Separation of duties</h2>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md p-3.5 rounded-md bg-surface-container-low border border-outline-variant">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">The person who approves the batch file must be a different person</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Requires a second staff member or manager for final batch approval</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="The person who approves the batch file must be a different person" class="setting-toggle relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-outline-variant bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span class="inline-block h-5 w-5 translate-x-1 translate-y-0.5 rounded-full bg-on-surface-variant transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom Action Bar -->
+      <footer class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">history</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">Changes are written to the activity log.</span>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">save</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Save settings</span>
+        </button>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggles = document.querySelectorAll('.setting-toggle');
+      toggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isOn = btn.getAttribute('aria-checked') === 'true';
+          var knob = btn.querySelector('span');
+          if (isOn) {
+            btn.setAttribute('aria-checked', 'false');
+            btn.classList.remove('bg-primary');
+            btn.classList.add('bg-surface-container-high');
+            if (knob) {
+              knob.classList.remove('translate-x-6', 'bg-on-primary');
+              knob.classList.add('translate-x-1', 'bg-on-surface-variant');
+            }
+          } else {
+            btn.setAttribute('aria-checked', 'true');
+            btn.classList.remove('bg-surface-container-high');
+            btn.classList.add('bg-primary');
+            if (knob) {
+              knob.classList.remove('translate-x-1', 'bg-on-surface-variant');
+              knob.classList.add('translate-x-6', 'bg-on-primary');
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

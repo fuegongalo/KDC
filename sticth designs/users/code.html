@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users — Kairos Digital Collections Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6B4F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#26805F',
+        'accent': '#5CC49A',
+        'on-accent': '#002115',
+        'surface': '#0F1412',
+        'on-surface': '#ECF1EE',
+        'surface-container-low': '#121815',
+        'on-surface-container-low': '#ECF1EE',
+        'surface-container': '#1A211E',
+        'on-surface-container': '#ECF1EE',
+        'surface-container-high': '#2A342F',
+        'on-surface-container-high': '#ECF1EE',
+        'on-surface-variant': '#9DABA4',
+        'outline': '#5F6F67',
+        'outline-variant': '#2A342F',
+        'success-container': '#163026',
+        'on-success-container': '#5CC49A',
+        'warning-container': '#2E2414',
+        'on-warning-container': '#FFC46B',
+        'error-container': '#2D1A1A',
+        'on-error-container': '#FF8A80',
+        'arrears-container': '#2B2038',
+        'on-arrears-container': '#D7B4FF',
+        'info-container': '#172838',
+        'on-info-container': '#7AB8FF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'card-padding': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant flex flex-col justify-between p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-container border border-outline-variant text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface-container leading-tight" data-design-text-token="label-lg">Kairos Digital Collections</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-sm">
+          <a href="#users" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Users</span>
+          </a>
+          <a href="#collectors" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">badge</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Collectors</span>
+          </a>
+          <a href="#markets" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">storefront</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Markets</span>
+          </a>
+          <a href="#commission-rules" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">percent</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Commission rules</span>
+          </a>
+          <a href="#batch-template" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">table_chart</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Batch template</span>
+          </a>
+          <a href="#security-settings" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">security</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Security settings</span>
+          </a>
+          <a href="#system-settings" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">System settings</span>
+          </a>
+          <a href="#activity-log" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Activity log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant px-2 flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-container" data-design-text-token="label-md">Alinafe Tembo</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Administrator</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Users</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Manage collector, office, management, and administrator accounts</p>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" id="open-add-user-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Add user</span>
+        </button>
+      </header>
+
+      <!-- Workspace Grid: Table + Add user Side Panel -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left / Main Column: Filters + Users Table -->
+        <div class="xl:col-span-8 flex flex-col gap-gutter-md min-w-0">
+
+          <!-- Filter Row -->
+          <section aria-label="Filter users" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center gap-gutter-md">
+            <select id="role-filter" aria-label="Filter by role" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              <option value="all">Role: All</option>
+              <option value="Collector">Collector</option>
+              <option value="Office staff">Office staff</option>
+              <option value="Management">Management</option>
+              <option value="Administrator">Administrator</option>
+            </select>
+
+            <select id="status-filter" aria-label="Filter by status" class="h-11 pl-3.5 pr-8 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              <option value="all">Status: All</option>
+              <option value="Active">Active</option>
+              <option value="Disabled">Disabled</option>
+              <option value="Locked">Locked</option>
+            </select>
+          </section>
+
+          <!-- Users Table -->
+          <section aria-label="Users list" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low border-b border-outline-variant">
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Name</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Username</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Role</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Status</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Last login</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant text-right" data-design-text-token="label-md">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody" class="divide-y divide-outline-variant">
+                  <tr data-role="Collector" data-status="Active">
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Grace Mwanza</td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">gmwanza</td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Collector</td>
+                    <td class="px-3 py-3.5">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Active</span>
+                    </td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">21 Dec, 08:14</td>
+                    <td class="px-3 py-3.5 text-right">
+                      <div class="inline-flex flex-wrap justify-end gap-1.5">
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md cursor-pointer">Edit</button>
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md cursor-pointer">Disable</button>
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-accent border border-outline-variant font-label text-label-md cursor-pointer">Reset PIN or password</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Locked Row with Red Chip & Visible Unlock Button -->
+                  <tr data-role="Collector" data-status="Locked">
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Takondwa Banda</td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">tbanda</td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Collector</td>
+                    <td class="px-3 py-3.5">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Locked</span>
+                    </td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">21 Dec, 07:50</td>
+                    <td class="px-3 py-3.5 text-right">
+                      <div class="inline-flex flex-wrap justify-end gap-1.5">
+                        <button type="button" class="px-2.5 py-1 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Unlock</button>
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md cursor-pointer">Edit</button>
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md cursor-pointer">Disable</button>
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-accent border border-outline-variant font-label text-label-md cursor-pointer">Reset PIN or password</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-role="Office staff" data-status="Active">
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Chisomo Nkhoma</td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">cnkhoma</td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Office staff</td>
+                    <td class="px-3 py-3.5">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Active</span>
+                    </td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">21 Dec, 08:02</td>
+                    <td class="px-3 py-3.5 text-right">
+                      <div class="inline-flex flex-wrap justify-end gap-1.5">
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md cursor-pointer">Edit</button>
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md cursor-pointer">Disable</button>
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-accent border border-outline-variant font-label text-label-md cursor-pointer">Reset PIN or password</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-role="Management" data-status="Active">
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Kondwani Phiri</td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">kphiri</td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Management</td>
+                    <td class="px-3 py-3.5">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Active</span>
+                    </td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">20 Dec, 17:45</td>
+                    <td class="px-3 py-3.5 text-right">
+                      <div class="inline-flex flex-wrap justify-end gap-1.5">
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md cursor-pointer">Edit</button>
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md cursor-pointer">Disable</button>
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-accent border border-outline-variant font-label text-label-md cursor-pointer">Reset PIN or password</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr data-role="Collector" data-status="Disabled">
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mphatso Gondwe</td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">mgondwe</td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Collector</td>
+                    <td class="px-3 py-3.5">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md" data-design-text-token="label-md">Disabled</span>
+                    </td>
+                    <td class="px-3 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">14 Dec, 16:20</td>
+                    <td class="px-3 py-3.5 text-right">
+                      <div class="inline-flex flex-wrap justify-end gap-1.5">
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md cursor-pointer">Edit</button>
+                        <button type="button" class="px-2 py-1 rounded-sm bg-surface-container-high text-accent border border-outline-variant font-label text-label-md cursor-pointer">Reset PIN or password</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Side Panel: Add user -->
+        <aside aria-label="Add user panel" class="xl:col-span-4 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+            <h2 class="font-headline text-title-lg text-on-surface-container" data-design-text-token="title-lg">Add user</h2>
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">person_add</span>
+          </div>
+
+          <form id="add-user-form" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="new-full-name" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Full name</label>
+              <input id="new-full-name" type="text" required placeholder="e.g. Dalitso Kachale" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container placeholder:text-on-surface-variant font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="new-username" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Username</label>
+              <input id="new-username" type="text" required placeholder="e.g. dkachale" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container placeholder:text-on-surface-variant font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="new-role" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Role</label>
+              <select id="new-role" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+                <option value="Collector">Collector</option>
+                <option value="Office staff">Office staff</option>
+                <option value="Management">Management</option>
+                <option value="Administrator">Administrator</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="new-temp-secret" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Temporary PIN or password</label>
+              <input id="new-temp-secret" type="text" required placeholder="6-digit PIN or temporary password" class="h-11 px-3.5 rounded-md bg-surface-container-low border border-outline text-on-surface-container placeholder:text-on-surface-variant font-body text-body-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+
+            <button type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Save user</span>
+            </button>
+          </form>
+        </aside>
+
+      </div>
+
+    </main>
+  </div>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" class="bg-surface-container text-on-surface border border-outline-variant rounded-md p-0 max-w-sm w-[calc(100%-32px)] backdrop:bg-black/70">
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 id="confirm-title" class="font-headline text-title-lg text-on-surface-container">Confirm action</h2>
+      <p id="confirm-message" class="font-body text-body-md text-on-surface-variant"></p>
+      <div class="flex justify-end gap-gutter-sm">
+        <button type="button" id="cancel-confirmation" class="min-h-11 px-4 rounded-md bg-surface-container-high text-on-surface-container-high border border-outline-variant font-label text-label-md">Cancel</button>
+        <button type="button" id="accept-confirmation" class="min-h-11 px-4 rounded-md bg-primary text-on-primary font-label text-label-md">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var roleFilter = document.getElementById('role-filter');
+      var statusFilter = document.getElementById('status-filter');
+      var tbody = document.getElementById('users-tbody');
+      var form = document.getElementById('add-user-form');
+      var dialog = document.getElementById('confirm-dialog');
+      var dialogTitle = document.getElementById('confirm-title');
+      var dialogMessage = document.getElementById('confirm-message');
+      var pendingAction = null;
+
+      function applyFilters() {
+        var role = roleFilter ? roleFilter.value : 'all';
+        var status = statusFilter ? statusFilter.value : 'all';
+
+        tbody.querySelectorAll('tr').forEach(function (row) {
+          var r = row.getAttribute('data-role');
+          var s = row.getAttribute('data-status');
+          var matchRole = role === 'all' || r === role;
+          var matchStatus = status === 'all' || s === status;
+          row.hidden = !(matchRole && matchStatus);
+        });
+      }
+
+      if (roleFilter) roleFilter.addEventListener('change', applyFilters);
+      if (statusFilter) statusFilter.addEventListener('change', applyFilters);
+
+      function openConfirmation(title, message, action, destructive) {
+        dialogTitle.textContent = title;
+        dialogMessage.textContent = message;
+        pendingAction = action;
+        var confirmButton = document.getElementById('accept-confirmation');
+        confirmButton.className = destructive
+          ? 'min-h-11 px-4 rounded-md bg-error-container text-on-error-container border border-on-error-container/30 font-label text-label-md'
+          : 'min-h-11 px-4 rounded-md bg-primary text-on-primary font-label text-label-md';
+        dialog.showModal();
+      }
+
+      function appendTextCell(row, text, classes) {
+        var cell = document.createElement('td');
+        cell.className = classes;
+        cell.textContent = text;
+        row.appendChild(cell);
+      }
+
+      function addDeleteButton(row) {
+        var actionCell = row.cells[row.cells.length - 1];
+        var container = actionCell.querySelector('div');
+        if (!container) {
+          container = document.createElement('div');
+          container.className = 'inline-flex flex-wrap justify-end gap-1.5';
+          actionCell.appendChild(container);
+        }
+        var deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.dataset.userAction = 'delete';
+        deleteButton.setAttribute('aria-label', 'Delete ' + row.cells[0].textContent.trim());
+        deleteButton.className = 'px-2 py-1 rounded-sm bg-error-container text-on-error-container border border-outline-variant font-label text-label-md cursor-pointer';
+        deleteButton.textContent = 'Delete';
+        container.appendChild(deleteButton);
+      }
+
+      tbody.querySelectorAll('tr').forEach(addDeleteButton);
+
+      var openBtn = document.getElementById('open-add-user-btn');
+      var fullNameInput = document.getElementById('new-full-name');
+      if (openBtn && fullNameInput) {
+        openBtn.addEventListener('click', function () { fullNameInput.focus(); });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var name = fullNameInput.value.trim();
+          var username = document.getElementById('new-username').value.trim();
+          var role = document.getElementById('new-role').value;
+          openConfirmation('Create user', 'Create an account for ' + name + ' (' + role + ')?', function () {
+            var row = document.createElement('tr');
+            row.dataset.role = role;
+            row.dataset.status = 'Active';
+            appendTextCell(row, name, 'px-3 py-3.5 font-body text-body-sm text-on-surface-container');
+            appendTextCell(row, username, 'px-3 py-3.5 font-body text-body-sm text-on-surface-variant');
+            appendTextCell(row, role, 'px-3 py-3.5 font-body text-body-sm text-on-surface-variant');
+            var statusCell = document.createElement('td');
+            statusCell.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-outline-variant font-label text-label-md">Active</span>';
+            row.appendChild(statusCell);
+            appendTextCell(row, '—', 'px-3 py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums');
+            var actionsCell = document.createElement('td');
+            actionsCell.className = 'px-3 py-3.5 text-right';
+            row.appendChild(actionsCell);
+            addDeleteButton(row);
+            tbody.prepend(row);
+            form.reset();
+            applyFilters();
+          });
+        });
+      }
+
+      tbody.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-user-action="delete"]');
+        if (!button) return;
+        var row = button.closest('tr');
+        var userName = row.cells[0].textContent.trim();
+        openConfirmation('Delete user', 'Permanently remove the account for ' + userName + '?', function () {
+          row.remove();
+        }, true);
+      });
+
+      document.getElementById('cancel-confirmation').addEventListener('click', function () {
+        pendingAction = null;
+        dialog.close();
+      });
+      document.getElementById('accept-confirmation').addEventListener('click', function () {
+        var action = pendingAction;
+        pendingAction = null;
+        dialog.close();
+        if (action) action();
+      });
+    })();
+  </script>
+
+
+</body></html>
